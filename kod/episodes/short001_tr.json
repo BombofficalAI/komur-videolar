@@ -1,0 +1,207 @@
+{
+ "id": "short001_tr",
+ "title": "EĞER HER SANİYE 1 CM UZASAYDIM?",
+ "music": "music/komiku_action_epic.mp3",
+ "base_value": 1.75,
+ "rate_per_second": 0.01,
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "hands_head",
+  "expr": "surprised",
+  "say": "Her saniye bir santim uzuyorum! Bir yıl sonra ne olacak?",
+  "cap": "Her saniye 1 cm uzuyorum! 1 yıl sonra ne olacak?"
+ },
+ "stages": [
+  {
+   "label": "1. SANİYE",
+   "short": "1sn",
+   "seconds": 1,
+   "pose": "idle",
+   "expr": "curious",
+   "say": "Birinci saniye. Bir yetmiş altı. Kimse fark etmedi.",
+   "cap": "1. saniye: 1,76 metre. Kimse fark etmedi."
+  },
+  {
+   "label": "1. DAKİKA",
+   "short": "1dk",
+   "seconds": 60,
+   "pose": "hands_head",
+   "expr": "worried",
+   "say": "Birinci dakika. İki metre otuz beş! Kotum şort oldu.",
+   "cap": "1. dakika: 2,35 metre! Kotum şort oldu."
+  },
+  {
+   "label": "1. SAAT",
+   "short": "1sa",
+   "seconds": 3600,
+   "pose": "arms_up",
+   "expr": "surprised",
+   "say": "Birinci saat. Otuz yedi metre! Apartmanlar omzumda.",
+   "cap": "1. saat: 37 metre! Apartmanlar omzumda."
+  },
+  {
+   "label": "5. SAAT",
+   "short": "5sa",
+   "seconds": 18000,
+   "pose": "wave",
+   "expr": "happy",
+   "say": "Beşinci saat. Yüz seksen metre. Galata Kulesi belime bile gelmiyor.",
+   "cap": "5. saat: 180 metre. Galata Kulesi belime bile gelmiyor."
+  },
+  {
+   "label": "1. GÜN",
+   "short": "1g",
+   "seconds": 86400,
+   "pose": "idle",
+   "expr": "happy",
+   "say": "Birinci gün. Sekiz yüz altmış beş metre! Burj Halife benden kısa.",
+   "cap": "1. gün: 865 metre! Burj Halife benden kısa."
+  },
+  {
+   "label": "1. HAFTA",
+   "short": "1hf",
+   "seconds": 604800,
+   "pose": "hands_head",
+   "expr": "worried",
+   "say": "Birinci hafta. Altı kilometre. Kafam bulutlarda, burası buz gibi!",
+   "cap": "1. hafta: 6 km. Kafam bulutlarda, burası buz gibi!"
+  },
+  {
+   "label": "1. AY",
+   "short": "1ay",
+   "seconds": 2592000,
+   "pose": "arms_up",
+   "expr": "surprised",
+   "say": "Birinci ay. Yirmi altı kilometre. Everest dizimde, uçaklar bacaklarımın hizasında!",
+   "cap": "1. ay: 26 km. Everest dizimde, uçaklar bacaklarımın hizasında!"
+  },
+  {
+   "label": "100. GÜN",
+   "short": "100g",
+   "seconds": 8640000,
+   "pose": "idle",
+   "expr": "worried",
+   "say": "Yüzüncü gün. Seksen altı kilometre. Gökyüzü karardı, uzaya az kaldı.",
+   "cap": "100. gün: 86 km. Gökyüzü karardı, uzaya az kaldı."
+  },
+  {
+   "label": "1. YIL",
+   "short": "1yıl",
+   "seconds": 31536000,
+   "pose": "wave",
+   "expr": "happy",
+   "say": "Ve birinci yıl. Üç yüz on beş kilometre! Uzaydayım, Uzay İstasyonuna el sallıyorum!",
+   "cap": "Ve 1. yıl: 315 km! Uzaydayım, Uzay İstasyonu'na el sallıyorum!"
+  }
+ ],
+ "objects": [
+  {
+   "kind": "person",
+   "x": 0.9,
+   "h": 1.75,
+   "label": "Normal insan"
+  },
+  {
+   "kind": "door",
+   "x": 1.7,
+   "w": 0.95,
+   "h": 2.1
+  },
+  {
+   "kind": "house",
+   "x": 7,
+   "w": 9,
+   "h": 8,
+   "label": "Ev (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 19,
+   "w": 14,
+   "h": 30,
+   "label": "10 katlı apartman"
+  },
+  {
+   "kind": "tower",
+   "x": 62,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 330,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Halife (828 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 9000,
+   "w": 18000,
+   "h": 8849,
+   "label": "Everest (8.849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -1800,
+   "alt": 2000,
+   "w": 1600,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 2600,
+   "alt": 2400,
+   "w": 1900,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 900,
+   "alt": 5900,
+   "w": 2300,
+   "minpx": 90
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 6300,
+   "w": 1700,
+   "minpx": 70
+  },
+  {
+   "kind": "plane",
+   "x": 4200,
+   "alt": 11000,
+   "w": 70,
+   "minpx": 64,
+   "label": "Yolcu uçağı (11 km)"
+  },
+  {
+   "kind": "line",
+   "alt": 100000,
+   "label": "UZAY SINIRI · 100 km"
+  },
+  {
+   "kind": "iss",
+   "x": 235000,
+   "alt": 408000,
+   "w": 109,
+   "minpx": 90,
+   "label": "Uzay İstasyonu (~400 km)"
+  }
+ ],
+ "end": {
+  "big": "PEKİ 10 YIL SONRA?",
+  "sub": "Sence ne olurdu? Yorumlara yaz!",
+  "next_label": "YARIN 08.50'DE:",
+  "next": "Her saat kilom 2 katına çıksaydı...",
+  "cta": "ABONE OL, KAÇIRMA!",
+  "say": "Peki on yıl sonra ne olurdu? Yorumlara yaz, abone olmayı unutma!",
+  "cap": "Peki 10 yıl sonra ne olurdu? Yorumlara yaz!"
+ },
+ "voice": 0,
+ "speed": 1.35,
+ "lang": "tr"
+}

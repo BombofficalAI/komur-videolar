@@ -1,0 +1,207 @@
+{
+ "id": "short001_en",
+ "title": "WHAT IF I GREW 1 CM EVERY SECOND?",
+ "music": "music/komiku_action_epic.mp3",
+ "base_value": 1.75,
+ "rate_per_second": 0.01,
+ "hook": {
+  "label": "START",
+  "pose": "hands_head",
+  "expr": "surprised",
+  "say": "I'm growing one centimeter every second! What happens after one year?",
+  "cap": "I'm growing 1 cm every second! What happens after 1 year?"
+ },
+ "stages": [
+  {
+   "label": "1 SECOND",
+   "short": "1s",
+   "seconds": 1,
+   "pose": "idle",
+   "expr": "curious",
+   "say": "One second. One seventy six. Nobody noticed.",
+   "cap": "1 second: 1.76 m. Nobody noticed."
+  },
+  {
+   "label": "1 MINUTE",
+   "short": "1m",
+   "seconds": 60,
+   "pose": "hands_head",
+   "expr": "worried",
+   "say": "One minute. Two meters thirty five! My jeans became shorts.",
+   "cap": "1 minute: 2.35 m! My jeans became shorts."
+  },
+  {
+   "label": "1 HOUR",
+   "short": "1h",
+   "seconds": 3600,
+   "pose": "arms_up",
+   "expr": "surprised",
+   "say": "One hour. Thirty seven meters! Buildings reach my shoulders.",
+   "cap": "1 hour: 37 m! Buildings reach my shoulders."
+  },
+  {
+   "label": "5 HOURS",
+   "short": "5h",
+   "seconds": 18000,
+   "pose": "wave",
+   "expr": "happy",
+   "say": "Five hours. One hundred eighty meters. Istanbul's Galata Tower doesn't even reach my waist.",
+   "cap": "5 hours: 180 m. Galata Tower doesn't even reach my waist."
+  },
+  {
+   "label": "DAY 1",
+   "short": "1d",
+   "seconds": 86400,
+   "pose": "idle",
+   "expr": "happy",
+   "say": "Day one. Eight hundred sixty five meters! Burj Khalifa is shorter than me.",
+   "cap": "Day 1: 865 m! Burj Khalifa is shorter than me."
+  },
+  {
+   "label": "WEEK 1",
+   "short": "1w",
+   "seconds": 604800,
+   "pose": "hands_head",
+   "expr": "worried",
+   "say": "Week one. Six kilometers. My head is in the clouds, and it's freezing!",
+   "cap": "Week 1: 6 km. My head is in the clouds, and it's freezing!"
+  },
+  {
+   "label": "MONTH 1",
+   "short": "1mo",
+   "seconds": 2592000,
+   "pose": "arms_up",
+   "expr": "surprised",
+   "say": "Month one. Twenty six kilometers. Everest is at my knees, planes fly past my legs!",
+   "cap": "Month 1: 26 km. Everest is at my knees, planes fly past my legs!"
+  },
+  {
+   "label": "DAY 100",
+   "short": "100d",
+   "seconds": 8640000,
+   "pose": "idle",
+   "expr": "worried",
+   "say": "Day one hundred. Eighty six kilometers. The sky turned black. Space is close!",
+   "cap": "Day 100: 86 km. The sky turned black. Space is close!"
+  },
+  {
+   "label": "1 YEAR",
+   "short": "1y",
+   "seconds": 31536000,
+   "pose": "wave",
+   "expr": "happy",
+   "say": "And one year. Three hundred fifteen kilometers! I'm in space, waving at the Space Station!",
+   "cap": "And 1 year: 315 km! I'm in space, waving at the Space Station!"
+  }
+ ],
+ "objects": [
+  {
+   "kind": "person",
+   "x": 0.9,
+   "h": 1.75,
+   "label": "Normal person"
+  },
+  {
+   "kind": "door",
+   "x": 1.7,
+   "w": 0.95,
+   "h": 2.1
+  },
+  {
+   "kind": "house",
+   "x": 7,
+   "w": 9,
+   "h": 8,
+   "label": "House (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 19,
+   "w": 14,
+   "h": 30,
+   "label": "10 story building"
+  },
+  {
+   "kind": "tower",
+   "x": 62,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Tower (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 330,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Khalifa (828 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 9000,
+   "w": 18000,
+   "h": 8849,
+   "label": "Everest (8,849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -1800,
+   "alt": 2000,
+   "w": 1600,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 2600,
+   "alt": 2400,
+   "w": 1900,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 900,
+   "alt": 5900,
+   "w": 2300,
+   "minpx": 90
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 6300,
+   "w": 1700,
+   "minpx": 70
+  },
+  {
+   "kind": "plane",
+   "x": 4200,
+   "alt": 11000,
+   "w": 70,
+   "minpx": 64,
+   "label": "Airliner (11 km)"
+  },
+  {
+   "kind": "line",
+   "alt": 100000,
+   "label": "EDGE OF SPACE · 100 km"
+  },
+  {
+   "kind": "iss",
+   "x": 235000,
+   "alt": 408000,
+   "w": 109,
+   "minpx": 90,
+   "label": "Space Station (~400 km)"
+  }
+ ],
+ "end": {
+  "big": "WHAT ABOUT 10 YEARS?",
+  "sub": "Write your guess in the comments!",
+  "next_label": "TOMORROW 8:50 AM:",
+  "next": "What if my weight doubled every hour...",
+  "cta": "SUBSCRIBE!",
+  "say": "So what would happen after ten years? Comment your guess, and subscribe!",
+  "cap": "What about 10 years? Comment below!"
+ },
+ "voice": 0,
+ "speed": 1.35,
+ "lang": "en"
+}
