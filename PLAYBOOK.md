@@ -6,8 +6,12 @@
 - İkisi de aynı Google hesabında (komuryaolsaydi@gmail.com). Kullanıcının Claude masaüstü uygulamasındaki **yerleşik tarayıcıda** oturum açık.
 - Kanal değiştirmek: youtube.com/account → "Tüm kanallar" ya da doğrudan `studio.youtube.com/channel/<ID>` aç.
 
+## İÇERİK KURALI (kullanıcının açık isteği)
+- **Sonu asla açık etme.** Giriş (hook) seslendirmesi, başlık, açıklama, küçük resim ve Shorts sonucu söylemez; sadece merak ettirir ("1 yıl sonra nerede oldum?", "83. saatte olanlara inanamayacaksın").
+- **Shorts = bağımsız dikey merak videosu** (kod/render_short.py, episodes/teaserXXX_tr/en.json): hikâyeyi son aşamadan ÖNCE keser, son kartta "Cevap tam videoda, kanalda!" der. Uzun videodan kesilmiş fragman kullanma; sonucu gösteren Shorts yükleme.
+
 ## Takvim kuralı
-- Her gün: 1 uzun video (TR 08.50, EN 16:50 GMT+3) + aynı videonun Shorts fragmanı (TR 18:00 GMT+3, EN 02:00 GMT+3 ertesi gün = 18:00 NY).
+- Her gün: 1 uzun video (TR 08.50, EN 16:50 GMT+3) + o bölümün bağımsız merak Shorts'u (sonu göstermez) (TR 18:00 GMT+3, EN 02:00 GMT+3 ertesi gün = 18:00 NY).
 - Her zaman en az 2 gün ileriye planlanmış video olsun. Planlı kuyruk 2 günün altına düşerse yeni bölüm üret.
 - Kredi/limit sıkışıksa: uzun video yerine sadece yeni Shorts (25–40 sn, dikey) üret; çok sıkışıksa mevcut uzun videolardan yeni kesit fragmanlar çıkar (trailer.py, farklı "pick").
 
@@ -45,16 +49,15 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 - Yorumlarda en çok istenen fikri bir sonraki bölüm yap.
 
 ## Yayınlanan / planlanan
-| Tarih (GMT+3) | Kanal | Video | Link |
+| Tarih (GMT+3) | Kanal | Video | Durum |
 |---|---|---|---|
-| 6 Ara 08:50 | TR | Eğer Her Saniye 1 CM Uzasaydım? | https://youtu.be/KIy2nblwYhI |
-| 6 Ara 18:00 | TR | Shorts fragman 1 | planlı |
-| 7 Ara 08:50 | TR | Eğer Her Saat Kilom 2 Katına Çıksaydı? | https://youtu.be/Ys5Ap_fjOY0 |
-| 7 Ara 18:00 | TR | Shorts fragman 2 | planlı |
-| 6 Ara 16:50 | EN | What If I Grew 1 CM Every Second? | Studio > İçerik (EN) — linki doğrula |
-| (yapılacak) 7 Ara 16:50 | EN | What If My Weight Doubled Every Hour? (v/long002_en.mp4) | |
-| (yapılacak) 7 Ara 02:00 | EN | Shorts fragman 1 (v/short001_en.mp4) | |
-| (yapılacak) 8 Ara 02:00 | EN | Shorts fragman 2 (v/short002_en.mp4) | |
+| 6 Ara 08:50 | TR | Eğer Her Saniye 1 CM Uzasaydım? 1 Yıl Sonra Nerede Oldum? (https://youtu.be/KIy2nblwYhI) | planlı |
+| 6 Ara 16:50 | EN | What If I Grew 1 CM Every Second? (başlık/açıklama spoiler'sız yapılmalı) | planlı |
+| 6 Ara 18:00 | TR | Merak Shorts'u 1 (v/teaser001_tr.mp4) | yapılacak |
+| 7 Ara 02:00 | EN | Teaser Short 1 (v/teaser001_en.mp4) | yapılacak |
+| 7 Ara 08:50 | TR | Eğer Her Saat Kilom 2 Katına Çıksaydı? 83. Saatte Olanlara İnanamayacaksın (v/long002b_tr.mp4, yeni giriş) | planlı |
+| 7 Ara 16:50 | EN | What If My Weight Doubled Every Hour? (v/long002b_en.mp4, yeni giriş) | yapılacak |
+| 7 Ara 18:00 / 8 Ara 02:00 | TR/EN | Bölüm 2 merak Shorts'u — render_weight için dikey sürüm yok; yeni bir dikey kilo şablonu yaz (sonu göstermeden) | yapılacak |
 
 ## Fikir kuyruğu (trend verisiyle)
 1. Her saniye 1 cm küçülseydim? (TR'de benzeri 47 bin izlenme) — ölçek şablonu, mikro nesneler (karınca, hücre, atom) eklenmeli
