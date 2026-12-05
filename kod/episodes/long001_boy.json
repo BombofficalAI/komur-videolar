@@ -1,0 +1,525 @@
+{
+ "id": "long001",
+ "base_value": 1.75,
+ "rate_per_second": 0.01,
+ "music": [
+  "music/komiku_action_epic.mp3",
+  "music/holizna_tension_in_the_air.mp3",
+  "music/holizna_make_funk.mp3",
+  "music/komiku_tension.mp3"
+ ],
+ "title": {
+  "tr": "EĞER HER SANİYE 1 CM UZASAYDIM?",
+  "en": "WHAT IF I GREW 1 CM EVERY SECOND?"
+ },
+ "hook": {
+  "label": {
+   "tr": "BAŞLANGIÇ",
+   "en": "START"
+  },
+  "pose": "hands_head",
+  "expr": "surprised",
+  "say": {
+   "tr": "Bu sabah uyandım ve fark ettim: her saniye bir santim uzuyorum. Kulağa eğlenceli geliyor, değil mi? Ama yüzüncü günde yüzüme kayan yıldızlar çarpmaya başlayacak. Bir yıl sonra nerede olacağım? Gel, birlikte görelim!",
+   "en": "This morning I woke up and noticed something weird. I'm growing one centimeter every single second. Sounds fun, right? But by day one hundred, shooting stars will be hitting my face. So where will I be after one year? Let's find out together!"
+  }
+ },
+ "stages": [
+  {
+   "seconds": 1,
+   "label": {
+    "tr": "1. SANİYE",
+    "en": "1 SECOND"
+   },
+   "pose": "idle",
+   "expr": "curious",
+   "say": {
+    "tr": "Birinci saniye. Bir metre yetmiş altı santim. Hiçbir şey değişmedi gibi. Kimse fark etmedi bile.",
+    "en": "One second. One meter seventy six. Nothing feels different yet. Nobody even noticed."
+   }
+  },
+  {
+   "seconds": 10,
+   "label": {
+    "tr": "10. SANİYE",
+    "en": "10 SECONDS"
+   },
+   "pose": "idle",
+   "expr": "happy",
+   "say": {
+    "tr": "On saniye. Bir metre seksen beş. Artık kalabalıkta herkesin kafasını görebiliyorum.",
+    "en": "Ten seconds. One meter eighty five. I can see over everyone's head in a crowd now."
+   }
+  },
+  {
+   "seconds": 30,
+   "label": {
+    "tr": "30. SANİYE",
+    "en": "30 SECONDS"
+   },
+   "pose": "arms_up",
+   "expr": "laugh",
+   "say": {
+    "tr": "Otuz saniye. İki metreyi geçtim! Basketbol takımları beni arıyor. Ama bu daha başlangıç.",
+    "en": "Thirty seconds. Over two meters! Basketball teams are calling me. But this is only the beginning."
+   }
+  },
+  {
+   "seconds": 60,
+   "label": {
+    "tr": "1. DAKİKA",
+    "en": "1 MINUTE"
+   },
+   "pose": "hands_head",
+   "expr": "angry",
+   "say": {
+    "tr": "Birinci dakika. İki metre otuz beş. Kafamı kapıya çarptım ve kotum şorta döndü. Hiç komik değil!",
+    "en": "One minute. Two meters thirty five. I hit my head on the door, and my jeans turned into shorts. Not funny!"
+   }
+  },
+  {
+   "seconds": 300,
+   "label": {
+    "tr": "5. DAKİKA",
+    "en": "5 MINUTES"
+   },
+   "pose": "wave",
+   "expr": "surprised",
+   "say": {
+    "tr": "Beşinci dakika. Dört metre yetmiş beş. Bir zürafayla göz göze geldim. Selam dostum!",
+    "en": "Five minutes. Four meters seventy five. I'm eye to eye with a giraffe. Hey buddy!"
+   }
+  },
+  {
+   "seconds": 600,
+   "label": {
+    "tr": "10. DAKİKA",
+    "en": "10 MINUTES"
+   },
+   "pose": "idle",
+   "expr": "happy",
+   "say": {
+    "tr": "Onuncu dakika. Yedi metre yetmiş beş. İki katlı bir ev kadar uzunum. Çatıdaki kuşlarla göz gözeyiz.",
+    "en": "Ten minutes. Seven meters seventy five. I'm as tall as a two story house. I'm eye level with the birds on the roof."
+   }
+  },
+  {
+   "seconds": 1800,
+   "label": {
+    "tr": "30. DAKİKA",
+    "en": "30 MINUTES"
+   },
+   "pose": "hands_head",
+   "expr": "worried",
+   "say": {
+    "tr": "Otuzuncu dakika. Yirmi metre. Artık hiçbir eve sığmıyorum. Bu gece dışarıda uyuyacağım galiba.",
+    "en": "Thirty minutes. Twenty meters. I don't fit inside any house anymore. I guess I'm sleeping outside tonight."
+   }
+  },
+  {
+   "seconds": 3600,
+   "label": {
+    "tr": "1. SAAT",
+    "en": "1 HOUR"
+   },
+   "pose": "arms_up",
+   "expr": "surprised",
+   "say": {
+    "tr": "Birinci saat. Otuz yedi metre! On katlı bir apartman ancak omzuma geliyor. İnsanlar camdan bana el sallıyor.",
+    "en": "One hour. Thirty seven meters! A ten story building only reaches my shoulders. People are waving at me from their windows."
+   }
+  },
+  {
+   "seconds": 10800,
+   "label": {
+    "tr": "3. SAAT",
+    "en": "3 HOURS"
+   },
+   "pose": "point",
+   "expr": "happy",
+   "say": {
+    "tr": "Üçüncü saat. Yüz on metre. Galata Kulesi ancak göğsüme geliyor. İstanbul'u tepeden izliyorum.",
+    "en": "Three hours. One hundred ten meters. The torch of the Statue of Liberty is right at my nose!"
+   }
+  },
+  {
+   "seconds": 18000,
+   "label": {
+    "tr": "5. SAAT",
+    "en": "5 HOURS"
+   },
+   "pose": "wave",
+   "expr": "happy",
+   "say": {
+    "tr": "Beşinci saat. Yüz seksen metre. Altmış katlı bir gökdelen kadar uzunum. Haberlere çıktım bile!",
+    "en": "Five hours. One hundred eighty meters. I'm as tall as a sixty story skyscraper. I'm already on the news!"
+   }
+  },
+  {
+   "seconds": 43200,
+   "label": {
+    "tr": "12. SAAT",
+    "en": "12 HOURS"
+   },
+   "pose": "arms_up",
+   "expr": "laugh",
+   "say": {
+    "tr": "On ikinci saat. Dört yüz otuz dört metre! Eyfel Kulesi ancak çeneme geliyor. Bu videoyu beğendiysen abone ol, çünkü asıl çılgınlık şimdi başlıyor!",
+    "en": "Twelve hours. Four hundred thirty four meters! The Eiffel Tower only reaches my chin. If you're enjoying this, subscribe, because the real craziness starts now!"
+   }
+  },
+  {
+   "seconds": 86400,
+   "label": {
+    "tr": "1. GÜN",
+    "en": "DAY 1"
+   },
+   "pose": "idle",
+   "expr": "happy",
+   "say": {
+    "tr": "Birinci gün. Sekiz yüz altmış beş metre. Dünyanın en uzun binası Burj Halife artık benden kısa.",
+    "en": "Day one. Eight hundred sixty five meters. Burj Khalifa, the tallest building on Earth, is now shorter than me."
+   }
+  },
+  {
+   "seconds": 259200,
+   "label": {
+    "tr": "3. GÜN",
+    "en": "DAY 3"
+   },
+   "pose": "idle",
+   "expr": "curious",
+   "say": {
+    "tr": "Üçüncü gün. İki buçuk kilometre. Alçak bulutlar belimin hizasında. Artık ayaklarımı göremiyorum.",
+    "en": "Day three. Two and a half kilometers. Low clouds are drifting around my waist. I can't even see my feet anymore."
+   }
+  },
+  {
+   "seconds": 604800,
+   "label": {
+    "tr": "1. HAFTA",
+    "en": "WEEK 1"
+   },
+   "pose": "hands_head",
+   "expr": "cold",
+   "say": {
+    "tr": "Birinci hafta. Altı kilometre. Kafam bulutların içinde ve burada hava eksi yirmi beş derece. Donuyorum!",
+    "en": "Week one. Six kilometers. My head is in the clouds, and up here it's about minus twenty five degrees. I'm freezing!"
+   }
+  },
+  {
+   "seconds": 1209600,
+   "label": {
+    "tr": "2. HAFTA",
+    "en": "WEEK 2"
+   },
+   "pose": "wave",
+   "expr": "surprised",
+   "say": {
+    "tr": "İkinci hafta. On iki kilometre. Everest göğsümde, yolcu uçakları tam yüzümün önünden geçiyor. Pilotlar bana el sallıyor!",
+    "en": "Week two. Twelve kilometers. Mount Everest is at my chest, and passenger planes fly right past my face. The pilots are waving at me!"
+   }
+  },
+  {
+   "seconds": 2592000,
+   "label": {
+    "tr": "1. AY",
+    "en": "MONTH 1"
+   },
+   "pose": "hands_head",
+   "expr": "scared",
+   "say": {
+    "tr": "Birinci ay. Yirmi altı kilometre. Hava o kadar ince ki nefes almakta zorlanıyorum. Gökyüzü koyulaşmaya başladı.",
+    "en": "Month one. Twenty six kilometers. The air is so thin I can barely breathe. The sky is getting darker."
+   }
+  },
+  {
+   "seconds": 5184000,
+   "label": {
+    "tr": "2. AY",
+    "en": "MONTH 2"
+   },
+   "pose": "idle",
+   "expr": "worried",
+   "say": {
+    "tr": "İkinci ay. Elli iki kilometre. Stratosferi geçtim. Gündüz bile gökyüzü neredeyse siyah.",
+    "en": "Month two. Fifty two kilometers. I've passed the stratosphere. Even in daytime the sky is almost black."
+   }
+  },
+  {
+   "seconds": 8640000,
+   "label": {
+    "tr": "100. GÜN",
+    "en": "DAY 100"
+   },
+   "pose": "hands_head",
+   "expr": "scared",
+   "say": {
+    "tr": "Yüzüncü gün. Seksen altı kilometre. Ve işte o an: kayan yıldızlar tam yüzümün önünde yanıyor! Göktaşları genelde bu yükseklikte yanıp kül olur.",
+    "en": "Day one hundred. Eighty six kilometers. And here it is: shooting stars are burning up right in front of my face! This is exactly the height where most meteors burn up."
+   }
+  },
+  {
+   "seconds": 10000000,
+   "label": {
+    "tr": "116. GÜN",
+    "en": "DAY 116"
+   },
+   "pose": "arms_up",
+   "expr": "laugh",
+   "say": {
+    "tr": "Yüz on altıncı gün. Yüz kilometre! Kafam uzayın resmi sınırını geçti. Artık resmen astronotum!",
+    "en": "Day one hundred sixteen. One hundred kilometers! My head just crossed the official edge of space. I'm officially an astronaut!"
+   }
+  },
+  {
+   "seconds": 15768000,
+   "label": {
+    "tr": "6. AY",
+    "en": "MONTH 6"
+   },
+   "pose": "point",
+   "expr": "curious",
+   "say": {
+    "tr": "Altıncı ay. Yüz elli yedi kilometre. Buradan Dünya'nın kıvrımını görebiliyorum. Dünya gerçekten yuvarlakmış!",
+    "en": "Month six. One hundred fifty seven kilometers. From up here I can see the curve of the Earth. It really is round!"
+   }
+  },
+  {
+   "seconds": 31536000,
+   "label": {
+    "tr": "1. YIL",
+    "en": "1 YEAR"
+   },
+   "pose": "wave",
+   "expr": "laugh",
+   "countdown": true,
+   "say": {
+    "tr": "Ve birinci yıl! Üç yüz on beş kilometre! Uzay İstasyonu başımın biraz üstünde. Üç buçuk ay sonra ona dokunabileceğim. Uzay İstasyonu, selam!",
+    "en": "And one year! Three hundred fifteen kilometers! The Space Station is just above my head. In about three and a half months, I could touch it. Hello, Space Station!"
+   },
+   "cd": {
+    "tr": "Üç... iki... bir...",
+    "en": "Three... two... one..."
+   }
+  }
+ ],
+ "end": {
+  "say": {
+   "tr": "Peki on yıl sonra ne olurdu? Üç bin kilometreyi geçerdim! Tahminini yorumlara yaz. Sıradaki videoda ne test edelim? Abone olmayı unutma, görüşürüz!",
+   "en": "So what would happen after ten years? I'd be over three thousand kilometers tall! Write your guess in the comments. What should we test next? Don't forget to subscribe. See you!"
+  },
+  "big": {
+   "tr": "PEKİ 10 YIL SONRA?",
+   "en": "WHAT ABOUT 10 YEARS?"
+  },
+  "sub": {
+   "tr": "Tahminini yorumlara yaz!",
+   "en": "Write your guess in the comments!"
+  },
+  "cta": {
+   "tr": "ABONE OL",
+   "en": "SUBSCRIBE"
+  }
+ },
+ "objects": [
+  {
+   "kind": "person",
+   "x": 1.0,
+   "h": 1.75,
+   "label": {
+    "tr": "Normal insan",
+    "en": "Normal person"
+   }
+  },
+  {
+   "kind": "door",
+   "x": 1.9,
+   "w": 0.95,
+   "h": 2.1
+  },
+  {
+   "kind": "giraffe",
+   "x": 4.2,
+   "w": 3.2,
+   "h": 5.2,
+   "label": {
+    "tr": "Zürafa (5 m)",
+    "en": "Giraffe (5 m)"
+   }
+  },
+  {
+   "kind": "house",
+   "x": 7.5,
+   "w": 9,
+   "h": 7.5,
+   "label": {
+    "tr": "İki katlı ev",
+    "en": "Two story house"
+   }
+  },
+  {
+   "kind": "building",
+   "x": 19,
+   "w": 14,
+   "h": 28,
+   "label": {
+    "tr": "10 katlı apartman",
+    "en": "10 story building"
+   }
+  },
+  {
+   "kind": "tower",
+   "x": 52,
+   "w": 17,
+   "h": 67,
+   "lang": "tr",
+   "label": {
+    "tr": "Galata Kulesi (67 m)"
+   }
+  },
+  {
+   "kind": "statue",
+   "x": 52,
+   "w": 22,
+   "h": 93,
+   "lang": "en",
+   "label": {
+    "en": "Statue of Liberty (93 m)"
+   }
+  },
+  {
+   "kind": "eiffel",
+   "x": 190,
+   "w": 125,
+   "h": 330,
+   "label": {
+    "tr": "Eyfel Kulesi (330 m)",
+    "en": "Eiffel Tower (330 m)"
+   }
+  },
+  {
+   "kind": "skyscraper",
+   "x": 420,
+   "w": 120,
+   "h": 828,
+   "label": {
+    "tr": "Burj Halife (828 m)",
+    "en": "Burj Khalifa (828 m)"
+   }
+  },
+  {
+   "kind": "mountain",
+   "x": 11000,
+   "w": 18000,
+   "h": 8849,
+   "label": {
+    "tr": "Everest (8.849 m)",
+    "en": "Mount Everest (8,849 m)"
+   }
+  },
+  {
+   "kind": "cloud",
+   "x": -1500,
+   "alt": 1100,
+   "w": 1500,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1200,
+   "alt": 1300,
+   "w": 1800,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 3200,
+   "alt": 1500,
+   "w": 1600,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 900,
+   "alt": 5900,
+   "w": 2300,
+   "minpx": 90
+  },
+  {
+   "kind": "cloud",
+   "x": -1100,
+   "alt": 6200,
+   "w": 1700,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 4800,
+   "alt": 5600,
+   "w": 2000,
+   "minpx": 80
+  },
+  {
+   "kind": "plane",
+   "x": 1800,
+   "alt": 11000,
+   "w": 70,
+   "minpx": 70,
+   "label": {
+    "tr": "Yolcu uçağı (11 km)",
+    "en": "Airliner (11 km)"
+   }
+  },
+  {
+   "kind": "meteors",
+   "alt": 86000
+  },
+  {
+   "kind": "line",
+   "alt": 100000,
+   "label": {
+    "tr": "UZAY SINIRI · 100 km",
+    "en": "EDGE OF SPACE · 100 km"
+   }
+  },
+  {
+   "kind": "iss",
+   "x": 280000,
+   "alt": 408000,
+   "w": 109,
+   "minpx": 110,
+   "label": {
+    "tr": "Uzay İstasyonu (~400 km)",
+    "en": "Space Station (~400 km)"
+   }
+  }
+ ],
+ "trailer": {
+  "pick": [
+   0,
+   17,
+   "countdown"
+  ],
+  "top1": {
+   "tr": "HER SANİYE 1 CM",
+   "en": "+1 CM EVERY SECOND"
+  },
+  "top2": {
+   "tr": "UZASAYDIM?",
+   "en": "FOR 1 YEAR?"
+  },
+  "btn": {
+   "tr": "TAM VİDEO",
+   "en": "FULL VIDEO"
+  },
+  "end1": {
+   "tr": "1 YIL SONRA?",
+   "en": "AFTER 1 YEAR?"
+  },
+  "end2": {
+   "tr": "Sonu tam videoda!",
+   "en": "Ending in full video!"
+  }
+ }
+}
