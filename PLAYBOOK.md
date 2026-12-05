@@ -52,8 +52,8 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | Tarih (GMT+3) | Kanal | Video | Durum |
 |---|---|---|---|
 | 6 Ara 08:50 | TR | Eğer Her Saniye 1 CM Uzasaydım? 1 Yıl Sonra Nerede Oldum? (https://youtu.be/KIy2nblwYhI) | planlı |
-| 6 Ara 16:50 | EN | What If I Grew 1 CM Every Second? (başlık/açıklama spoiler'sız yapılmalı) | planlı |
-| 6 Ara 18:00 | TR | Merak Shorts'u 1 (v/teaser001_tr.mp4) | yapılacak |
+| 6 Ara 16:50 | EN | What If I Grew 1 CM Every Second? Where Am I After 1 Year? (https://youtu.be/uysuBUsskVk, başlık/açıklama düzeltildi) | planlı |
+| 6 Ara 18:00 | TR | Merak Shorts'u 1 (v/teaser001_tr.mp4) | planlı |
 | 7 Ara 02:00 | EN | Teaser Short 1 (v/teaser001_en.mp4) | yapılacak |
 | 7 Ara 08:50 | TR | Eğer Her Saat Kilom 2 Katına Çıksaydı? 83. Saatte Olanlara İnanamayacaksın (v/long002b_tr.mp4, yeni giriş) | planlı |
 | 7 Ara 16:50 | EN | What If My Weight Doubled Every Hour? (v/long002b_en.mp4, yeni giriş) | yapılacak |
