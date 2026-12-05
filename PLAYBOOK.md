@@ -10,6 +10,11 @@
 - **Sonu asla açık etme.** Giriş (hook) seslendirmesi, başlık, açıklama, küçük resim ve Shorts sonucu söylemez; sadece merak ettirir ("1 yıl sonra nerede oldum?", "83. saatte olanlara inanamayacaksın").
 - **Shorts = bağımsız dikey merak videosu** (kod/render_short.py, episodes/teaserXXX_tr/en.json): hikâyeyi son aşamadan ÖNCE keser, son kartta "Cevap tam videoda, kanalda!" der. Uzun videodan kesilmiş fragman kullanma; sonucu gösteren Shorts yükleme.
 
+## 7 GÜNLÜK PLAN KURALI (kullanıcı sadece hafta sonları Claude'a bakabiliyor)
+- Kuyruk her zaman en az 7 gün ileriye dolu olsun. Bilgisayar açıkken (özellikle hafta sonu) eksik günlerin hepsini toplu üret ve planla.
+- Kullanıcı hafta sonu yeni fikir onaylar; onaylı fikir biterse yeni bölüm üretme, özetle onay iste.
+- 8–13 Ara planı (hepsi onaylı): 8 Salı özür dileme · 9 Çarşamba milisaniyede 1 TL · 10 Perşembe kedi tüyü · 11 Cuma alkış · 12 Cumartesi radyoaktif · 13 Pazar Güneş yaklaşıyor. Her gün: TR uzun 08.50, EN uzun 16:50, TR merak Shorts'u 18:00, EN merak Shorts'u ertesi gün 02:00 (GMT+3).
+
 ## Takvim kuralı
 - Her gün: 1 uzun video (TR 08.50, EN 16:50 GMT+3) + o bölümün bağımsız merak Shorts'u (sonu göstermez) (TR 18:00 GMT+3, EN 02:00 GMT+3 ertesi gün = 18:00 NY).
 - Her zaman en az 2 gün ileriye planlanmış video olsun. Planlı kuyruk 2 günün altına düşerse yeni bölüm üret.
