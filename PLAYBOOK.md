@@ -59,11 +59,13 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | 7 Ara 16:50 | EN | What If My Weight Doubled Every Hour? (v/long002b_en.mp4, yeni giriş) | yapılacak |
 | 7 Ara 18:00 / 8 Ara 02:00 | TR/EN | Bölüm 2 merak Shorts'u — render_weight için dikey sürüm yok; yeni bir dikey kilo şablonu yaz (sonu göstermeden) | yapılacak |
 
-## Fikir kuyruğu (YouTube'da 5 Ara 2026'da arandı; TR ve EN'de birebir benzeri BULUNAMAYANLAR)
-Kullanıcı isteği: daha önce yapılmış konuları seçme. Yeni fikir eklemeden önce YouTube'da TR ve EN arat.
-1. Her saniye bir bardak çay doldursaydım? (İstanbul'u ne zaman çay basar: küvet → olimpik havuz → Haliç → ...) — TR/EN yok
-2. Her saniye bir helyum balonu bağlasaydım? (balon başına ~14 g kaldırma; kaçıncı dakikada havalanırım, ne kadar yükselirim) — TR yok, EN'de sadece küçük oyun videoları
-3. Her saniye bir abone kazansaydım? (1 gün 86.400, 1 yıl 31,5 milyon; dünyanın en büyük kanallarıyla kıyas) — TR yok
-4. Her saniye bir kedim olsaydı? (EN'de yok; TR'de 0 izlenmeli tek örnek var)
-5. Her saniye apartmanıma bir kat eklenseydi? (TR'de yok; EN'de var)
-Yapılmış oldukları için seçme: 1 cm küçülme, 1 TL/1 dolar kazanma, hız 2 katı, 10 kat büyüme, Ay'ın yaklaşması, Dünya'nın hızlanması, Wi-Fi hızı, ayakkabı numarası, telefon büyümesi, yaşlanma.
+## Fikir kuyruğu — yurt dışında trend, Türkiye'de YAPILMAMIŞ (5 Ara 2026 araması)
+Kural: Yurt dışında çok izlenen formatı al, Türkçeye/Türk izleyiciye uyarla; Türkçede birebir yapılmışsa seçme. Üretmeden önce YouTube'da Türkçe arat.
+Sıra (yukarıdan aşağı):
+1. **Her özür dilediğimde 1 cm uzasaydım?** — EN "What If You Grew 1 Inch Every Time You Said Sorry?" 378 bin / 3 hafta. TR'de yok. Ölçek şablonu (render_long.py) uygun: zaman çizelgesi yerine "1. özür, 10. özür, 1 günlük özür, 1 yıllık özür..." (ortalama günlük özür sayısını kaynakla doğrula).
+2. **Her milisaniyede 1 TL kazansaydım?** — EN "$1 Every Millisecond" 970 bin, "Quectosecond" 1,4 Mn. TR'de sadece "her saniye 1 TL" var, milisaniye/nanosaniye yok. Yeni "para" şablonu gerekir; güncel Türkiye fiyatlarını (simit, araba, ev, İstanbul'daki bir gökdelen vb.) web'den doğrula.
+3. **Kedimin tüyleri her saniye 1 cm uzasaydı?** — kullanıcının fikri; TR'de yok. Kömür'ün kedisi; tüyler evi, sokağı, İstanbul'u kaplıyor (ölçek şablonundan uyarlanabilir).
+4. **Her alkışım 2 kat daha gürültülü olsaydı?** — EN "Every Clap Twice as Loud" 80 bin / 3 gün. TR'de yok. Her ikiye katlanma ≈ +6 dB; konuşma → konser → jet motoru → ... (desibel değerlerini doğrula).
+5. **Her saniye %1 daha radyoaktif olsaydım?** — EN 983 bin / 4 hafta. TR'de yok. Korkutucu/rahatsız edici olmadan, eğlenceli-bilimsel tonda anlat.
+6. **Güneş her saniye 5 km yaklaşsaydı?** — EN 15 bin. TR'de birebir yok.
+YAPILMIŞ (seçme): çayın sıcaklığı her saniye 2 katı (TR 1,2 bin), bir bardak çay her saniye ikiye katlansaydı (TR 790 bin), IQ ikiye katlansaydı (TR 319 bin), yalan başına para, kalp atışı başına para, 1 cm küçülme, her saniye 1 TL, hız 2 katı, Ay'ın yaklaşması, Dünya'nın hızlanması, Wi-Fi, ayakkabı numarası, telefon.
