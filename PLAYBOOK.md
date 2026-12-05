@@ -59,10 +59,11 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | 7 Ara 16:50 | EN | What If My Weight Doubled Every Hour? (v/long002b_en.mp4, yeni giriş) | yapılacak |
 | 7 Ara 18:00 / 8 Ara 02:00 | TR/EN | Bölüm 2 merak Shorts'u — render_weight için dikey sürüm yok; yeni bir dikey kilo şablonu yaz (sonu göstermeden) | yapılacak |
 
-## Fikir kuyruğu (trend verisiyle)
-1. Her saniye 1 cm küçülseydim? (TR'de benzeri 47 bin izlenme) — ölçek şablonu, mikro nesneler (karınca, hücre, atom) eklenmeli
-2. Her saniye 1 TL kazansaydım? (TR'de benzeri 1 Mn izlenme) — yeni "para" şablonu
-3. Hızım her saniye 2 katına çıksaydı? (EN'de 1,5 Mn) — ses hızı, ışık hızı sınırı
-4. Her saat 10 kat büyüseydim? (TR uzun 98 bin)
-5. Her saat vücut sıcaklığım 2 katına çıksaydı?
-6. Herkes bana 1 saniyesini verseydi?
+## Fikir kuyruğu (YouTube'da 5 Ara 2026'da arandı; TR ve EN'de birebir benzeri BULUNAMAYANLAR)
+Kullanıcı isteği: daha önce yapılmış konuları seçme. Yeni fikir eklemeden önce YouTube'da TR ve EN arat.
+1. Her saniye bir bardak çay doldursaydım? (İstanbul'u ne zaman çay basar: küvet → olimpik havuz → Haliç → ...) — TR/EN yok
+2. Her saniye bir helyum balonu bağlasaydım? (balon başına ~14 g kaldırma; kaçıncı dakikada havalanırım, ne kadar yükselirim) — TR yok, EN'de sadece küçük oyun videoları
+3. Her saniye bir abone kazansaydım? (1 gün 86.400, 1 yıl 31,5 milyon; dünyanın en büyük kanallarıyla kıyas) — TR yok
+4. Her saniye bir kedim olsaydı? (EN'de yok; TR'de 0 izlenmeli tek örnek var)
+5. Her saniye apartmanıma bir kat eklenseydi? (TR'de yok; EN'de var)
+Yapılmış oldukları için seçme: 1 cm küçülme, 1 TL/1 dolar kazanma, hız 2 katı, 10 kat büyüme, Ay'ın yaklaşması, Dünya'nın hızlanması, Wi-Fi hızı, ayakkabı numarası, telefon büyümesi, yaşlanma.
