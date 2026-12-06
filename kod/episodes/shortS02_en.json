@@ -1,0 +1,160 @@
+{
+ "id": "shortS02_en",
+ "lang": "en",
+ "title": "WHAT IF MY CAT DOUBLED EVERY SECOND?",
+ "music": "music/komiku_action_epic.mp3",
+ "hero": "cat",
+ "base_value": 0.25,
+ "cam_min": 2.1,
+ "cam_k": 1.15,
+ "fmt": "len",
+ "voice": 0,
+ "speed": 1.2,
+ "hook": {
+  "label": "START",
+  "pose": "point",
+  "expr": "happy",
+  "kexpr": "happy",
+  "say": "This is my cat, Smokey. Every second, she doubles in size. Let's see how far this goes.",
+  "cap": "This is my cat Smokey. Every second she DOUBLES. How far will it go?"
+ },
+ "stages": [
+  {
+   "value": 0.5,
+   "label": "SECOND 1",
+   "short": "1s",
+   "pose": "idle",
+   "expr": "happy",
+   "kexpr": "curious",
+   "say": "Second one. Half a meter. Just a slightly chubby cat.",
+   "cap": "Second 1: 50 cm. Just a slightly chubby cat."
+  },
+  {
+   "value": 2.0,
+   "label": "SECOND 3",
+   "short": "3s",
+   "pose": "hands_head",
+   "expr": "curious",
+   "kexpr": "surprised",
+   "say": "Second three. Two meters! Now she could pick ME up.",
+   "cap": "Second 3: 2 meters! Now she could pick ME up."
+  },
+  {
+   "value": 8.0,
+   "label": "SECOND 5",
+   "short": "5s",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "worried",
+   "say": "Second five. Eight meters. She's using the roof as a bed.",
+   "cap": "Second 5: 8 meters. She's using the roof as a bed."
+  },
+  {
+   "value": 32.0,
+   "label": "SECOND 7",
+   "short": "7s",
+   "pose": "hands_head",
+   "expr": "happy",
+   "kexpr": "scared",
+   "say": "Second seven. Thirty two meters. Her purring shakes the whole street.",
+   "cap": "Second 7: 32 meters. Her purring shakes the whole street."
+  },
+  {
+   "value": 128.0,
+   "label": "SECOND 9",
+   "short": "9s",
+   "pose": "point",
+   "expr": "curious",
+   "kexpr": "surprised",
+   "say": "Second nine. A hundred and twenty eight meters. She thinks the Galata Tower is a scratching post.",
+   "cap": "Second 9: 128 m. She thinks Galata Tower is a scratching post."
+  },
+  {
+   "value": 1024.0,
+   "label": "SECOND 12",
+   "short": "12s",
+   "pose": "arms_up",
+   "expr": "happy",
+   "kexpr": "scared",
+   "say": "Second twelve. One kilometer! The Burj Khalifa looks like a toy mouse.",
+   "cap": "Second 12: 1 km! Burj Khalifa looks like a toy mouse."
+  },
+  {
+   "value": 8192.0,
+   "label": "SECOND 15",
+   "short": "15s",
+   "pose": "wave",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Second fifteen. Eight kilometers! She's sitting next to Everest. And she's still growing.",
+   "cap": "Second 15: 8 km! She's sitting next to Everest. And still growing..."
+  }
+ ],
+ "objects": [
+  {
+   "kind": "house",
+   "x": 2.6,
+   "w": 6,
+   "h": 8,
+   "label": "House (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 10,
+   "w": 12,
+   "h": 30,
+   "label": "10-floor building"
+  },
+  {
+   "kind": "tower",
+   "x": 40,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Tower (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 310,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Khalifa (828 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 6500,
+   "w": 12000,
+   "h": 8849,
+   "label": "Everest (8,849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -1800,
+   "alt": 2000,
+   "w": 1600,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 2600,
+   "alt": 2400,
+   "w": 1900,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 900,
+   "alt": 5900,
+   "w": 2300,
+   "minpx": 90
+  }
+ ],
+ "end": {
+  "big": "WHAT HAPPENS AT SECOND 20?",
+  "sub": "Guess in the comments!",
+  "next_label": "YESTERDAY'S VIDEO:",
+  "next": "My weight doubled every hour?",
+  "cta": "SUBSCRIBE!",
+  "say": "What do you think happens at second twenty? Guess in the comments, and don't forget to subscribe!",
+  "cap": "What happens at second 20? Comment below!"
+ }
+}

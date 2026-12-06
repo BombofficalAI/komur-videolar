@@ -377,7 +377,9 @@ def draw_ui(ctx, ep, lang, seg, lt, hf, el, prog):
     ctx.save(); ctx.translate(W - 278, 212); ctx.scale(sc, sc)
     text(ctx, seg["label"], 0, 0, 62, fill=(1.0, 0.84, 0.1), sw=10)
     ctx.restore()
-    text(ctx, ("BOYUM: " if lang == "tr" else "HEIGHT: ") + fmt_len(hf, lang), W - 278, 285, 50, sw=8)
+    vl = ep.get("vlabel", {"tr": "BOYUM: ", "en": "HEIGHT: "})[lang]
+    vv = ep["vfmt"](hf, lang) if "vfmt" in ep else fmt_len(hf, lang)
+    text(ctx, vl + vv, W - 278, 285, 50 if len(vl + vv) < 16 else 50 * 16 / len(vl + vv), sw=8)
 
 def draw_countdown(ctx, seg, lt):
     vt = lt - seg["vstart"]

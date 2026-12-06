@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Dikey Shorts, büyüyen 'kahraman' ile (kedi / ağaç / apartman / beyin). Kömür yanında normal boyda durur.
+python3 render_hero.py episodes/shortS02_tr.json out/x.mp4 [--preview DIR]
+Sahne değerleri: stage["value"] (metre, kahramanın boyu). Gösterilen sayı: ep["fmt"] = len | iq | floors."""
+import json, math, os, subprocess, sys
+import numpy as np, cairo
+import render_short as S          # dikey ayarlar + ses üretimi
+import render_scale as R
+import render_long as L
+import render_v2 as V
+from render_scale import clamp, ease, back_out, text, rrect, stroke_fill
+
+W, H, GY = 1080, 1920, 1500
+HX = 560                          # kahramanın dünya x=0 noktası
+R.FIG_X = HX
+FPX = 860
+OL = (1, 1, 1)
+
+# ------------------------------------------------------------ kahramanlar
+def draw_cat(ctx, x, gy, h, t, expr):
+    """Sağa bakan gri kedi. x = ön ayak hizası, gövde sola uzanır. h = kulak ucuna kadar boy."""
+    if h < 2:
+        return
+    lw = max(1.0, 0.012 * h)
+    body = (0.42, 0.44, 0.5); dark = (0.3, 0.31, 0.36); belly = (0.78, 0.79, 0.84)
+    bx0, bx1 = x - 1.25 * h, x - 0.05 * h
+    by = gy - 0.42 * h
+    # kuyruk
+    sw = math.sin(t * 2.6) * 0.12 * h
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(bx0 + 0.08 * h, by - 0.05 * h)
+    ctx.curve_to(bx0 - 0.35 * h, by - 0.1 * h, bx0 - 0.3 * h + sw, by - 0.6 * h, bx0 - 0.12 * h + sw, by - 0.78 * h)
+    ctx.set_source_rgb(*OL); ctx.set_line_width(0.11 * h + 2 * lw); ctx.stroke_preserve()
+    ctx.set_source_rgb(*dark); ctx.set_line_width(0.11 * h); ctx.stroke()
+    # bacaklar
+    for lx, ph in ((bx0 + 0.18 * h, 0), (bx0 + 0.36 * h, 1.4), (bx1 - 0.3 * h, 2.1), (bx1 - 0.12 * h, 0.7)):
+        ctx.move_to(lx, by); ctx.line_to(lx, gy - 0.04 * h)
+        ctx.set_source_rgb(*OL); ctx.set_line_width(0.12 * h + 2 * lw); ctx.stroke_preserve()
+        ctx.set_source_rgb(*body); ctx.set_line_width(0.12 * h); ctx.stroke()
+        ctx.save(); ctx.translate(lx + 0.02 * h, gy - 0.035 * h); ctx.scale(0.09 * h, 0.045 * h); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+        stroke_fill(ctx, belly, lw, OL)
+    # gövde
+    ctx.save(); ctx.translate((bx0 + bx1) / 2, by); ctx.scale((bx1 - bx0) / 2, 0.24 * h); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    stroke_fill(ctx, body, lw * 1.4, OL)
+    ctx.save(); ctx.translate((bx0 + bx1) / 2 + 0.05 * h, by + 0.1 * h); ctx.scale((bx1 - bx0) * 0.33, 0.1 * h); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgb(*belly); ctx.fill()
+    for i in range(3):                      # çizgiler
+        sx = bx0 + (0.3 + 0.17 * i) * h
+        ctx.move_to(sx, by - 0.23 * h); ctx.line_to(sx + 0.05 * h, by - 0.1 * h)
+        ctx.set_source_rgb(*dark); ctx.set_line_width(0.035 * h); ctx.stroke()
+    # kafa
+    hx, hy, hr = x - 0.02 * h, gy - 0.72 * h, 0.21 * h
+    for d in (-1, 1):                       # kulaklar
+        ctx.move_to(hx + d * 0.17 * h, hy - 0.08 * h); ctx.line_to(hx + d * 0.15 * h, hy - 0.28 * h); ctx.line_to(hx + d * 0.03 * h, hy - 0.17 * h); ctx.close_path()
+        stroke_fill(ctx, body, lw * 1.4, OL)
+        ctx.move_to(hx + d * 0.14 * h, hy - 0.12 * h); ctx.line_to(hx + d * 0.135 * h, hy - 0.22 * h); ctx.line_to(hx + d * 0.07 * h, hy - 0.16 * h); ctx.close_path()
+        ctx.set_source_rgb(0.95, 0.6, 0.65); ctx.fill()
+    ctx.save(); ctx.translate(hx, hy); ctx.scale(hr * 1.08, hr); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    stroke_fill(ctx, body, lw * 1.4, OL)
+    if h > 14:
+        blink = (t % 3.1) < 0.12
+        big = 1.25 if expr in ("surprised", "scared") else 1.0
+        for d in (-1, 1):
+            ex, ey = hx + d * 0.085 * h, hy - 0.02 * h
+            if blink:
+                ctx.move_to(ex - 0.04 * h, ey); ctx.line_to(ex + 0.04 * h, ey)
+                ctx.set_source_rgb(0.05, 0.05, 0.06); ctx.set_line_width(0.012 * h); ctx.stroke(); continue
+            ctx.save(); ctx.translate(ex, ey); ctx.scale(0.05 * h * big, 0.06 * h * big); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+            ctx.set_source_rgb(0.75, 0.92, 0.3); ctx.fill()
+            ctx.save(); ctx.translate(ex + 0.01 * h, ey); ctx.scale(0.018 * h * big, 0.05 * h * big); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+            ctx.set_source_rgb(0.05, 0.05, 0.06); ctx.fill()
+            ctx.arc(ex + 0.022 * h, ey - 0.025 * h, 0.012 * h, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+        ctx.move_to(hx - 0.025 * h, hy + 0.06 * h); ctx.line_to(hx + 0.025 * h, hy + 0.06 * h); ctx.line_to(hx, hy + 0.09 * h); ctx.close_path()
+        ctx.set_source_rgb(0.95, 0.55, 0.62); ctx.fill()
+        ctx.set_source_rgb(0.12, 0.12, 0.14); ctx.set_line_width(0.01 * h)
+        ctx.move_to(hx, hy + 0.09 * h); ctx.curve_to(hx - 0.01 * h, hy + 0.12 * h, hx - 0.05 * h, hy + 0.12 * h, hx - 0.06 * h, hy + 0.1 * h); ctx.stroke()
+        ctx.move_to(hx, hy + 0.09 * h); ctx.curve_to(hx + 0.01 * h, hy + 0.12 * h, hx + 0.05 * h, hy + 0.12 * h, hx + 0.06 * h, hy + 0.1 * h); ctx.stroke()
+        ctx.set_source_rgba(1, 1, 1, 0.9); ctx.set_line_width(max(1, 0.006 * h))
+        for d in (-1, 1):
+            for k in (-1, 0, 1):
+                ctx.move_to(hx + d * 0.08 * h, hy + 0.08 * h); ctx.line_to(hx + d * 0.28 * h, hy + 0.07 * h + k * 0.04 * h); ctx.stroke()
+
+def draw_tree(ctx, x, gy, h, t, expr):
+    if h < 2:
+        return
+    lw = max(1.0, 0.008 * h)
+    tw = max(2, 0.07 * h)
+    ctx.move_to(x - tw, gy); ctx.line_to(x - tw * 0.55, gy - 0.55 * h); ctx.line_to(x + tw * 0.55, gy - 0.55 * h); ctx.line_to(x + tw, gy); ctx.close_path()
+    stroke_fill(ctx, (0.5, 0.32, 0.18), lw, OL)
+    sw = math.sin(t * 1.4) * 0.01 * h
+    for dx, dy, rr, c in ((-0.17, 0.62, 0.2, (0.18, 0.55, 0.22)), (0.17, 0.62, 0.2, (0.18, 0.55, 0.22)),
+                          (0, 0.72, 0.24, (0.22, 0.62, 0.25)), (-0.11, 0.84, 0.17, (0.26, 0.68, 0.28)), (0.11, 0.84, 0.17, (0.26, 0.68, 0.28)),
+                          (0, 0.86, 0.14, (0.3, 0.72, 0.3))):
+        ctx.arc(x + dx * h + sw, gy - dy * h, rr * h, 0, 2 * math.pi); stroke_fill(ctx, c, lw, OL)
+    if h > 40:
+        for dx, dy in ((-0.12, 0.66), (0.14, 0.75), (0.02, 0.82), (-0.06, 0.6)):
+            ctx.arc(x + dx * h + sw, gy - dy * h, 0.022 * h, 0, 2 * math.pi); ctx.set_source_rgb(0.9, 0.15, 0.15); ctx.fill()
+
+def draw_apartment(ctx, x, gy, h, t, expr, floors=1, s=1.0):
+    wpx = 14 * s
+    lw = max(1.0, min(4, 0.02 * wpx))
+    x0 = x - wpx / 2
+    ctx.rectangle(x0, gy - h, wpx, h); stroke_fill(ctx, (0.93, 0.82, 0.62), lw, (0.35, 0.25, 0.2))
+    fh = h / max(1, floors)
+    if fh > 6:
+        n = int(floors)
+        y_top = max(0, gy - h)
+        k0 = max(0, int((gy - H) / fh) - 1)
+        for k in range(k0, n):
+            yb = gy - (k + 1) * fh
+            if yb > gy or yb + fh < -20:
+                continue
+            for j in range(3):
+                wx = x0 + wpx * (0.12 + 0.3 * j)
+                ctx.rectangle(wx, yb + fh * 0.25, wpx * 0.18, fh * 0.45)
+                lit = ((k * 7 + j * 3) % 5) == 0
+                ctx.set_source_rgb(*((1.0, 0.86, 0.4) if lit else (0.45, 0.65, 0.85))); ctx.fill()
+    elif h > 30:
+        g = cairo.LinearGradient(x0, 0, x0 + wpx, 0)
+        g.add_color_stop_rgba(0, 0.45, 0.65, 0.85, 0.5); g.add_color_stop_rgba(1, 0.3, 0.5, 0.7, 0.5)
+        ctx.rectangle(x0 + wpx * 0.1, gy - h * 0.98, wpx * 0.8, h * 0.96); ctx.set_source(g); ctx.fill()
+    if floors <= 2:
+        ctx.rectangle(x - wpx * 0.08, gy - min(h, 2.2 * s), wpx * 0.16, min(h, 2.2 * s)); stroke_fill(ctx, (0.5, 0.3, 0.15), lw)
+
+def draw_brain_komur(ctx, x, gy, h, t, pose, expr, s):
+    """Kömür (1,75 m gövde ölçeği) + kafasından fışkıran dev beyin. h = toplam boy px."""
+    body = 1.75 * s
+    head = L.figure3(ctx, x, gy, body, t, pose, expr)
+    extra = h - body
+    if extra <= 0.5:
+        return
+    bw = extra * 1.25
+    cx, cy = x, gy - body * 0.93 - extra / 2
+    lw = max(1.2, 0.01 * bw)
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(bw / 2, extra / 2)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(lw * 3); ctx.stroke_preserve()
+    pulse = 0.04 * math.sin(t * 5)
+    ctx.set_source_rgb(0.98, 0.6 + pulse, 0.72); ctx.fill()
+    if bw > 30:
+        ctx.set_source_rgb(0.85, 0.38, 0.52); ctx.set_line_width(max(1, 0.018 * bw)); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(cx, cy - extra * 0.48); ctx.line_to(cx, cy + extra * 0.45); ctx.stroke()
+        for i in range(10):
+            a = i / 10 * 2 * math.pi
+            r1 = 0.18 + 0.12 * ((i * 7) % 3)
+            px, py = cx + math.cos(a) * bw * 0.5 * r1 * 1.6, cy + math.sin(a) * extra * 0.5 * r1 * 1.6
+            ctx.move_to(px, py)
+            ctx.curve_to(px + bw * 0.08, py - extra * 0.1, px + bw * 0.14, py + extra * 0.08, px + bw * 0.2 * math.cos(a + 1), py + extra * 0.18 * math.sin(a + 1))
+            ctx.stroke()
+        if bw > 120:     # parıltı
+            for i in range(4):
+                a = t * 1.5 + i * 1.57
+                ctx.arc(cx + math.cos(a) * bw * 0.56, cy + math.sin(a) * extra * 0.56, max(3, bw * 0.012), 0, 2 * math.pi)
+                ctx.set_source_rgba(1, 0.95, 0.4, 0.9); ctx.fill()
+
+# ------------------------------------------------------------ zaman çizelgesi
+def build_timeline(ep, vo):
+    SR = 44100
+    vd = [len(v) / SR for v in vo]
+    base = ep["base_value"]
+    segs = []
+    hk = ep["hook"]
+    segs.append(dict(kind="hook", dur=vd[0] + 0.5, frm=base, to=base, label=hk["label"], cap=hk["cap"], pose=hk["pose"],
+                     expr=hk["expr"], kexpr=hk.get("kexpr", hk["expr"]), idx=-1, vstart=0.15, vdur=vd[0], floors=hk.get("floors", 1)))
+    prev = base
+    for i, st in enumerate(ep["stages"]):
+        segs.append(dict(kind="stage", dur=max(3.0, vd[i + 1] + 0.35 + 0.45), frm=prev, to=st["value"], label=st["label"], cap=st["cap"],
+                         pose=st["pose"], expr=st["expr"], kexpr=st.get("kexpr", st["expr"]), idx=i, vstart=0.35, vdur=vd[i + 1],
+                         floors=st.get("floors", 1), pfloors=segs[-1]["floors"]))
+        prev = st["value"]
+    e = ep["end"]
+    segs.append(dict(kind="end", dur=vd[-1] + 1.4, frm=prev, to=prev, label=ep["stages"][-1]["label"], cap=e["cap"], pose="wave",
+                     expr=ep["stages"][-1]["expr"], kexpr="happy", idx=len(ep["stages"]) - 1, vstart=0.2, vdur=vd[-1],
+                     floors=segs[-1]["floors"]))
+    t = 0
+    for sg in segs:
+        sg["t0"] = t; t += sg["dur"]
+    return segs, t
+
+def fmt_value(ep, v, seg, e1):
+    f = ep.get("fmt", "len")
+    lang = ep["lang"]
+    if f == "iq":
+        iq = 100 * v / ep["base_value"] if v > ep["base_value"] * 1.001 else 100
+        iq = int(round(iq))
+        n = f"{iq:,}".replace(",", "." if lang == "tr" else ",")
+        return f"IQ {n}"
+    if f == "floors":
+        fl = seg.get("pfloors", seg["floors"]) + (seg["floors"] - seg.get("pfloors", seg["floors"])) * e1
+        fl = int(round(fl))
+        n = f"{fl:,}".replace(",", "." if lang == "tr" else ",")
+        return (f"{n} KAT" if lang == "tr" else f"{n} FLOORS" if fl != 1 else "1 FLOOR")
+    return R.fmt_len(v) if lang == "tr" else L.fmt_len(v, "en")
+
+# ------------------------------------------------------------ kare
+def render_frame(ctx, ep, segs, t):
+    seg, lt = V.state_at(segs, t)
+    a, b = math.log(seg["frm"]), math.log(seg["to"])
+    e1 = ease(lt / 0.7)
+    e2 = ease((lt - 0.15) / 0.8)
+    hf = math.exp(a + (b - a) * e1)
+    hc = max(math.exp(a + (b - a) * e2), hf / 1.35)
+    cmin = ep.get("cam_min", 0)
+    cam = R.Cam(FPX / max(hc * ep.get("cam_k", 1.0), cmin))
+    s = cam.s
+    st = seg["kind"] == "stage"
+    punch = 1 + 0.05 * (1 - clamp(lt / 0.3)) if st else 1
+    shake = (math.sin(lt * 90) * 7 * (1 - clamp(lt / 0.35))) if st else 0
+    ctx.save()
+    ctx.translate(W / 2 + shake, H / 2); ctx.scale(punch, punch); ctx.translate(-W / 2, -H / 2)
+    R.draw_world(ctx, cam, t)
+    objs = ep["objects"]
+    for o in objs:
+        if o["kind"] == "mountain":
+            R.draw_object(ctx, o, cam, t)
+    for o in objs:
+        if o["kind"] == "mountain":
+            continue
+        if o["kind"] in ("giraffe", "eiffel", "statue", "meteors"):
+            L.draw_extra(ctx, o, cam, t)
+        else:
+            R.draw_object(ctx, o, cam, t)
+    hero = ep["hero"]
+    hpx = hf * s
+    kpx = 1.75 * s
+    if hero == "cat":
+        kx = cam.X(max(ep.get("komur_x", 0.5), hf * 0.32 + 0.3))
+        if kpx >= 3:
+            L.figure3(ctx, kx, GY, kpx, t, seg["pose"], seg["kexpr"])
+            if kpx < 40 and kx < W - 20:
+                arrow_label(ctx, kx, GY - kpx, "BEN" if ep["lang"] == "tr" else "ME")
+        draw_cat(ctx, HX, GY, hpx, t, seg["expr"])
+    elif hero == "tree":
+        kx = cam.X(max(ep.get("komur_x", 0.9), hf * 0.3 + 0.6))
+        draw_tree(ctx, HX, GY, hpx, t, seg["expr"])
+        if kpx >= 3:
+            L.figure3(ctx, kx, GY, kpx, t, seg["pose"], seg["kexpr"])
+            if kpx < 40 and kx < W - 20:
+                arrow_label(ctx, kx, GY - kpx, "BEN" if ep["lang"] == "tr" else "ME")
+    elif hero == "apartment":
+        fl = seg.get("pfloors", seg["floors"]) + (seg["floors"] - seg.get("pfloors", seg["floors"])) * e1
+        draw_apartment(ctx, HX, GY, hpx, t, seg["expr"], fl, s)
+        top = GY - hpx
+        if kpx >= 3:
+            L.figure3(ctx, HX + 2 * s, top, kpx, t, seg["pose"], seg["kexpr"])
+        if kpx < 40:
+            arrow_label(ctx, HX + 2 * s, top - max(kpx, 2), "BEN" if ep["lang"] == "tr" else "ME")
+    elif hero == "brain":
+        draw_brain_komur(ctx, HX, GY, hpx, t, seg["pose"], seg["kexpr"], s)
+        if kpx < 40:
+            arrow_label(ctx, HX, GY - kpx, "BEN" if ep["lang"] == "tr" else "ME", side=True)
+    ctx.restore()
+    n = len(ep["stages"])
+    idx = seg["idx"]
+    prog = clamp(0 if idx < 0 else (idx + (e1 if st else 1)) / n)
+    draw_ui(ctx, ep, seg["label"], lt if seg["kind"] != "end" else 1, fmt_value(ep, hf, seg, e1), idx, n, prog)
+    if seg["kind"] == "end":
+        R.draw_end(ctx, ep["end"], lt)
+    else:
+        V.draw_caption(ctx, seg, lt)
+    if st and lt < 0.14:
+        ctx.rectangle(0, 0, W, H); ctx.set_source_rgba(1, 1, 1, 0.45 * (1 - lt / 0.14)); ctx.fill()
+
+def arrow_label(ctx, x, y, s, side=False):
+    y = clamp(y, 640, GY)
+    if side:
+        x2 = x + 150
+        ctx.move_to(x2 - 20, y - 30); ctx.line_to(x + 18, y - 6)
+    else:
+        ctx.move_to(x, y - 80); ctx.line_to(x, y - 14)
+    ctx.set_source_rgb(1, 0.84, 0.1); ctx.set_line_width(6); ctx.stroke()
+    if side:
+        ctx.move_to(x + 10, y - 2); ctx.line_to(x + 38, y - 4); ctx.line_to(x + 26, y - 26); ctx.close_path()
+        ctx.fill(); text(ctx, s, x + 175, y - 36, 40, fill=(1, 0.84, 0.1), sw=8)
+    else:
+        ctx.move_to(x - 14, y - 30); ctx.line_to(x + 14, y - 30); ctx.line_to(x, y - 8); ctx.close_path(); ctx.fill()
+        text(ctx, s, x, y - 96, 40, fill=(1, 0.84, 0.1), sw=8)
+
+def draw_ui(ctx, ep, label, label_t, vtxt, stage_idx, n_stages, prog_frac):
+    text(ctx, ep["title"], W / 2, 178, 54 if len(ep["title"]) < 30 else 54 * 30 / len(ep["title"]), fill=(1, 1, 1), sw=9)
+    x0, x1, y = 90, W - 90, 236
+    rrect(ctx, x0, y - 7, x1 - x0, 14, 7); ctx.set_source_rgba(0, 0, 0, 0.45); ctx.fill()
+    if prog_frac > 0:
+        rrect(ctx, x0, y - 7, max(14, (x1 - x0) * prog_frac), 14, 7); ctx.set_source_rgb(1.0, 0.82, 0.1); ctx.fill()
+    for i, stg in enumerate(ep["stages"]):
+        px = x0 + (x1 - x0) * i / (n_stages - 1)
+        done = i <= stage_idx
+        ctx.arc(px, y, 13 if i == stage_idx else 9, 0, 2 * math.pi)
+        stroke_fill(ctx, (1.0, 0.82, 0.1) if done else (0.75, 0.75, 0.75), 3)
+        text(ctx, stg["short"], px, y + 44, 25, fill=(1, 1, 1) if done else (0.8, 0.8, 0.8), sw=5)
+    sc = back_out(clamp(label_t / 0.3))
+    ctx.save(); ctx.translate(W / 2, 360); ctx.scale(sc, sc)
+    text(ctx, label, 0, 0, 92 if len(label) < 14 else 92 * 14 / len(label), fill=(1.0, 0.84, 0.1), sw=13)
+    ctx.restore()
+    text(ctx, vtxt, W / 2, 478, 104 if len(vtxt) < 13 else 104 * 13 / len(vtxt), fill=(1, 1, 1), sw=14)
+
+# ------------------------------------------------------------ ana
+def main():
+    ep_path, out = sys.argv[1], sys.argv[2]
+    preview = sys.argv[sys.argv.index("--preview") + 1] if "--preview" in sys.argv else None
+    root = os.path.dirname(os.path.abspath(__file__))
+    ep = json.load(open(ep_path, encoding="utf-8"))
+    vo = S.make_voices(ep, os.path.join(root, "cache", ep["id"]))
+    segs, dur = build_timeline(ep, vo)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
+    if preview:
+        os.makedirs(preview, exist_ok=True)
+        for k, sg in enumerate(segs):
+            render_frame(ctx, ep, segs, sg["t0"] + min(sg["dur"] - 0.05, sg["vstart"] + sg["vdur"] * 0.5))
+            surf.write_to_png(os.path.join(preview, f"f{k:02d}.png"))
+        print("preview", round(dur, 1)); return
+    wav = out + ".wav"
+    V.build_audio(ep, segs, dur, vo, wav, root)
+    nfr = int(round(dur * 30))
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", wav,
+                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                          "-movflags", "+faststart", "-shortest", out], stdin=subprocess.PIPE)
+    for f in range(nfr):
+        render_frame(ctx, ep, segs, f / 30); surf.flush(); p.stdin.write(bytes(surf.get_data()))
+    p.stdin.close(); p.wait(); os.remove(wav); print("ok", out, round(dur, 1))
+
+if __name__ == "__main__":
+    main()

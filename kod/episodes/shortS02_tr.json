@@ -1,0 +1,160 @@
+{
+ "id": "shortS02_tr",
+ "lang": "tr",
+ "title": "KEDİM HER SANİYE 2 KAT BÜYÜSEYDİ?",
+ "music": "music/komiku_action_epic.mp3",
+ "hero": "cat",
+ "base_value": 0.25,
+ "cam_min": 2.1,
+ "cam_k": 1.15,
+ "fmt": "len",
+ "voice": 0,
+ "speed": 1.35,
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "point",
+  "expr": "happy",
+  "kexpr": "happy",
+  "say": "Bu benim kedim Duman. Her saniye iki katına çıkıyor. Bakalım nereye kadar gidecek?",
+  "cap": "Bu benim kedim Duman. Her saniye 2 katına çıkıyor. Bakalım nereye kadar?"
+ },
+ "stages": [
+  {
+   "value": 0.5,
+   "label": "1. SANİYE",
+   "short": "1s",
+   "pose": "idle",
+   "expr": "happy",
+   "kexpr": "curious",
+   "say": "Birinci saniye. Yarım metre. Sadece biraz tombul bir kedi.",
+   "cap": "1. saniye: 50 cm. Sadece biraz tombul bir kedi."
+  },
+  {
+   "value": 2.0,
+   "label": "3. SANİYE",
+   "short": "3s",
+   "pose": "hands_head",
+   "expr": "curious",
+   "kexpr": "surprised",
+   "say": "Üçüncü saniye. İki metre! Artık o beni kucağına alabilir.",
+   "cap": "3. saniye: 2 metre! Artık o beni kucağına alabilir."
+  },
+  {
+   "value": 8.0,
+   "label": "5. SANİYE",
+   "short": "5s",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "worried",
+   "say": "Beşinci saniye. Sekiz metre. Evin çatısını yatak yaptı.",
+   "cap": "5. saniye: 8 metre. Evin çatısını yatak yaptı."
+  },
+  {
+   "value": 32.0,
+   "label": "7. SANİYE",
+   "short": "7s",
+   "pose": "hands_head",
+   "expr": "happy",
+   "kexpr": "scared",
+   "say": "Yedinci saniye. Otuz iki metre. Mırlaması bütün mahalleyi titretiyor.",
+   "cap": "7. saniye: 32 metre. Mırlaması bütün mahalleyi titretiyor."
+  },
+  {
+   "value": 128.0,
+   "label": "9. SANİYE",
+   "short": "9s",
+   "pose": "point",
+   "expr": "curious",
+   "kexpr": "surprised",
+   "say": "Dokuzuncu saniye. Yüz yirmi sekiz metre. Galata Kulesi'ni tırmalama tahtası sandı.",
+   "cap": "9. saniye: 128 metre. Galata Kulesi'ni tırmalama tahtası sandı."
+  },
+  {
+   "value": 1024.0,
+   "label": "12. SANİYE",
+   "short": "12s",
+   "pose": "arms_up",
+   "expr": "happy",
+   "kexpr": "scared",
+   "say": "On ikinci saniye. Bir kilometre! Burj Halife onun yanında oyuncak fare gibi.",
+   "cap": "12. saniye: 1 km! Burj Halife onun yanında oyuncak fare gibi."
+  },
+  {
+   "value": 8192.0,
+   "label": "15. SANİYE",
+   "short": "15s",
+   "pose": "wave",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "On beşinci saniye. Sekiz kilometre! Everest'in yanına oturdu. Ve hâlâ büyüyor.",
+   "cap": "15. saniye: 8 km! Everest'in yanına oturdu. Ve hâlâ büyüyor..."
+  }
+ ],
+ "objects": [
+  {
+   "kind": "house",
+   "x": 2.6,
+   "w": 6,
+   "h": 8,
+   "label": "Ev (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 10,
+   "w": 12,
+   "h": 30,
+   "label": "10 katlı apartman"
+  },
+  {
+   "kind": "tower",
+   "x": 40,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 310,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Halife (828 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 6500,
+   "w": 12000,
+   "h": 8849,
+   "label": "Everest (8.849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -1800,
+   "alt": 2000,
+   "w": 1600,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 2600,
+   "alt": 2400,
+   "w": 1900,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 900,
+   "alt": 5900,
+   "w": 2300,
+   "minpx": 90
+  }
+ ],
+ "end": {
+  "big": "20. SANİYEDE NE OLUR?",
+  "sub": "Tahminini yorumlara yaz!",
+  "next_label": "DÜNKÜ VİDEO:",
+  "next": "Her saat kilom 2 katına çıksaydı?",
+  "cta": "ABONE OL!",
+  "say": "Sence yirminci saniyede ne olur? Tahminini yorumlara yaz, abone olmayı unutma!",
+  "cap": "Sence 20. saniyede ne olur? Yorumlara yaz!"
+ }
+}

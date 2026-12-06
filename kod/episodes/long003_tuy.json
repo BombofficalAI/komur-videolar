@@ -1,0 +1,509 @@
+{
+ "id": "long003",
+ "base_value": 0.3,
+ "rate_per_second": 0.01,
+ "music": [
+  "music/holizna_make_funk.mp3",
+  "music/komiku_action_epic.mp3",
+  "music/komiku_tension.mp3",
+  "music/holizna_tension_in_the_air.mp3"
+ ],
+ "title": {
+  "tr": "KEDİMİN TÜYLERİ HER SANİYE 1 CM UZASAYDI?",
+  "en": "WHAT IF MY CAT'S FUR GREW 1 CM EVERY SECOND?"
+ },
+ "vlabel": {
+  "tr": "TÜY: ",
+  "en": "FUR: "
+ },
+ "hook": {
+  "label": {
+   "tr": "BAŞLANGIÇ",
+   "en": "START"
+  },
+  "pose": "point",
+  "expr": "happy",
+  "kexpr": "happy",
+  "say": {
+   "tr": "Bu benim kedim Duman. Bu sabah bir şey fark ettim: tüyleri her saniye bir santim uzuyor. İlk başta çok tatlıydı. Ama birkaç saat sonra işler kontrolden çıktı. Bir yıl sonra ne olacak? Gel, birlikte görelim!",
+   "en": "This is my cat, Smokey. This morning I noticed something: her fur is growing one centimeter every second. At first it was adorable. But a few hours later, things got out of control. What happens after one year? Let's find out together!"
+  }
+ },
+ "stages": [
+  {
+   "seconds": 1,
+   "label": {
+    "tr": "1. SANİYE",
+    "en": "1 SECOND"
+   },
+   "pose": "idle",
+   "expr": "curious",
+   "kexpr": "curious",
+   "say": {
+    "tr": "Birinci saniye. Duman'ın tüyleri bir santim uzadı. Sadece biraz kabarık görünüyor.",
+    "en": "One second. Smokey's fur grew one centimeter. She just looks a little fluffy."
+   }
+  },
+  {
+   "seconds": 10,
+   "label": {
+    "tr": "10. SANİYE",
+    "en": "10 SECONDS"
+   },
+   "pose": "idle",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": {
+    "tr": "On saniye. On santim. Pofuduk oldu! Sevmeye doyamıyorum.",
+    "en": "Ten seconds. Ten centimeters. She's so fluffy! I can't stop petting her."
+   }
+  },
+  {
+   "seconds": 30,
+   "label": {
+    "tr": "30. SANİYE",
+    "en": "30 SECONDS"
+   },
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "curious",
+   "say": {
+    "tr": "Otuz saniye. Otuz santim. Artık bir kediden çok kocaman bir yastığa benziyor.",
+    "en": "Thirty seconds. Thirty centimeters. She looks less like a cat and more like a giant pillow."
+   }
+  },
+  {
+   "seconds": 60,
+   "label": {
+    "tr": "1. DAKİKA",
+    "en": "1 MINUTE"
+   },
+   "pose": "hands_head",
+   "expr": "curious",
+   "kexpr": "worried",
+   "say": {
+    "tr": "Birinci dakika. Altmış santim. Onu taramaya çalıştım. Tarak tüylerin içinde kayboldu.",
+    "en": "One minute. Sixty centimeters. I tried to brush her. The brush got lost in the fur."
+   }
+  },
+  {
+   "seconds": 300,
+   "label": {
+    "tr": "5. DAKİKA",
+    "en": "5 MINUTES"
+   },
+   "pose": "hands_head",
+   "expr": "happy",
+   "kexpr": "surprised",
+   "say": {
+    "tr": "Beşinci dakika. Üç metre! Salon tamamen tüy doldu. Kapıdan ancak sürünerek çıkabildim.",
+    "en": "Five minutes. Three meters! The living room is full of fur. I had to crawl out the door."
+   }
+  },
+  {
+   "seconds": 600,
+   "label": {
+    "tr": "10. DAKİKA",
+    "en": "10 MINUTES"
+   },
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "worried",
+   "say": {
+    "tr": "Onuncu dakika. Altı metre. Onu bahçeye taşıdım. Komşular kar yağdı sandı.",
+    "en": "Ten minutes. Six meters. I moved her to the garden. The neighbors think it snowed."
+   }
+  },
+  {
+   "seconds": 1800,
+   "label": {
+    "tr": "30. DAKİKA",
+    "en": "30 MINUTES"
+   },
+   "pose": "idle",
+   "expr": "happy",
+   "kexpr": "curious",
+   "say": {
+    "tr": "Otuzuncu dakika. On sekiz metre. Kuşlar tüylerinin içine yuva yapmaya başladı. Duman bundan hiç memnun değil.",
+    "en": "Thirty minutes. Eighteen meters. Birds are building nests in her fur. Smokey is not happy about it."
+   }
+  },
+  {
+   "seconds": 3600,
+   "label": {
+    "tr": "1. SAAT",
+    "en": "1 HOUR"
+   },
+   "pose": "arms_up",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": {
+    "tr": "Birinci saat. Otuz altı metre! On katlı apartmandan daha kabarık. Rüzgâr esince bütün mahalle tüy içinde kalıyor.",
+    "en": "One hour. Thirty six meters! She's fluffier than a ten story building. When the wind blows, the whole street is covered in fur."
+   }
+  },
+  {
+   "seconds": 10800,
+   "label": {
+    "tr": "3. SAAT",
+    "en": "3 HOURS"
+   },
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": {
+    "tr": "Üçüncü saat. Yüz sekiz metre. Turistler onu bulut sanıp fotoğraf çektiriyor.",
+    "en": "Three hours. A hundred and eight meters. Tourists think she's a cloud and take selfies with her."
+   }
+  },
+  {
+   "seconds": 18000,
+   "label": {
+    "tr": "5. SAAT",
+    "en": "5 HOURS"
+   },
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "scared",
+   "say": {
+    "tr": "Beşinci saat. Yüz seksen metre. Tüy dökmeye başladı. Düşen bir tüy yumağı otobüs büyüklüğünde!",
+    "en": "Five hours. A hundred and eighty meters. She's started shedding. One hairball is the size of a bus!"
+   }
+  },
+  {
+   "seconds": 43200,
+   "label": {
+    "tr": "12. SAAT",
+    "en": "12 HOURS"
+   },
+   "pose": "hands_head",
+   "expr": "curious",
+   "kexpr": "worried",
+   "say": {
+    "tr": "On ikinci saat. Dört yüz otuz iki metre. Elektrik süpürgesi çağırdım. Süpürge ilk dakikada pes etti.",
+    "en": "Twelve hours. Four hundred thirty two meters. I called a vacuum cleaner. It gave up in the first minute."
+   }
+  },
+  {
+   "seconds": 86400,
+   "label": {
+    "tr": "1. GÜN",
+    "en": "1 DAY"
+   },
+   "pose": "arms_up",
+   "expr": "happy",
+   "kexpr": "surprised",
+   "say": {
+    "tr": "Birinci gün. Sekiz yüz altmış dört metre. Burj Halife'den daha kabarık. Haberlerde: dünyanın en pofuduk kedisi!",
+    "en": "Day one. Eight hundred sixty four meters. Fluffier than the Burj Khalifa. She's on the news: the fluffiest cat on Earth!"
+   }
+  },
+  {
+   "seconds": 259200,
+   "label": {
+    "tr": "3. GÜN",
+    "en": "3 DAYS"
+   },
+   "pose": "point",
+   "expr": "curious",
+   "kexpr": "curious",
+   "say": {
+    "tr": "Üçüncü gün. İki buçuk kilometre. Bulutlar tüylerine takılıyor ve orada kalıyor.",
+    "en": "Day three. Two and a half kilometers. Clouds get stuck in her fur and just stay there."
+   }
+  },
+  {
+   "seconds": 604800,
+   "label": {
+    "tr": "1. HAFTA",
+    "en": "1 WEEK"
+   },
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "cold",
+   "say": {
+    "tr": "Birinci hafta. Altı kilometre. Tüylerinin ucuna kar yağıyor. Ama içi sıcacık. Ben de içine saklandım.",
+    "en": "Week one. Six kilometers. It's snowing on the tips of her fur. But inside it's warm and cozy. I'm hiding in there too."
+   }
+  },
+  {
+   "seconds": 1209600,
+   "label": {
+    "tr": "2. HAFTA",
+    "en": "2 WEEKS"
+   },
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": {
+    "tr": "İkinci hafta. On iki kilometre. Everest'ten daha yüksek. Uçaklar rotalarını değiştirmek zorunda kaldı.",
+    "en": "Week two. Twelve kilometers. Taller than Everest. Planes have to change their routes."
+   }
+  },
+  {
+   "seconds": 2592000,
+   "label": {
+    "tr": "1. AY",
+    "en": "1 MONTH"
+   },
+   "pose": "idle",
+   "expr": "curious",
+   "kexpr": "curious",
+   "say": {
+    "tr": "Birinci ay. Yirmi altı kilometre. Tüylerinin ucu stratosferde. Orada eksi elli derece, ama Duman üşümüyor.",
+    "en": "Month one. Twenty six kilometers. Her fur reaches the stratosphere. It's minus fifty up there, but Smokey isn't cold."
+   }
+  },
+  {
+   "seconds": 5184000,
+   "label": {
+    "tr": "2. AY",
+    "en": "2 MONTHS"
+   },
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "worried",
+   "say": {
+    "tr": "İkinci ay. Elli iki kilometre. Gündüz bile tüylerinin tepesinde gökyüzü simsiyah.",
+    "en": "Month two. Fifty two kilometers. Even in daytime, the sky above her fur is pitch black."
+   }
+  },
+  {
+   "seconds": 8640000,
+   "label": {
+    "tr": "100. GÜN",
+    "en": "100 DAYS"
+   },
+   "pose": "arms_up",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": {
+    "tr": "Yüzüncü gün. Seksen altı kilometre. Kayan yıldızlar tüylerinin ucunda parıl parıl yanıyor.",
+    "en": "Day one hundred. Eighty six kilometers. Shooting stars are sparkling at the tips of her fur."
+   }
+  },
+  {
+   "seconds": 10000000,
+   "label": {
+    "tr": "116. GÜN",
+    "en": "116 DAYS"
+   },
+   "pose": "wave",
+   "expr": "happy",
+   "kexpr": "laugh",
+   "say": {
+    "tr": "Yüz on altıncı gün. Yüz kilometre! Tüyleri uzayın resmi sınırını geçti. Duman artık ilk astronot kedi!",
+    "en": "Day one hundred sixteen. A hundred kilometers! Her fur crossed the edge of space. Smokey is officially the first astronaut cat!"
+   }
+  },
+  {
+   "seconds": 15768000,
+   "label": {
+    "tr": "6. AY",
+    "en": "6 MONTHS"
+   },
+   "pose": "point",
+   "expr": "curious",
+   "kexpr": "curious",
+   "say": {
+    "tr": "Altıncı ay. Yüz elli yedi kilometre. Uzaydan bakınca Türkiye'nin üstünde gri, pofuduk bir leke görünüyor.",
+    "en": "Month six. A hundred fifty seven kilometers. From space, you can see a fluffy gray spot on the map."
+   }
+  },
+  {
+   "seconds": 31536000,
+   "label": {
+    "tr": "1. YIL",
+    "en": "1 YEAR"
+   },
+   "pose": "arms_up",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": {
+    "tr": "Ve birinci yıl! Üç yüz on beş kilometre! Uzay İstasyonu'na sadece yüz kilometre kaldı. Astronotlar camdan bize el sallıyor!",
+    "en": "And one year! Three hundred fifteen kilometers! Only a hundred kilometers to the Space Station. The astronauts are waving at us!"
+   },
+   "countdown": true,
+   "cd": {
+    "tr": "Üç... iki... bir!",
+    "en": "Three... two... one!"
+   }
+  }
+ ],
+ "end": {
+  "say": {
+   "tr": "Peki iki yıl sonra ne olurdu? Tahminini yorumlara yaz. Sıradaki videoda ne büyüsün? Abone olmayı unutma, görüşürüz!",
+   "en": "So what would happen after two years? Write your guess in the comments. What should grow next? Don't forget to subscribe. See you!"
+  },
+  "big": {
+   "tr": "PEKİ 2 YIL SONRA?",
+   "en": "WHAT ABOUT 2 YEARS?"
+  },
+  "sub": {
+   "tr": "Tahminini yorumlara yaz!",
+   "en": "Write your guess in the comments!"
+  },
+  "cta": {
+   "tr": "ABONE OL",
+   "en": "SUBSCRIBE"
+  }
+ },
+ "objects": [
+  {
+   "kind": "giraffe",
+   "x": 4.2,
+   "w": 3.2,
+   "h": 5.2,
+   "label": {
+    "tr": "Zürafa (5 m)",
+    "en": "Giraffe (5 m)"
+   }
+  },
+  {
+   "kind": "house",
+   "x": 7.5,
+   "w": 9,
+   "h": 7.5,
+   "label": {
+    "tr": "İki katlı ev",
+    "en": "Two story house"
+   }
+  },
+  {
+   "kind": "building",
+   "x": 19,
+   "w": 14,
+   "h": 28,
+   "label": {
+    "tr": "10 katlı apartman",
+    "en": "10 story building"
+   }
+  },
+  {
+   "kind": "tower",
+   "x": 52,
+   "w": 17,
+   "h": 67,
+   "lang": "tr",
+   "label": {
+    "tr": "Galata Kulesi (67 m)"
+   }
+  },
+  {
+   "kind": "statue",
+   "x": 52,
+   "w": 22,
+   "h": 93,
+   "lang": "en",
+   "label": {
+    "en": "Statue of Liberty (93 m)"
+   }
+  },
+  {
+   "kind": "eiffel",
+   "x": 190,
+   "w": 125,
+   "h": 330,
+   "label": {
+    "tr": "Eyfel Kulesi (330 m)",
+    "en": "Eiffel Tower (330 m)"
+   }
+  },
+  {
+   "kind": "skyscraper",
+   "x": 420,
+   "w": 120,
+   "h": 828,
+   "label": {
+    "tr": "Burj Halife (828 m)",
+    "en": "Burj Khalifa (828 m)"
+   }
+  },
+  {
+   "kind": "mountain",
+   "x": 11000,
+   "w": 18000,
+   "h": 8849,
+   "label": {
+    "tr": "Everest (8.849 m)",
+    "en": "Mount Everest (8,849 m)"
+   }
+  },
+  {
+   "kind": "cloud",
+   "x": -1500,
+   "alt": 1100,
+   "w": 1500,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1200,
+   "alt": 1300,
+   "w": 1800,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 3200,
+   "alt": 1500,
+   "w": 1600,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 900,
+   "alt": 5900,
+   "w": 2300,
+   "minpx": 90
+  },
+  {
+   "kind": "cloud",
+   "x": -1100,
+   "alt": 6200,
+   "w": 1700,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 4800,
+   "alt": 5600,
+   "w": 2000,
+   "minpx": 80
+  },
+  {
+   "kind": "plane",
+   "x": 1800,
+   "alt": 11000,
+   "w": 70,
+   "minpx": 70,
+   "label": {
+    "tr": "Yolcu uçağı (11 km)",
+    "en": "Airliner (11 km)"
+   }
+  },
+  {
+   "kind": "meteors",
+   "alt": 86000
+  },
+  {
+   "kind": "line",
+   "alt": 100000,
+   "label": {
+    "tr": "UZAY SINIRI · 100 km",
+    "en": "EDGE OF SPACE · 100 km"
+   }
+  },
+  {
+   "kind": "iss",
+   "x": 280000,
+   "alt": 408000,
+   "w": 109,
+   "minpx": 110,
+   "label": {
+    "tr": "Uzay İstasyonu (~400 km)",
+    "en": "Space Station (~400 km)"
+   }
+  }
+ ]
+}
