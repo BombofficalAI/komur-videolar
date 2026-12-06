@@ -1,0 +1,189 @@
+{
+ "id": "shortS01_tr",
+ "title": "HER ÖZÜRDE 1 CM UZASAYDIM?",
+ "music": "music/komiku_action_epic.mp3",
+ "base_value": 1.75,
+ "rate_per_second": 0.01,
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "hands_head",
+  "expr": "surprised",
+  "say": "Her özür dilediğimde bir santim uzuyorum. Peki bir milyon kez özür dileseydim?",
+  "cap": "Her özür dilediğimde 1 cm uzuyorum. Peki 1 milyon kez özür dileseydim?"
+ },
+ "stages": [
+  {
+   "seconds": 1,
+   "label": "1. ÖZÜR",
+   "short": "1",
+   "say": "Birinci özür. Bir metre yetmiş altı. Fark etmedim bile.",
+   "cap": "1. özür: 1,76 metre. Fark etmedim bile.",
+   "pose": "idle",
+   "expr": "curious"
+  },
+  {
+   "seconds": 10,
+   "label": "10. ÖZÜR",
+   "short": "10",
+   "say": "Onuncu özür. Bir seksen beş. Kalabalıkta en uzun benim.",
+   "cap": "10. özür: 1,85 metre. Kalabalıkta en uzun benim.",
+   "pose": "idle",
+   "expr": "happy"
+  },
+  {
+   "seconds": 100,
+   "label": "100. ÖZÜR",
+   "short": "100",
+   "say": "Yüzüncü özür. İki yetmiş beş! Kapılardan eğilerek geçiyorum.",
+   "cap": "100. özür: 2,75 metre! Kapılardan eğilerek geçiyorum.",
+   "pose": "hands_head",
+   "expr": "worried"
+  },
+  {
+   "seconds": 1000,
+   "label": "1.000. ÖZÜR",
+   "short": "1b",
+   "say": "Bininci özür. On bir metre. Evlerin çatısına tepeden bakıyorum.",
+   "cap": "1.000. özür: 11 metre. Evlerin çatısına tepeden bakıyorum.",
+   "pose": "arms_up",
+   "expr": "surprised"
+  },
+  {
+   "seconds": 10000,
+   "label": "10 BİN ÖZÜR",
+   "short": "10b",
+   "say": "On bininci özür. Yüz bir metre. Galata Kulesi ancak göğsüme geliyor.",
+   "cap": "10 bininci özür: 101 metre. Galata Kulesi ancak göğsüme geliyor.",
+   "pose": "point",
+   "expr": "happy"
+  },
+  {
+   "seconds": 100000,
+   "label": "100 BİN ÖZÜR",
+   "short": "100b",
+   "say": "Yüz bininci özür. Bir kilometre! Burj Halife yüzüme kadar geliyor.",
+   "cap": "100 bininci özür: 1 kilometre! Burj Halife yüzüme kadar geliyor.",
+   "pose": "idle",
+   "expr": "surprised"
+  },
+  {
+   "seconds": 1000000,
+   "label": "1 MİLYON ÖZÜR",
+   "short": "1M",
+   "say": "Ve bir milyonuncu özür. On kilometre! Everest kulağımın hizasında, uçaklar başımın üstünden geçiyor.",
+   "cap": "Ve 1 milyonuncu özür: 10 km! Everest kulağımın hizasında, uçaklar başımın üstünden geçiyor.",
+   "pose": "wave",
+   "expr": "laugh"
+  }
+ ],
+ "objects": [
+  {
+   "kind": "person",
+   "x": 0.9,
+   "h": 1.75,
+   "label": "Normal insan"
+  },
+  {
+   "kind": "door",
+   "x": 1.7,
+   "w": 0.95,
+   "h": 2.1
+  },
+  {
+   "kind": "house",
+   "x": 7,
+   "w": 9,
+   "h": 8,
+   "label": "Ev (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 19,
+   "w": 14,
+   "h": 30,
+   "label": "10 katlı apartman"
+  },
+  {
+   "kind": "tower",
+   "x": 62,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 330,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Halife (828 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 9000,
+   "w": 18000,
+   "h": 8849,
+   "label": "Everest (8.849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -1800,
+   "alt": 2000,
+   "w": 1600,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 2600,
+   "alt": 2400,
+   "w": 1900,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 900,
+   "alt": 5900,
+   "w": 2300,
+   "minpx": 90
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 6300,
+   "w": 1700,
+   "minpx": 70
+  },
+  {
+   "kind": "plane",
+   "x": 4200,
+   "alt": 11000,
+   "w": 70,
+   "minpx": 64,
+   "label": "Yolcu uçağı (11 km)"
+  },
+  {
+   "kind": "line",
+   "alt": 100000,
+   "label": "UZAY SINIRI · 100 km"
+  },
+  {
+   "kind": "iss",
+   "x": 235000,
+   "alt": 408000,
+   "w": 109,
+   "minpx": 90,
+   "label": "Uzay İstasyonu (~400 km)"
+  }
+ ],
+ "end": {
+  "big": "SEN GÜNDE KAÇ KEZ?",
+  "sub": "Yorumlara yaz!",
+  "next_label": "DÜNKÜ VİDEO:",
+  "next": "Her saniye 1 cm uzasaydım?",
+  "cta": "ABONE OL!",
+  "say": "Sen günde kaç kez özür diliyorsun? Yorumlara yaz, abone olmayı unutma!",
+  "cap": "Sen günde kaç kez özür diliyorsun? Yorumlara yaz!"
+ },
+ "voice": 0,
+ "speed": 1.35,
+ "lang": "tr"
+}

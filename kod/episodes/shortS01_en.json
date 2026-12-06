@@ -1,0 +1,189 @@
+{
+ "id": "shortS01_en",
+ "title": "+1 CM FOR EVERY SORRY?",
+ "music": "music/komiku_action_epic.mp3",
+ "base_value": 1.75,
+ "rate_per_second": 0.01,
+ "hook": {
+  "label": "START",
+  "pose": "hands_head",
+  "expr": "surprised",
+  "say": "Every time I say sorry, I grow one centimeter. So what if I said sorry one million times?",
+  "cap": "Every time I say sorry, I grow 1 cm. What if I said sorry 1 million times?"
+ },
+ "stages": [
+  {
+   "seconds": 1,
+   "label": "SORRY #1",
+   "short": "1",
+   "say": "Sorry number one. One seventy six. I didn't even notice.",
+   "cap": "Sorry #1: 1.76 m. I didn't even notice.",
+   "pose": "idle",
+   "expr": "curious"
+  },
+  {
+   "seconds": 10,
+   "label": "SORRY #10",
+   "short": "10",
+   "say": "Sorry number ten. One eighty five. I'm the tallest in the crowd.",
+   "cap": "Sorry #10: 1.85 m. I'm the tallest in the crowd.",
+   "pose": "idle",
+   "expr": "happy"
+  },
+  {
+   "seconds": 100,
+   "label": "SORRY #100",
+   "short": "100",
+   "say": "Sorry number one hundred. Two seventy five! I have to duck through every door.",
+   "cap": "Sorry #100: 2.75 m! I have to duck through every door.",
+   "pose": "hands_head",
+   "expr": "worried"
+  },
+  {
+   "seconds": 1000,
+   "label": "SORRY #1,000",
+   "short": "1k",
+   "say": "Sorry number one thousand. Eleven meters. I'm looking down at rooftops.",
+   "cap": "Sorry #1,000: 11 m. I'm looking down at rooftops.",
+   "pose": "arms_up",
+   "expr": "surprised"
+  },
+  {
+   "seconds": 10000,
+   "label": "10K SORRIES",
+   "short": "10k",
+   "say": "Ten thousand sorries. One hundred one meters. Istanbul's Galata Tower only reaches my chest.",
+   "cap": "10k sorries: 101 m. Galata Tower only reaches my chest.",
+   "pose": "point",
+   "expr": "happy"
+  },
+  {
+   "seconds": 100000,
+   "label": "100K SORRIES",
+   "short": "100k",
+   "say": "One hundred thousand sorries. One kilometer! Burj Khalifa reaches my face.",
+   "cap": "100k sorries: 1 km! Burj Khalifa reaches my face.",
+   "pose": "idle",
+   "expr": "surprised"
+  },
+  {
+   "seconds": 1000000,
+   "label": "1M SORRIES",
+   "short": "1M",
+   "say": "And one million sorries. Ten kilometers! Mount Everest is at my ears, and planes fly over my head.",
+   "cap": "And 1 million sorries: 10 km! Everest is at my ears, planes fly over my head.",
+   "pose": "wave",
+   "expr": "laugh"
+  }
+ ],
+ "objects": [
+  {
+   "kind": "person",
+   "x": 0.9,
+   "h": 1.75,
+   "label": "Normal person"
+  },
+  {
+   "kind": "door",
+   "x": 1.7,
+   "w": 0.95,
+   "h": 2.1
+  },
+  {
+   "kind": "house",
+   "x": 7,
+   "w": 9,
+   "h": 8,
+   "label": "House (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 19,
+   "w": 14,
+   "h": 30,
+   "label": "10 story building"
+  },
+  {
+   "kind": "tower",
+   "x": 62,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Tower (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 330,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Khalifa (828 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 9000,
+   "w": 18000,
+   "h": 8849,
+   "label": "Everest (8,849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -1800,
+   "alt": 2000,
+   "w": 1600,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 2600,
+   "alt": 2400,
+   "w": 1900,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 900,
+   "alt": 5900,
+   "w": 2300,
+   "minpx": 90
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 6300,
+   "w": 1700,
+   "minpx": 70
+  },
+  {
+   "kind": "plane",
+   "x": 4200,
+   "alt": 11000,
+   "w": 70,
+   "minpx": 64,
+   "label": "Airliner (11 km)"
+  },
+  {
+   "kind": "line",
+   "alt": 100000,
+   "label": "EDGE OF SPACE · 100 km"
+  },
+  {
+   "kind": "iss",
+   "x": 235000,
+   "alt": 408000,
+   "w": 109,
+   "minpx": 90,
+   "label": "Space Station (~400 km)"
+  }
+ ],
+ "end": {
+  "big": "HOW MANY TIMES A DAY?",
+  "sub": "Tell me in the comments!",
+  "next_label": "YESTERDAY'S VIDEO:",
+  "next": "What if I grew 1 cm every second?",
+  "cta": "SUBSCRIBE!",
+  "say": "How many times a day do you say sorry? Tell me in the comments, and subscribe!",
+  "cap": "How many times a day do you say sorry? Comment below!"
+ },
+ "voice": 0,
+ "speed": 1.35,
+ "lang": "en"
+}
