@@ -27,6 +27,8 @@ def cast(lang):
             "ayakkabi": dict(model=KOMUR_TR, speed=1.1, pitch=1.35),
             "cay": dict(model=OTHER_TR, speed=1.12, pitch=1.2),
             "telefon": dict(model=OTHER_TR, speed=1.08, pitch=1.15),
+            "emre": dict(model=OTHER_TR, speed=1.0, pitch=1.05),
+            "zombi": dict(model=OTHER_TR, speed=0.72, pitch=0.78),
         }
     EN_K = 1.14   # Kokoro TR'den yavaş konuşuyor; bölümler 3 dakikayı geçmesin
     base = {
@@ -41,6 +43,8 @@ def cast(lang):
         "ayakkabi": dict(voice="am_puck", speed=1.1, pitch=1.3),
         "cay": dict(voice="am_puck", speed=1.1, pitch=1.15),
         "telefon": dict(voice="af_bella", speed=1.05, pitch=1.0),
+        "emre": dict(voice="am_liam", speed=1.0, pitch=1.0),
+        "zombi": dict(voice="am_onyx", speed=0.75, pitch=0.8),
     }
     for v in base.values():
         v["speed"] = round(v["speed"] * EN_K, 3)

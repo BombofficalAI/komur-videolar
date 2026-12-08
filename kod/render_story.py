@@ -304,11 +304,11 @@ def ch_komur(ctx, x, y, s, t, talk, expr, glow, a):
     L.figure3(ctx, x, yy, h, t, a.get("pose", "idle"), expr)
 
 CHARS = dict(telefon=ch_telefon, cay=ch_cay, zirr=ch_zirr, tiki=ch_tiki, demli=ch_demli, bekir=ch_bekir, lutfi=ch_lutfi, mahmut=ch_mahmut, komur=ch_komur, ayakkabi=ch_ayakkabi)
-NAMES = {"tr": dict(telefon="TELEFON", cay="ÇAY", komur="KÖMÜR", zirr="ZIRR", tiki="TIKI", demli="DEMLİ DAYI", bekir="BUZDOLABI BEKİR", lutfi="LAMBA LÜTFİ",
+NAMES = {"tr": dict(emre="KUZEN EMRE", zombi="ZOMBİLER", telefon="TELEFON", cay="ÇAY", komur="KÖMÜR", zirr="ZIRR", tiki="TIKI", demli="DEMLİ DAYI", bekir="BUZDOLABI BEKİR", lutfi="LAMBA LÜTFİ",
                     mahmut="MODEM MAHMUT", spiker="SPİKER", ayakkabi="AYAKKABILAR", anlatici=""),
-         "en": dict(telefon="PHONE", cay="TEA", komur="INKY", zirr="BUZZ", tiki="CLICKY", demli="UNCLE BREW", bekir="FRIDGE FRED", lutfi="LAMPY",
+         "en": dict(emre="COUSIN JOSH", zombi="ZOMBIES", telefon="PHONE", cay="TEA", komur="INKY", zirr="BUZZ", tiki="CLICKY", demli="UNCLE BREW", bekir="FRIDGE FRED", lutfi="LAMPY",
                     mahmut="ROUTER RAY", spiker="NEWS ANCHOR", ayakkabi="THE SHOES", anlatici="")}
-COLORS = dict(telefon=(0.25, 0.55, 0.95), cay=(0.8, 0.35, 0.15), komur=(0.88, 0.16, 0.18), zirr=(0.95, 0.45, 0.2), tiki=(0.3, 0.3, 0.4), demli=(0.55, 0.6, 0.7), bekir=(0.3, 0.6, 0.9),
+COLORS = dict(emre=(0.45, 0.65, 0.4), zombi=(0.4, 0.6, 0.35), telefon=(0.25, 0.55, 0.95), cay=(0.8, 0.35, 0.15), komur=(0.88, 0.16, 0.18), zirr=(0.95, 0.45, 0.2), tiki=(0.3, 0.3, 0.4), demli=(0.55, 0.6, 0.7), bekir=(0.3, 0.6, 0.9),
               lutfi=(0.95, 0.75, 0.2), mahmut=(0.2, 0.7, 0.4), spiker=(0.4, 0.4, 0.5), ayakkabi=(0.6, 0.6, 0.65))
 
 # ------------------------------------------------------------------ sahneler (dünya koordinatı; zemin y=1500)
@@ -500,6 +500,9 @@ def crowd(ctx, t, x0, x1, kind, n, s, dirx=1, seed=0, mood="angry"):
         x = x0 + (x1 - x0) * (i + rng.random() * 0.6) / n + math.sin(t * 2 + i) * 20 * dirx
         y = FLOOR + 60 + rng.random() * 120
         sc = s * (0.85 + 0.3 * (y - FLOOR) / 180)
+        if kind in ("zombi", "uyanmis"):
+            _zombie(ctx, x, y, sc, t + i * 0.7, cured=(kind == "uyanmis"), seed=i)
+            continue
         if kind == "insan":
             R.figure(ctx, x, y, 300 * sc, t + i, "panic" if False else "run") if False else _human(ctx, x, y, sc, t + i * 0.37)
         else:
@@ -530,6 +533,72 @@ def _human(ctx, x, y, s, t):
     ctx.save(); ctx.translate(x, hy + 0.06 * h); ctx.scale(0.03 * h, 0.035 * h); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
     ctx.set_source_rgb(0.35, 0.05, 0.1); ctx.fill()
 
+def _zombie(ctx, x, y, s, t, cured=False, talk=0.0, expr=None, seed=0, phone=True):
+    """Çizgi film telefon zombisi: yeşilimsi, kollar önde, elinde parlayan telefon. Korkutucu değil, komik."""
+    h = 320 * s
+    skin = (0.62, 0.8, 0.55) if not cured else (0.98, 0.82, 0.68)
+    shirt = [(0.35, 0.45, 0.7), (0.7, 0.4, 0.35), (0.45, 0.6, 0.4), (0.6, 0.5, 0.7)][seed % 4]
+    sw = math.sin(t * (3 if not cured else 8) + seed) * (1 if not cured else 0.4)
+    yy = y + (abs(math.sin(t * 3 + seed)) * 6 * s if not cured else 0)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    hip, sh = yy - h * 0.42, yy - h * 0.72
+    ctx.set_source_rgb(0.25, 0.25, 0.3); ctx.set_line_width(16 * s)
+    ctx.move_to(x, hip); ctx.line_to(x + sw * 22 * s, yy); ctx.move_to(x, hip); ctx.line_to(x - sw * 22 * s, yy); ctx.stroke()
+    ctx.set_source_rgb(*shirt); ctx.set_line_width(34 * s)
+    ctx.move_to(x, hip); ctx.line_to(x, sh); ctx.stroke()
+    ctx.set_source_rgb(*skin); ctx.set_line_width(11 * s)
+    if not cured:   # kollar önde, telefon tutuyor
+        ctx.move_to(x, sh + 10 * s); ctx.line_to(x + 70 * s, sh + 18 * s + sw * 6 * s); ctx.stroke()
+        ctx.move_to(x, sh + 10 * s); ctx.line_to(x + 64 * s, sh + 32 * s - sw * 6 * s); ctx.stroke()
+        if phone:
+            px, py = x + 74 * s, sh + 6 * s
+            rrect(ctx, px - 12 * s, py - 20 * s, 24 * s, 40 * s, 5 * s); ctx.set_source_rgb(0.1, 0.1, 0.12); ctx.fill()
+            g = cairo.RadialGradient(px, py, 2, px - 40 * s, py - 20 * s, 90 * s)
+            g.add_color_stop_rgba(0, 0.6, 0.9, 1, 0.55); g.add_color_stop_rgba(1, 0.6, 0.9, 1, 0)
+            ctx.arc(px - 30 * s, py - 20 * s, 90 * s, 0, 2 * math.pi); ctx.set_source(g); ctx.fill()
+    else:
+        ctx.move_to(x, sh + 10 * s); ctx.line_to(x - 40 * s, sh - 30 * s); ctx.stroke()
+        ctx.move_to(x, sh + 10 * s); ctx.line_to(x + 40 * s, sh - 30 * s); ctx.stroke()
+    hx, hy = x + (8 * s if not cured else 0), yy - h * 0.86 + (10 * s if not cured else 0)
+    ctx.arc(hx, hy, 0.13 * h, 0, 2 * math.pi); stroke_fill(ctx, skin, 4 * s, OL)
+    ctx.save(); ctx.translate(hx, hy - 0.09 * h); ctx.scale(0.13 * h, 0.06 * h); ctx.arc(0, 0, 1, math.pi, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgb(*[(0.3, 0.2, 0.1), (0.1, 0.1, 0.1), (0.6, 0.4, 0.2), (0.85, 0.7, 0.3)][seed % 4]); ctx.fill()
+    e = expr or ("sleep" if not cured else "happy")
+    face(ctx, hx, hy + 0.01 * h, 0.075 * h, t, talk, "worried" if (not cured and e == "sleep") else e, False, look=0.5 if not cured else 0, seed=seed)
+    if not cured:   # baygın bakış: göz altı halkaları
+        for side in (-1, 1):
+            ctx.arc(hx + side * 0.032 * h, hy + 0.025 * h, 0.022 * h, 0.1 * math.pi, 0.9 * math.pi); ctx.set_source_rgba(0.3, 0.4, 0.3, 0.8); ctx.set_line_width(2 * s); ctx.stroke()
+
+def ch_emre(ctx, x, y, s, t, talk, expr, glow, a):
+    _zombie(ctx, x, y, s * 1.6, t, cured=a.get("cured", False), talk=talk, expr=expr if a.get("cured") else None, seed=3, phone=not a.get("cured"))
+
+CHARS["emre"] = ch_emre
+
+def scene_kule(ctx, night, t, a):
+    scene_sokak(ctx, night, t, a)
+    tx = a.get("tower_x", 1500)
+    ctx.rectangle(tx - 160, FLOOR - 2200, 320, 2200); stroke_fill(ctx, (0.15, 0.16, 0.22), 6, OL)
+    for i in range(18):
+        for j in range(3):
+            on = math.sin(t * 2 + i * 1.7 + j) > 0.3
+            ctx.rectangle(tx - 120 + j * 85, FLOOR - 2100 + i * 110, 50, 60)
+            ctx.set_source_rgb(0.5, 0.2, 0.7) if on else ctx.set_source_rgb(0.22, 0.2, 0.3); ctx.fill()
+    ctx.move_to(tx, FLOOR - 2200); ctx.line_to(tx, FLOOR - 2600); ctx.set_line_width(14); ctx.set_source_rgb(*OL); ctx.stroke()
+    rr = 280 + 30 * math.sin(t * 3)
+    for k in range(4):
+        ph = (t * 0.7 + k / 4) % 1
+        ctx.arc(tx, FLOOR - 2600, 60 + ph * rr * 3, -2.8, -0.35); ctx.set_source_rgba(0.75, 0.3, 1, 0.8 * (1 - ph)); ctx.set_line_width(14); ctx.stroke()
+    # dev ekran: sonsuz kaydırma oku
+    rrect(ctx, tx - 260, FLOOR - 1900, 520, 360, 30); stroke_fill(ctx, (0.08, 0.08, 0.12), 8, OL)
+    off = (t * 120) % 120
+    for k in range(4):
+        yy = FLOOR - 1880 + k * 120 - off + 120
+        if FLOOR - 1890 < yy < FLOOR - 1560:
+            rrect(ctx, tx - 220, yy, 440, 90, 14); ctx.set_source_rgb(0.55, 0.25, 0.85); ctx.fill()
+    text(ctx, a.get("app", "SONSUZ KAYDIR"), tx, FLOOR - 1960, 50, fill=(0.85, 0.6, 1), sw=8)
+    if a.get("off"):
+        ctx.rectangle(tx - 260, FLOOR - 1900, 520, 360); ctx.set_source_rgb(0.02, 0.02, 0.03); ctx.fill()
+
 def _toaster(ctx, x, y, s, t, mood="angry"):
     rrect(ctx, x - 70 * s, y - 130 * s, 140 * s, 110 * s, 24 * s); stroke_fill(ctx, (0.8, 0.82, 0.86), 4 * s, OL)
     face(ctx, x, y - 75 * s, 28 * s, t, 0.3, mood, False)
@@ -544,7 +613,7 @@ def _washer(ctx, x, y, s, t, mood="angry"):
     face(ctx, x, yy - 100 * s, 34 * s, t, 0.4, mood, False)
     legs(ctx, x, yy - 20 * s, s * 0.9, t, 1, 40)
 
-SCENES = dict(salon=scene_salon, yatak=scene_yatak, dunya=scene_dunya, sokak=scene_sokak)
+SCENES = dict(salon=scene_salon, yatak=scene_yatak, dunya=scene_dunya, sokak=scene_sokak, kule=scene_kule)
 
 # ------------------------------------------------------------------ zaman çizelgesi
 def build(ep, lang):
@@ -626,6 +695,12 @@ def render_frame(ctx, ep, lang, segs, t):
         fi = int((lt - sg["vstart"]) * FPS)
         if 0 <= fi < len(sg["env"]):
             k_env = float(sg["env"][fi])
+    if sa.get("zombies"):
+        z = sa["zombies"]
+        crowd(ctx, t * 0.6, z[0], z[1], "zombi", z[2], z[3] if len(z) > 3 else 1.3, 1, 7)
+    if sa.get("cured_crowd"):
+        z = sa["cured_crowd"]
+        crowd(ctx, t, z[0], z[1], "uyanmis", z[2], z[3] if len(z) > 3 else 1.3, 1, 8)
     if scene == "sokak" and sa.get("peace"):
         crowd(ctx, t, -500, 2700, "insan", 8, 1.5, 1, 3)
         crowd(ctx, t, -400, 2600, "esya", 9, 1.5, 1, 4, mood="happy")
@@ -851,7 +926,11 @@ def build_audio(ep, segs, dur, path):
 def main():
     ep_path, lang, out = sys.argv[1], sys.argv[2], sys.argv[3]
     preview = sys.argv[sys.argv.index("--preview") + 1] if "--preview" in sys.argv else None
-    ep = runpy.run_path(ep_path)["EP"]
+    if ":" in ep_path:
+        pth, idx = ep_path.rsplit(":", 1)
+        ep = runpy.run_path(pth)["EPS"][int(idx)]
+    else:
+        ep = runpy.run_path(ep_path)["EP"]
     segs, dur = build(ep, lang)
     print("süre", round(dur, 1))
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
