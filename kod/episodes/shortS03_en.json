@@ -1,0 +1,168 @@
+{
+ "id": "shortS03_en",
+ "lang": "en",
+ "title": "WHAT IF MY BUILDING GOT 1 FLOOR EVERY SECOND?",
+ "music": "music/holizna_make_funk.mp3",
+ "hero": "apartment",
+ "hx": 380,
+ "base_value": 12.0,
+ "cam_k": 1.3,
+ "fmt": "floors",
+ "voice": 0,
+ "speed": 1.3,
+ "hook": {
+  "label": "START",
+  "pose": "wave",
+  "expr": "happy",
+  "kexpr": "happy",
+  "floors": 4,
+  "say": "I'm standing on the roof of my building. Every second, a new floor gets added. Let's see how high I go!",
+  "cap": "I'm on my roof. Every second a NEW FLOOR gets added. How high will I go?"
+ },
+ "stages": [
+  {
+   "value": 42.0,
+   "label": "SECOND 10",
+   "short": "10s",
+   "pose": "wave",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "Second ten. Fourteen floors. The neighbors are waiting for the elevator. I'm waving from the roof.",
+   "cap": "Second 10: 14 floors. Neighbors wait for the elevator, I wave from the roof.",
+   "floors": 14
+  },
+  {
+   "value": 102.0,
+   "label": "SECOND 30",
+   "short": "30s",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Second thirty. Thirty four floors! The Galata Tower is shorter than us now.",
+   "cap": "Second 30: 34 floors! Galata Tower is shorter than us now.",
+   "floors": 34
+  },
+  {
+   "value": 192.0,
+   "label": "MINUTE 1",
+   "short": "1m",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "scared",
+   "say": "Minute one. Sixty four floors. When the wind blows, the whole building sways.",
+   "cap": "Minute 1: 64 floors. When the wind blows, the whole building sways.",
+   "floors": 64
+  },
+  {
+   "value": 912.0,
+   "label": "MINUTE 5",
+   "short": "5m",
+   "pose": "arms_up",
+   "expr": "happy",
+   "kexpr": "laugh",
+   "say": "Minute five. Three hundred and four floors! We passed the Burj Khalifa. The tallest building on Earth is now our apartment.",
+   "cap": "Minute 5: 304 floors! We passed Burj Khalifa. The tallest building on Earth is OUR apartment!",
+   "floors": 304
+  },
+  {
+   "value": 1812.0,
+   "label": "MINUTE 10",
+   "short": "10m",
+   "pose": "point",
+   "expr": "curious",
+   "kexpr": "curious",
+   "say": "Minute ten. Six hundred and four floors. Clouds float past the lower floors. Bread now arrives by helicopter.",
+   "cap": "Minute 10: 604 floors. Clouds pass the lower floors. Bread arrives by helicopter now.",
+   "floors": 604
+  },
+  {
+   "value": 5412.0,
+   "label": "MINUTE 30",
+   "short": "30m",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Minute thirty. One thousand eight hundred and four floors. Taking the stairs down would take me three days.",
+   "cap": "Minute 30: 1,804 floors. Taking the stairs down would take 3 days.",
+   "floors": 1804
+  },
+  {
+   "value": 10812.0,
+   "label": "HOUR 1",
+   "short": "1h",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "cold",
+   "say": "Hour one. Three thousand six hundred and four floors! I'm ten kilometers up. Airplanes are flying past my window.",
+   "cap": "Hour 1: 3,604 floors! I'm 10 km up. Planes fly past my window.",
+   "floors": 3604
+  }
+ ],
+ "objects": [
+  {
+   "kind": "house",
+   "x": 8.5,
+   "w": 6,
+   "h": 8,
+   "label": "House (8 m)"
+  },
+  {
+   "kind": "tower",
+   "x": 28,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Tower (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 330,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Khalifa (828 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 7000,
+   "w": 12000,
+   "h": 8849,
+   "label": "Everest (8,849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1500,
+   "alt": 2100,
+   "w": 1700,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 600,
+   "alt": 5600,
+   "w": 2300,
+   "minpx": 90
+  },
+  {
+   "kind": "plane",
+   "x": 3800,
+   "alt": 10600,
+   "w": 70,
+   "minpx": 70
+  }
+ ],
+ "end": {
+  "big": "HOW MANY FLOORS AFTER 1 DAY?",
+  "sub": "Guess in the comments!",
+  "next_label": "YESTERDAY'S VIDEO:",
+  "next": "If Objects Could Talk - Finale",
+  "cta": "SUBSCRIBE!",
+  "say": "How many floors do you think after one day? Guess in the comments, and don't forget to subscribe!",
+  "cap": "How many floors after 1 day? Comment below!"
+ }
+}

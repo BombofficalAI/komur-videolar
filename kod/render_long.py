@@ -26,6 +26,11 @@ R.label_obj = _label_obj
 
 # ------------------------------------------------------------ siyah çöp adam
 def eyes(ctx, x, cy, r, t, expr, look=0.07):
+    if expr == "sleep":
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(0.08 * r)
+        for side in (-1, 1):
+            ctx.arc(x + side * 0.37 * r, cy - 0.02 * r, 0.16 * r, 0.15 * math.pi, 0.85 * math.pi); ctx.stroke()
+        return
     blink = (t % 3.6) < 0.11 and expr not in ("laugh",)
     big = {"surprised": 1.22, "scared": 1.3}.get(expr, 1.0)
     ew, eh = 0.25 * r * big, 0.33 * r * big

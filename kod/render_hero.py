@@ -181,8 +181,7 @@ def fmt_value(ep, v, seg, e1):
     f = ep.get("fmt", "len")
     lang = ep["lang"]
     if f == "iq":
-        iq = 100 * v / ep["base_value"] if v > ep["base_value"] * 1.001 else 100
-        iq = int(round(iq))
+        iq = int(round(100 * ((v - 1.75) / 0.2 + 1)))
         n = f"{iq:,}".replace(",", "." if lang == "tr" else ",")
         return f"IQ {n}"
     if f == "floors":
@@ -255,7 +254,7 @@ def render_frame(ctx, ep, segs, t):
     prog = clamp(0 if idx < 0 else (idx + (e1 if st else 1)) / n)
     draw_ui(ctx, ep, seg["label"], lt if seg["kind"] != "end" else 1, fmt_value(ep, hf, seg, e1), idx, n, prog)
     if seg["kind"] == "end":
-        R.draw_end(ctx, ep["end"], lt)
+        draw_end(ctx, ep["end"], lt)
     else:
         V.draw_caption(ctx, seg, lt)
     if st and lt < 0.14:
@@ -294,12 +293,35 @@ def draw_ui(ctx, ep, label, label_t, vtxt, stage_idx, n_stages, prog_frac):
     ctx.restore()
     text(ctx, vtxt, W / 2, 478, 104 if len(vtxt) < 13 else 104 * 13 / len(vtxt), fill=(1, 1, 1), sw=14)
 
+def _fit(ctx, s, size, maxw=960):
+    ctx.select_font_face(R.FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(size)
+    w = ctx.text_extents(s).x_advance
+    return size if w <= maxw else size * maxw / w
+
+def draw_end(ctx, e, p):
+    a = clamp(p / 0.35)
+    ctx.rectangle(0, 0, W, H); ctx.set_source_rgba(0, 0, 0, 0.62 * a); ctx.fill()
+    text(ctx, e["big"], W / 2, 760, _fit(ctx, e["big"], 88), fill=(1.0, 0.84, 0.1), sw=12, alpha=a)
+    text(ctx, e["sub"], W / 2, 850, _fit(ctx, e["sub"], 48), alpha=a, sw=8)
+    a2 = clamp((p - 0.5) / 0.35)
+    text(ctx, e["next_label"], W / 2, 1020, 56, fill=(1.0, 0.84, 0.1), sw=9, alpha=a2)
+    text(ctx, e["next"], W / 2, 1095, _fit(ctx, e["next"], 54), alpha=a2, sw=9)
+    a3 = clamp((p - 1.0) / 0.3)
+    if a3 > 0:
+        pulse = 1 + 0.04 * math.sin(p * 8)
+        ctx.save(); ctx.translate(W / 2, 1245); ctx.scale(pulse, pulse)
+        rrect(ctx, -330, -62, 660, 110, 55); ctx.set_source_rgba(0.9, 0.1, 0.12, a3); ctx.fill()
+        text(ctx, e["cta"], 0, 12, 54, stroke=None, alpha=a3)
+        ctx.restore()
+
 # ------------------------------------------------------------ ana
 def main():
     ep_path, out = sys.argv[1], sys.argv[2]
     preview = sys.argv[sys.argv.index("--preview") + 1] if "--preview" in sys.argv else None
     root = os.path.dirname(os.path.abspath(__file__))
     ep = json.load(open(ep_path, encoding="utf-8"))
+    global HX
+    HX = ep.get("hx", 560); R.FIG_X = HX
     vo = S.make_voices(ep, os.path.join(root, "cache", ep["id"]))
     segs, dur = build_timeline(ep, vo)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)

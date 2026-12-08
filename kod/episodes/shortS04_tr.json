@@ -1,0 +1,164 @@
+{
+ "id": "shortS04_tr",
+ "lang": "tr",
+ "title": "AĞACIM HER SANİYE 1 METRE UZASAYDI?",
+ "music": "music/komiku_action_epic.mp3",
+ "hero": "tree",
+ "hx": 450,
+ "base_value": 1.0,
+ "cam_min": 2.2,
+ "cam_k": 1.1,
+ "fmt": "len",
+ "voice": 0,
+ "speed": 1.3,
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "point",
+  "expr": "happy",
+  "kexpr": "happy",
+  "say": "Bahçeme minicik bir fidan diktim. Ama bu fidan sihirli: her saniye bir metre uzuyor! Bakalım ne olacak?",
+  "cap": "Bahçeme bir fidan diktim. Ama sihirli: her saniye 1 metre uzuyor!"
+ },
+ "stages": [
+  {
+   "value": 2.0,
+   "label": "1. SANİYE",
+   "short": "1s",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "surprised",
+   "say": "Birinci saniye. İki metre. Benden uzun oldu bile.",
+   "cap": "1. saniye: 2 metre. Benden uzun oldu bile!"
+  },
+  {
+   "value": 6.0,
+   "label": "5. SANİYE",
+   "short": "5s",
+   "pose": "hands_head",
+   "expr": "happy",
+   "kexpr": "worried",
+   "say": "Beşinci saniye. Altı metre. Elmaları toplamak için merdiven lazım.",
+   "cap": "5. saniye: 6 metre. Elmaları toplamak için merdiven lazım."
+  },
+  {
+   "value": 11.0,
+   "label": "10. SANİYE",
+   "short": "10s",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "curious",
+   "say": "Onuncu saniye. On bir metre. Evin çatısını tamamen gölgede bıraktı.",
+   "cap": "10. saniye: 11 metre. Evin çatısını gölgede bıraktı."
+  },
+  {
+   "value": 31.0,
+   "label": "30. SANİYE",
+   "short": "30s",
+   "pose": "arms_up",
+   "expr": "happy",
+   "kexpr": "laugh",
+   "say": "Otuzuncu saniye. Otuz bir metre. Mahallenin bütün kuşları buraya taşındı.",
+   "cap": "30. saniye: 31 metre. Mahallenin bütün kuşları buraya taşındı."
+  },
+  {
+   "value": 61.0,
+   "label": "1. DAKİKA",
+   "short": "1dk",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "surprised",
+   "say": "Birinci dakika. Altmış bir metre. Galata Kulesi'yle boy ölçüşüyor.",
+   "cap": "1. dakika: 61 metre. Galata Kulesi'yle boy ölçüşüyor."
+  },
+  {
+   "value": 301.0,
+   "label": "5. DAKİKA",
+   "short": "5dk",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "scared",
+   "say": "Beşinci dakika. Üç yüz bir metre. Bir elma düştü, yere çarpınca kocaman bir çukur açtı!",
+   "cap": "5. dakika: 301 metre. Bir elma düştü ve yerde kocaman bir çukur açtı!"
+  },
+  {
+   "value": 901.0,
+   "label": "15. DAKİKA",
+   "short": "15dk",
+   "pose": "arms_up",
+   "expr": "happy",
+   "kexpr": "surprised",
+   "say": "On beşinci dakika. Dokuz yüz bir metre. Burj Halife'yi geçti. Dünyanın en uzun ağacı benim bahçemde!",
+   "cap": "15. dakika: 901 metre. Burj Halife'yi geçti. Dünyanın en uzun ağacı benim bahçemde!"
+  },
+  {
+   "value": 3601.0,
+   "label": "1. SAAT",
+   "short": "1sa",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Birinci saat. Üç bin altı yüz bir metre. Tepesi bulutların içinde kayboldu. Ve hâlâ uzuyor.",
+   "cap": "1. saat: 3.601 metre. Tepesi bulutlarda kayboldu. Ve hâlâ uzuyor..."
+  }
+ ],
+ "objects": [
+  {
+   "kind": "house",
+   "x": 5.0,
+   "w": 7,
+   "h": 8,
+   "label": "Ev (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 15,
+   "w": 12,
+   "h": 30,
+   "label": "10 katlı apartman"
+  },
+  {
+   "kind": "tower",
+   "x": 34,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 420,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Halife (828 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -1200,
+   "alt": 1600,
+   "w": 1400,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1500,
+   "alt": 2000,
+   "w": 1800,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 300,
+   "alt": 3400,
+   "w": 1600,
+   "minpx": 80
+  }
+ ],
+ "end": {
+  "big": "1 GÜN SONRA?",
+  "sub": "Tahminini yorumlara yaz!",
+  "next_label": "DÜNKÜ VİDEO:",
+  "next": "Apartmanıma her saniye 1 kat eklenseydi?",
+  "cta": "ABONE OL!",
+  "say": "Sence bir gün sonra bu ağaç nereye ulaşır? Yorumlara yaz, abone olmayı unutma!",
+  "cap": "Sence 1 gün sonra nereye ulaşır? Yorumlara yaz!"
+ }
+}

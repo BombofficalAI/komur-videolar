@@ -6,24 +6,21 @@
 - İkisi de aynı Google hesabında (komuryaolsaydi@gmail.com). Kullanıcının Claude masaüstü uygulamasındaki **yerleşik tarayıcıda** oturum açık.
 - Kanal değiştirmek: youtube.com/account → "Tüm kanallar" ya da doğrudan `studio.youtube.com/channel/<ID>` aç.
 
-## İÇERİK KURALI (kullanıcının açık isteği)
-- **Sonu asla açık etme.** Giriş (hook) seslendirmesi, başlık, açıklama, küçük resim ve Shorts sonucu söylemez; sadece merak ettirir ("1 yıl sonra nerede oldum?", "83. saatte olanlara inanamayacaksın").
-- **Shorts = bağımsız dikey merak videosu** (kod/render_short.py, episodes/teaserXXX_tr/en.json): hikâyeyi son aşamadan ÖNCE keser, son kartta "Cevap tam videoda, kanalda!" der. Uzun videodan kesilmiş fragman kullanma; sonucu gösteren Shorts yükleme.
-
-## 7 GÜNLÜK PLAN KURALI (kullanıcı sadece hafta sonları Claude'a bakabiliyor)
-- Kuyruk her zaman en az 7 gün ileriye dolu olsun. Bilgisayar açıkken (özellikle hafta sonu) eksik günlerin hepsini toplu üret ve planla.
-- Kullanıcı hafta sonu yeni fikir onaylar; onaylı fikir biterse yeni bölüm üretme, özetle onay iste.
-- 8–13 Ara planı (hepsi onaylı): 8 Salı özür dileme · 9 Çarşamba milisaniyede 1 TL · 10 Perşembe kedi tüyü · 11 Cuma alkış · 12 Cumartesi radyoaktif · 13 Pazar Güneş yaklaşıyor. Her gün: TR uzun 08.50, EN uzun 16:50, TR merak Shorts'u 18:00, EN merak Shorts'u ertesi gün 02:00 (GMT+3).
-
-## Takvim kuralı
-- Her gün: 1 uzun video (TR 08.50, EN 16:50 GMT+3) + o bölümün bağımsız merak Shorts'u (sonu göstermez) (TR 18:00 GMT+3, EN 02:00 GMT+3 ertesi gün = 18:00 NY).
-- Her zaman en az 2 gün ileriye planlanmış video olsun. Planlı kuyruk 2 günün altına düşerse yeni bölüm üret.
-- Kredi/limit sıkışıksa: uzun video yerine sadece yeni Shorts (25–40 sn, dikey) üret; çok sıkışıksa mevcut uzun videolardan yeni kesit fragmanlar çıkar (trailer.py, farklı "pick").
+## YENİ YÖN (kullanıcı, 8 Ara 2026)
+- **Shorts ağırlıklı kanal.** Her gün aynı saatte 1 Shorts: TR **08:50**, EN **16:50** (GMT+3). Uzun video sadece ara sıra.
+- Konu hep aynı kalmasın: trendlere bak, "her saniye büyüseydi" dışında da formatlar dene. Geçmiş/ölmüş trendleri (ör. "lülülü aa duktur yok mu" trendi) YAPMA.
+- **Seri formatı:** "Eşyalar Konuşsaydı" 3 bölümlük dikey seri (her bölüm 2:45–2:58, Shorts sınırı 3:00). Kod: `render_story.py`, senaryolar `episodes/seri1_b1.py` …
+- Seri bitince "Ya olsaydı?" Shorts'larıyla devam. Yeni fikirler kullanıcı onayından sonra üretilir.
+- **Ses:** TR anlatıcı/Kömür = Piper **fahrettin** (doğal, efektsiz). EN Inky = Kokoro **am_michael**. Eşyalara farklı ton (story_voice.py). Eski videolar yeniden seslendirilmez.
+- **EN kanal ABD için:** başlık/açıklama/etiketler doğal ABD İngilizcesi, video dili "English (United States)", yükleme varsayılanları İngilizce. Ülke (ikamet) alanı gerçek bilgi olarak kalır.
+- **Sonu asla açık etme**, fragman yok. Her Shorts açıklamasında bir önceki günün videosunun linki.
 
 ## Üretim (bulut çalışma alanında)
 ```
 git clone https://github.com/BombofficalAI/komur-videolar   # (add_repo push ile ekle)
 cd komur-videolar/kod && bash kurulum.sh                       # paketler + ses modelleri
+python3 render_story.py  episodes/seri1_b1.py tr ../v/x_tr.mp4          # hikâye serisi (dikey)
+python3 render_hero.py   episodes/shortS03_tr.json ../v/x_tr.mp4       # büyüyen kahraman Shorts'u
 python3 render_long.py   episodes/long001_boy.json tr ../v/x_tr.mp4     # "boy/ölçek" şablonu
 python3 render_weight.py episodes/long002_kilo.json tr ../v/x_tr.mp4    # "kilo/kara delik" şablonu
 python3 trailer.py episodes/<ep>.json tr ../v/<long>.mp4 ../v/<short>.mp4

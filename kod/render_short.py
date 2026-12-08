@@ -19,10 +19,12 @@ def make_voices(ep, cache):
     out = []
     for i, ln in enumerate([ep["hook"]] + ep["stages"] + [ep["end"]]):
         p = os.path.join(cache, f"{i:02d}.npy")
-        if os.path.exists(p) and open(p + ".txt", encoding="utf-8").read() == ln["say"]:
+        key = "v2|" + ln["say"]          # v2 = yeni doğal ses (TR: fahrettin, EN: am_michael)
+        if os.path.exists(p) and open(p + ".txt", encoding="utf-8").read() == key:
             out.append(np.load(p)); continue
-        a = voices.speak(ln["say"], ep["lang"], {"tr_speed": 1.25, "en_speed": 1.12})
-        np.save(p, a); open(p + ".txt", "w", encoding="utf-8").write(ln["say"]); out.append(a)
+        import story_voice
+        a = story_voice.speak(ln["say"], "komur", ep["lang"])
+        np.save(p, a); open(p + ".txt", "w", encoding="utf-8").write(key); out.append(a)
     return out
 
 def main():

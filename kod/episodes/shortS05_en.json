@@ -1,0 +1,161 @@
+{
+ "id": "shortS05_en",
+ "lang": "en",
+ "title": "WHAT IF MY BRAIN DOUBLED EVERY SECOND?",
+ "music": "music/holizna_tension_in_the_air.mp3",
+ "hero": "brain",
+ "hx": 540,
+ "base_value": 1.75,
+ "cam_min": 2.1,
+ "cam_k": 1.1,
+ "fmt": "iq",
+ "voice": 0,
+ "speed": 1.3,
+ "hook": {
+  "label": "START",
+  "pose": "hands_head",
+  "expr": "surprised",
+  "kexpr": "surprised",
+  "say": "This morning I noticed something: my brain doubles in size every second. And the bigger it gets, the smarter I get. Let's see what happens.",
+  "cap": "My brain DOUBLES every second. And I get smarter and smarter!"
+ },
+ "stages": [
+  {
+   "value": 1.95,
+   "label": "SECOND 1",
+   "short": "1s",
+   "pose": "idle",
+   "expr": "curious",
+   "kexpr": "curious",
+   "say": "Second one. My IQ is two hundred. I just solved a Rubik's cube in three seconds.",
+   "cap": "Second 1: IQ 200. Solved a Rubik's cube in 3 seconds."
+  },
+  {
+   "value": 2.35,
+   "label": "SECOND 2",
+   "short": "2s",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "Second two. IQ four hundred. I finished all my math homework in one minute.",
+   "cap": "Second 2: IQ 400. All my homework done in 1 minute."
+  },
+  {
+   "value": 4.75,
+   "label": "SECOND 4",
+   "short": "4s",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Second four. Sixteen hundred. My head doesn't fit through the door, but I can speak twenty languages at once.",
+   "cap": "Second 4: IQ 1,600. Can't fit through doors, but I speak 20 languages."
+  },
+  {
+   "value": 27.150000000000002,
+   "label": "SECOND 7",
+   "short": "7s",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "Second seven. Twelve thousand eight hundred. My brain is the size of a building. I can predict the weather a week ahead, perfectly.",
+   "cap": "Second 7: IQ 12,800. Brain the size of a building. I know next week's weather."
+  },
+  {
+   "value": 206.35000000000002,
+   "label": "SECOND 10",
+   "short": "10s",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Second ten. A hundred and two thousand! My brain is bigger than the Galata Tower. Every scientist on Earth is lining up to ask me questions.",
+   "cap": "Second 10: IQ 102,400! Scientists are lining up to ask me questions."
+  },
+  {
+   "value": 1639.95,
+   "label": "SECOND 13",
+   "short": "13s",
+   "pose": "idle",
+   "expr": "curious",
+   "kexpr": "curious",
+   "say": "Second thirteen. Eight hundred thousand. My brain is one and a half kilometers. I think so fast that time feels slow.",
+   "cap": "Second 13: IQ 819,200. I think so fast, time feels slow."
+  },
+  {
+   "value": 13108.75,
+   "label": "SECOND 16",
+   "short": "16s",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Second sixteen. Six and a half million! My brain is bigger than Everest. And I think I'm about to solve the biggest secret of the universe.",
+   "cap": "Second 16: IQ 6.5 million! I'm about to solve the universe's biggest secret..."
+  }
+ ],
+ "objects": [
+  {
+   "kind": "house",
+   "x": 3.2,
+   "w": 5,
+   "h": 8,
+   "label": "House (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 9,
+   "w": 12,
+   "h": 30,
+   "label": "10-floor building"
+  },
+  {
+   "kind": "tower",
+   "x": 35,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Tower (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 420,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Khalifa (828 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 5200,
+   "w": 11000,
+   "h": 8849,
+   "label": "Everest (8,849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -1500,
+   "alt": 1800,
+   "w": 1500,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 2000,
+   "alt": 2300,
+   "w": 1800,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 700,
+   "alt": 5800,
+   "w": 2300,
+   "minpx": 90
+  }
+ ],
+ "end": {
+  "big": "WHAT IS THE SECRET?",
+  "sub": "Guess in the comments!",
+  "next_label": "YESTERDAY'S VIDEO:",
+  "next": "My tree grew 1 meter every second?",
+  "cta": "SUBSCRIBE!",
+  "say": "What do you think the universe's biggest secret is? Guess in the comments, and don't forget to subscribe!",
+  "cap": "What's the universe's biggest secret? Comment!"
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "id": "shortS03_tr",
+ "lang": "tr",
+ "title": "APARTMANIMA HER SANİYE 1 KAT EKLENSEYDİ?",
+ "music": "music/holizna_make_funk.mp3",
+ "hero": "apartment",
+ "hx": 380,
+ "base_value": 12.0,
+ "cam_k": 1.3,
+ "fmt": "floors",
+ "voice": 0,
+ "speed": 1.3,
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "wave",
+  "expr": "happy",
+  "kexpr": "happy",
+  "floors": 4,
+  "say": "Ben bu apartmanın çatısındayım. Her saniye apartmana yeni bir kat ekleniyor. Bakalım nereye kadar çıkacağım?",
+  "cap": "Apartmanın çatısındayım. Her saniye yeni bir kat ekleniyor. Nereye kadar çıkacağım?"
+ },
+ "stages": [
+  {
+   "value": 42.0,
+   "label": "10. SANİYE",
+   "short": "10s",
+   "pose": "wave",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "Onuncu saniye. On dört kat. Komşular asansörü bekliyor, ben çatıdan el sallıyorum.",
+   "cap": "10. saniye: 14 kat. Komşular asansör bekliyor, ben çatıdan el sallıyorum.",
+   "floors": 14
+  },
+  {
+   "value": 102.0,
+   "label": "30. SANİYE",
+   "short": "30s",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Otuzuncu saniye. Otuz dört kat! Galata Kulesi artık bizden kısa.",
+   "cap": "30. saniye: 34 kat! Galata Kulesi artık bizden kısa.",
+   "floors": 34
+  },
+  {
+   "value": 192.0,
+   "label": "1. DAKİKA",
+   "short": "1dk",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "scared",
+   "say": "Birinci dakika. Altmış dört kat. Rüzgâr esince bütün bina sallanıyor.",
+   "cap": "1. dakika: 64 kat. Rüzgâr esince bütün bina sallanıyor.",
+   "floors": 64
+  },
+  {
+   "value": 912.0,
+   "label": "5. DAKİKA",
+   "short": "5dk",
+   "pose": "arms_up",
+   "expr": "happy",
+   "kexpr": "laugh",
+   "say": "Beşinci dakika. Üç yüz dört kat! Burj Halife'yi geçtik. Dünyanın en uzun binası artık bizim apartman.",
+   "cap": "5. dakika: 304 kat! Burj Halife'yi geçtik. Dünyanın en uzun binası artık bizim apartman!",
+   "floors": 304
+  },
+  {
+   "value": 1812.0,
+   "label": "10. DAKİKA",
+   "short": "10dk",
+   "pose": "point",
+   "expr": "curious",
+   "kexpr": "curious",
+   "say": "Onuncu dakika. Altı yüz dört kat. Bulutlar alt katlardan geçiyor. Ekmeği artık helikopter getiriyor.",
+   "cap": "10. dakika: 604 kat. Bulutlar alt katlardan geçiyor. Ekmeği artık helikopter getiriyor.",
+   "floors": 604
+  },
+  {
+   "value": 5412.0,
+   "label": "30. DAKİKA",
+   "short": "30dk",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Otuzuncu dakika. Bin sekiz yüz dört kat. Merdivenle aşağı inmem üç gün sürer.",
+   "cap": "30. dakika: 1.804 kat. Merdivenle aşağı inmem 3 gün sürer.",
+   "floors": 1804
+  },
+  {
+   "value": 10812.0,
+   "label": "1. SAAT",
+   "short": "1sa",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "cold",
+   "say": "Birinci saat. Üç bin altı yüz dört kat! On kilometre yüksekteyim. Yolcu uçakları penceremin önünden geçiyor.",
+   "cap": "1. saat: 3.604 kat! 10 km yüksekteyim. Uçaklar penceremin önünden geçiyor.",
+   "floors": 3604
+  }
+ ],
+ "objects": [
+  {
+   "kind": "house",
+   "x": 8.5,
+   "w": 6,
+   "h": 8,
+   "label": "Ev (8 m)"
+  },
+  {
+   "kind": "tower",
+   "x": 28,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 330,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Halife (828 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 7000,
+   "w": 12000,
+   "h": 8849,
+   "label": "Everest (8.849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1500,
+   "alt": 2100,
+   "w": 1700,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 600,
+   "alt": 5600,
+   "w": 2300,
+   "minpx": 90
+  },
+  {
+   "kind": "plane",
+   "x": 3800,
+   "alt": 10600,
+   "w": 70,
+   "minpx": 70
+  }
+ ],
+ "end": {
+  "big": "1 GÜN SONRA KAÇ KAT?",
+  "sub": "Tahminini yorumlara yaz!",
+  "next_label": "DÜNKÜ VİDEO:",
+  "next": "Eşyalar Konuşsaydı - Final",
+  "cta": "ABONE OL!",
+  "say": "Sence bir gün sonra kaç kat olur? Tahminini yorumlara yaz, abone olmayı unutma!",
+  "cap": "Sence 1 gün sonra kaç kat olur? Yorumlara yaz!"
+ }
+}

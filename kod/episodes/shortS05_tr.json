@@ -1,0 +1,161 @@
+{
+ "id": "shortS05_tr",
+ "lang": "tr",
+ "title": "BEYNİM HER SANİYE 2 KAT BÜYÜSEYDİ?",
+ "music": "music/holizna_tension_in_the_air.mp3",
+ "hero": "brain",
+ "hx": 540,
+ "base_value": 1.75,
+ "cam_min": 2.1,
+ "cam_k": 1.1,
+ "fmt": "iq",
+ "voice": 0,
+ "speed": 1.3,
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "hands_head",
+  "expr": "surprised",
+  "kexpr": "surprised",
+  "say": "Bu sabah bir şey fark ettim: beynim her saniye iki katına çıkıyor. Ve büyüdükçe daha da zekileşiyorum. Bakalım ne olacak?",
+  "cap": "Beynim her saniye 2 katına çıkıyor. Ve büyüdükçe daha zeki oluyorum!"
+ },
+ "stages": [
+  {
+   "value": 1.95,
+   "label": "1. SANİYE",
+   "short": "1s",
+   "pose": "idle",
+   "expr": "curious",
+   "kexpr": "curious",
+   "say": "Birinci saniye. Zekâ puanım iki yüz. Rubik küpünü üç saniyede çözdüm.",
+   "cap": "1. saniye: IQ 200. Rubik küpünü 3 saniyede çözdüm."
+  },
+  {
+   "value": 2.35,
+   "label": "2. SANİYE",
+   "short": "2s",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "İkinci saniye. Zekâ puanım dört yüz. Bütün matematik ödevlerimi bir dakikada bitirdim.",
+   "cap": "2. saniye: IQ 400. Bütün ödevlerimi 1 dakikada bitirdim."
+  },
+  {
+   "value": 4.75,
+   "label": "4. SANİYE",
+   "short": "4s",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Dördüncü saniye. Bin altı yüz. Kafam artık kapıdan geçmiyor ama yirmi dili aynı anda konuşabiliyorum.",
+   "cap": "4. saniye: IQ 1.600. Kafam kapıdan geçmiyor ama 20 dil konuşuyorum."
+  },
+  {
+   "value": 27.150000000000002,
+   "label": "7. SANİYE",
+   "short": "7s",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "Yedinci saniye. On iki bin sekiz yüz. Beynim apartman büyüklüğünde. Hava durumunu bir hafta önceden kusursuz biliyorum.",
+   "cap": "7. saniye: IQ 12.800. Beynim apartman kadar. Hava durumunu 1 hafta önceden biliyorum."
+  },
+  {
+   "value": 206.35000000000002,
+   "label": "10. SANİYE",
+   "short": "10s",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Onuncu saniye. Yüz iki bin! Beynim Galata Kulesi'nden büyük. Bütün bilim insanları bana soru sormak için sıraya girdi.",
+   "cap": "10. saniye: IQ 102.400! Bilim insanları bana soru sormak için sıraya girdi."
+  },
+  {
+   "value": 1639.95,
+   "label": "13. SANİYE",
+   "short": "13s",
+   "pose": "idle",
+   "expr": "curious",
+   "kexpr": "curious",
+   "say": "On üçüncü saniye. Sekiz yüz bin. Beynim bir buçuk kilometre. Düşüncelerim o kadar hızlı ki zaman yavaşlamış gibi.",
+   "cap": "13. saniye: IQ 819.200. O kadar hızlı düşünüyorum ki zaman yavaşladı."
+  },
+  {
+   "value": 13108.75,
+   "label": "16. SANİYE",
+   "short": "16s",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "On altıncı saniye. Altı buçuk milyon! Beynim Everest'ten büyük. Ve sanırım evrenin en büyük sırrını çözmek üzereyim.",
+   "cap": "16. saniye: IQ 6,5 milyon! Evrenin en büyük sırrını çözmek üzereyim..."
+  }
+ ],
+ "objects": [
+  {
+   "kind": "house",
+   "x": 3.2,
+   "w": 5,
+   "h": 8,
+   "label": "Ev (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 9,
+   "w": 12,
+   "h": 30,
+   "label": "10 katlı apartman"
+  },
+  {
+   "kind": "tower",
+   "x": 35,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 420,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Halife (828 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 5200,
+   "w": 11000,
+   "h": 8849,
+   "label": "Everest (8.849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -1500,
+   "alt": 1800,
+   "w": 1500,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 2000,
+   "alt": 2300,
+   "w": 1800,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 700,
+   "alt": 5800,
+   "w": 2300,
+   "minpx": 90
+  }
+ ],
+ "end": {
+  "big": "SIR NE OLABİLİR?",
+  "sub": "Tahminini yorumlara yaz!",
+  "next_label": "DÜNKÜ VİDEO:",
+  "next": "Ağacım her saniye 1 metre uzasaydı?",
+  "cta": "ABONE OL!",
+  "say": "Sence evrenin en büyük sırrı ne? Tahminini yorumlara yaz, abone olmayı unutma!",
+  "cap": "Sence evrenin en büyük sırrı ne? Yorumlara yaz!"
+ }
+}
