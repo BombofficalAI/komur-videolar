@@ -25,6 +25,8 @@ def cast(lang):
             "mahmut": dict(model=OTHER_TR, speed=1.05, pitch=1.12),   # modem
             "spiker": dict(model=OTHER_TR, speed=1.05, pitch=1.0),
             "ayakkabi": dict(model=KOMUR_TR, speed=1.1, pitch=1.35),
+            "cay": dict(model=OTHER_TR, speed=1.12, pitch=1.2),
+            "telefon": dict(model=OTHER_TR, speed=1.08, pitch=1.15),
         }
     EN_K = 1.14   # Kokoro TR'den yavaş konuşuyor; bölümler 3 dakikayı geçmesin
     base = {
@@ -37,6 +39,8 @@ def cast(lang):
         "mahmut": dict(voice="am_fenrir", speed=1.05, pitch=1.05),
         "spiker": dict(voice="bm_lewis", speed=1.05, pitch=1.0),
         "ayakkabi": dict(voice="am_puck", speed=1.1, pitch=1.3),
+        "cay": dict(voice="am_puck", speed=1.1, pitch=1.15),
+        "telefon": dict(voice="af_bella", speed=1.05, pitch=1.0),
     }
     for v in base.values():
         v["speed"] = round(v["speed"] * EN_K, 3)

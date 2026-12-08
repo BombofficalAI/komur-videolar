@@ -1,0 +1,247 @@
+{
+ "id": "yilbasi_tr",
+ "lang": "tr",
+ "title": "YILBAŞI AĞACIM HER SANİYE 2 KATINA ÇIKSAYDI?",
+ "music": "music/holizna_make_funk.mp3",
+ "hero": "xmas",
+ "hx": 450,
+ "base_value": 1.5,
+ "cam_min": 2.2,
+ "cam_k": 1.1,
+ "fmt": "len",
+ "voice": 0,
+ "speed": 1.3,
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "point",
+  "expr": "happy",
+  "kexpr": "happy",
+  "say": "Yılbaşı ağacımı süsledim. Bir buçuk metre, tam kararında. Ama bir sorun var: her saniye iki katına çıkıyor!",
+  "cap": "Yılbaşı ağacım her saniye 2 katına çıkıyor!"
+ },
+ "stages": [
+  {
+   "value": 3.0,
+   "label": "1. SANİYE",
+   "short": "1s",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Birinci saniye. Üç metre! Tepesi tavana değdi.",
+   "cap": "1. saniye: 3 metre! Tavana değdi.",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Komşu",
+     "text": "Nermin Teyze: Oğlum ağacınız bizim balkona girdi"
+    }
+   ]
+  },
+  {
+   "value": 12.0,
+   "label": "3. SANİYE",
+   "short": "3s",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Üçüncü saniye. On iki metre. Çatıyı delip dışarı çıktı.",
+   "cap": "3. saniye: 12 metre. Çatıyı deldi!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "deniz",
+       "yıldızı nasıl takacaksın"
+      ],
+      [
+       "ali.k",
+       "ışıklar kaç metre"
+      ],
+      [
+       "teyze_58",
+       "ev sahibi ne diyor"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 48.0,
+   "label": "5. SANİYE",
+   "short": "5s",
+   "pose": "point",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Beşinci saniye. Kırk sekiz metre. Işıklar yüzünden bütün mahallenin elektriği kesildi.",
+   "cap": "5. saniye: 48 metre. Mahallenin elektriği kesildi!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.3,
+     "user": "Mahalle Elektrik",
+     "handle": "@mahalleelektrik",
+     "text": "Kömür'ün ağacındaki ışıklar yüzünden bölgede elektrik kesintisi yaşanıyor. Lütfen fişi çekin.",
+     "likes": 21000,
+     "y": 600
+    }
+   ]
+  },
+  {
+   "value": 192.0,
+   "label": "7. SANİYE",
+   "short": "7s",
+   "pose": "arms_up",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "Yedinci saniye. Yüz doksan iki metre. Dünyanın her yerinden fotoğraf çekmeye geliyorlar.",
+   "cap": "7. saniye: 192 metre. Herkes fotoğraf çekmeye geliyor!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#DevYılbaşıAğacı",
+      "Kömür'ün Ağacı",
+      "#YılbaşıIşıkları",
+      "Elektrik Kesintisi"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 768.0,
+   "label": "9. SANİYE",
+   "short": "9s",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Dokuzuncu saniye. Yedi yüz altmış sekiz metre. Burj Halife'yle yan yana.",
+   "cap": "9. saniye: 768 metre. Burj Halife'yle yan yana.",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Hava Trafiği",
+     "text": "Uyarı: Ağacınızdaki yıldız pilotları şaşırtıyor"
+    }
+   ]
+  },
+  {
+   "value": 3072.0,
+   "label": "11. SANİYE",
+   "short": "11s",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "On birinci saniye. Üç kilometre! Bulutlar dallara takıldı. Kar yağıyor ama sadece ağacın üstüne.",
+   "cap": "11. saniye: 3 km! Bulutlar dallara takıldı.",
+   "social": [
+    {
+     "type": "likes",
+     "t0": 0.3,
+     "n0": 20000,
+     "n1": 950000
+    }
+   ]
+  },
+  {
+   "value": 12288.0,
+   "label": "13. SANİYE",
+   "short": "13s",
+   "pose": "wave",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "On üçüncü saniye. On iki kilometre! Everest'ten yüksek. Uçaklar etrafından dolaşıyor.",
+   "cap": "13. saniye: 12 km! Uçaklar etrafından dolaşıyor.",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.3,
+     "user": "Uçan Yolcu Havayolları",
+     "handle": "@ucanyolcu",
+     "text": "Kaptanınız konuşuyor: Sağdaki dev yılbaşı ağacına çarpmamak için rota değiştiriyoruz. Mutlu yıllar!",
+     "likes": 640000,
+     "y": 600
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "kind": "house",
+   "x": 5.0,
+   "w": 7,
+   "h": 8,
+   "label": "Ev (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 15,
+   "w": 12,
+   "h": 30,
+   "label": "10 katlı apartman"
+  },
+  {
+   "kind": "tower",
+   "x": 34,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 420,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Halife (828 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -1200,
+   "alt": 1600,
+   "w": 1400,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1500,
+   "alt": 2000,
+   "w": 1800,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 300,
+   "alt": 3400,
+   "w": 1600,
+   "minpx": 80
+  },
+  {
+   "kind": "mountain",
+   "x": 6500,
+   "w": 12000,
+   "h": 8849,
+   "label": "Everest (8.849 m)"
+  },
+  {
+   "kind": "plane",
+   "x": -4200,
+   "alt": 11000,
+   "w": 70,
+   "minpx": 64
+  }
+ ],
+ "end": {
+  "big": "YILDIZI KİM TAKACAK?",
+  "sub": "Senin ağacın kaç metre? Yorumlara yaz!",
+  "next_label": "DÜNKÜ VİDEO:",
+  "next": "Kumanda kayboldu!",
+  "cta": "ABONE OL",
+  "say": "Peki bu ağacın tepesine yıldızı kim takacak? Senin ağacın kaç metre? Yorumlara yaz!",
+  "cap": "Yıldızı kim takacak? Yorumlara yaz!"
+ }
+}

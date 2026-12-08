@@ -8,6 +8,7 @@ import render_scale as R
 import render_long as L
 from render_scale import clamp, ease, text, rrect, stroke_fill, wrap
 import story_voice as SV
+import social
 
 W, H = 1080, 1920
 FPS = 30
@@ -209,7 +210,84 @@ def ch_ayakkabi(ctx, x, y, s, t, talk, expr, glow, a):
         ctx.move_to(bx - 70 * s, by); ctx.line_to(bx + 80 * s, by); ctx.curve_to(bx + 90 * s, by - 40 * s, bx + 30 * s, by - 50 * s, bx, by - 55 * s)
         ctx.line_to(bx - 60 * s, by - 80 * s); ctx.line_to(bx - 70 * s, by); ctx.close_path(); stroke_fill(ctx, (0.97, 0.97, 0.97), 4 * s, OL)
         ctx.move_to(bx - 72 * s, by - 6 * s); ctx.line_to(bx + 84 * s, by - 6 * s); ctx.set_line_width(10 * s); ctx.set_source_rgb(0.85, 0.85, 0.88); ctx.stroke()
+        ctx.set_source_rgb(0.25, 0.25, 0.3); ctx.set_line_width(6 * s); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for j in range(3):   # kalın bağcıklar
+            lx = bx - 40 * s + j * 16 * s; ly = by - 62 * s + j * 6 * s
+            ctx.move_to(lx - 8 * s, ly); ctx.line_to(lx + 14 * s, ly + 8 * s); ctx.stroke()
+        ctx.move_to(bx - 8 * s, by - 52 * s); ctx.curve_to(bx + 10 * s, by - 80 * s, bx + 30 * s, by - 60 * s, bx + 4 * s, by - 50 * s); ctx.stroke()
         face(ctx, bx + 25 * s, by - 32 * s, 22 * s, t, talk if k == 1 else talk * 0.6, expr, glow, seed=7 + k)
+
+def ch_cay(ctx, x, y, s, t, talk, expr, glow, a):
+    """İnce belli çay bardağı + tabak. a['heat'] 0..1 -> kızarır, parlar, erir."""
+    heat = clamp(a.get("heat", 0.0))
+    y += bob(t, talk, s, 0.5)
+    melt = clamp((heat - 0.55) / 0.3)
+    # tabak
+    ctx.save(); ctx.translate(x, y - 8 * s); ctx.scale(120 * s, 22 * s); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    stroke_fill(ctx, (0.95, 0.95, 0.97), 4 * s, OL)
+    ctx.save(); ctx.translate(x, y - 12 * s); ctx.scale(80 * s, 12 * s); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgb(0.75, 0.15, 0.2); ctx.set_line_width(4 * s); ctx.stroke()
+    # parıltı
+    if heat > 0.05:
+        g = cairo.RadialGradient(x, y - 120 * s, 20 * s, x, y - 120 * s, (180 + 500 * heat) * s)
+        g.add_color_stop_rgba(0, 1, 0.9 - 0.5 * heat, 0.4 - 0.3 * heat, 0.75 * heat); g.add_color_stop_rgba(1, 1, 0.5, 0.1, 0)
+        ctx.arc(x, y - 120 * s, (180 + 500 * heat) * s, 0, 2 * math.pi); ctx.set_source(g); ctx.fill()
+    # bardak (ince belli) - erirken aşağı sarkar
+    h = 200 * s * (1 - 0.35 * melt); top = y - 16 * s - h
+    wt, wm, wb = 58 * s * (1 + 0.3 * melt), 34 * s * (1 + 0.6 * melt), 46 * s * (1 + 0.5 * melt)
+    def gpath():
+        ctx.new_path()
+        ctx.move_to(x - wt, top)
+        ctx.curve_to(x - wt, top + h * 0.35, x - wm, top + h * 0.45, x - wm, top + h * 0.55)
+        ctx.curve_to(x - wm, top + h * 0.7, x - wb, top + h * 0.85, x - wb, y - 16 * s)
+        ctx.line_to(x + wb, y - 16 * s)
+        ctx.curve_to(x + wb, top + h * 0.85, x + wm, top + h * 0.7, x + wm, top + h * 0.55)
+        ctx.curve_to(x + wm, top + h * 0.45, x + wt, top + h * 0.35, x + wt, top)
+        ctx.close_path()
+    tea = (0.75 - 0.1 * heat + 0.35 * heat, 0.22 + 0.25 * heat * heat, 0.08 + 0.1 * heat)
+    if heat > 0.8:
+        k = (heat - 0.8) / 0.2; tea = (1, 0.7 + 0.3 * k, 0.4 + 0.6 * k)
+    gpath(); ctx.set_source_rgba(0.85, 0.92, 0.98, 0.55); ctx.fill()
+    ctx.save(); gpath(); ctx.clip()
+    ctx.rectangle(x - 120 * s, top + h * 0.14, 240 * s, h); ctx.set_source_rgb(*tea); ctx.fill()
+    ctx.restore()
+    gpath(); ctx.set_source_rgb(*OL); ctx.set_line_width(4 * s); ctx.stroke()
+    ctx.move_to(x - wt * 0.6, top + 12 * s); ctx.line_to(x - wm * 0.7, top + h * 0.5); ctx.set_source_rgba(1, 1, 1, 0.6); ctx.set_line_width(6 * s); ctx.stroke()
+    face(ctx, x, top + h * 0.55, 30 * s, t, talk, expr, glow, seed=11)
+    # buhar / alev
+    n = 3 + int(6 * heat)
+    for k in range(n):
+        ph = (t * (0.8 + 1.5 * heat) + k / n) % 1
+        sx = x + math.sin(ph * 6 + k) * (14 + 30 * heat) * s; sy = top - ph * (140 + 260 * heat) * s
+        rr = (8 + ph * 18 + 20 * heat) * s
+        col = (1, 1, 1, 0.6 * (1 - ph)) if heat < 0.3 else (1, 0.6 - 0.4 * ph, 0.1, 0.8 * (1 - ph))
+        ctx.arc(sx, sy, rr, 0, 2 * math.pi); ctx.set_source_rgba(*col); ctx.fill()
+
+def ch_telefon(ctx, x, y, s, t, talk, expr, glow, a):
+    y += bob(t, talk, s, 1.0)
+    w, h = 150 * s, 290 * s
+    legs(ctx, x, y - 8 * s, s, t, a.get("walk", 0), 26)
+    rrect(ctx, x - w / 2, y - h - 8 * s, w, h, 26 * s); stroke_fill(ctx, (0.12, 0.12, 0.14), 5 * s, OL)
+    bat = a.get("battery", 0.8)
+    scr = (0.25, 0.55, 0.95) if bat > 0.15 else (0.35, 0.12, 0.12)
+    rrect(ctx, x - w / 2 + 10 * s, y - h + 6 * s, w - 20 * s, h - 34 * s, 16 * s)
+    g = cairo.LinearGradient(0, y - h, 0, y)
+    g.add_color_stop_rgb(0, *[min(1, c + 0.15) for c in scr]); g.add_color_stop_rgb(1, *scr)
+    ctx.set_source(g); ctx.fill()
+    rrect(ctx, x - 22 * s, y - h, 44 * s, 10 * s, 5 * s); ctx.set_source_rgb(0.05, 0.05, 0.06); ctx.fill()
+    # pil göstergesi
+    bx, by = x + w / 2 - 50 * s, y - h + 16 * s
+    rrect(ctx, bx, by, 30 * s, 14 * s, 3 * s); ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(2 * s); ctx.stroke()
+    ctx.rectangle(bx + 2 * s, by + 2 * s, 26 * s * clamp(bat), 10 * s)
+    ctx.set_source_rgb(0.3, 0.9, 0.4) if bat > 0.2 else ctx.set_source_rgb(1, 0.25, 0.2); ctx.fill()
+    if a.get("badge"):
+        ctx.arc(x + w / 2 - 6 * s, y - h - 2 * s, 22 * s, 0, 2 * math.pi); ctx.set_source_rgb(0.95, 0.2, 0.25); ctx.fill()
+        text(ctx, str(a["badge"]), x + w / 2 - 6 * s, y - h + 8 * s, 26 * s, stroke=None)
+    if a.get("crack"):
+        ctx.move_to(x - w / 2 + 14 * s, y - h + 40 * s); ctx.line_to(x - 20 * s, y - h + 70 * s); ctx.line_to(x - 30 * s, y - h + 110 * s)
+        ctx.move_to(x - 20 * s, y - h + 70 * s); ctx.line_to(x + 10 * s, y - h + 60 * s)
+        ctx.set_source_rgba(1, 1, 1, 0.8); ctx.set_line_width(2.5 * s); ctx.stroke()
+    face(ctx, x, y - h * 0.55, 44 * s, t, talk, expr, glow, seed=12)
 
 def ch_komur(ctx, x, y, s, t, talk, expr, glow, a):
     h = 520 * s
@@ -225,12 +303,12 @@ def ch_komur(ctx, x, y, s, t, talk, expr, glow, a):
     yy = y + bob(t, talk, s, 0.8) - (abs(math.sin(t * 10)) * 14 * s if a.get("walk") else 0)
     L.figure3(ctx, x, yy, h, t, a.get("pose", "idle"), expr)
 
-CHARS = dict(zirr=ch_zirr, tiki=ch_tiki, demli=ch_demli, bekir=ch_bekir, lutfi=ch_lutfi, mahmut=ch_mahmut, komur=ch_komur, ayakkabi=ch_ayakkabi)
-NAMES = {"tr": dict(komur="KÖMÜR", zirr="ZIRR", tiki="TIKI", demli="DEMLİ DAYI", bekir="BUZDOLABI BEKİR", lutfi="LAMBA LÜTFİ",
+CHARS = dict(telefon=ch_telefon, cay=ch_cay, zirr=ch_zirr, tiki=ch_tiki, demli=ch_demli, bekir=ch_bekir, lutfi=ch_lutfi, mahmut=ch_mahmut, komur=ch_komur, ayakkabi=ch_ayakkabi)
+NAMES = {"tr": dict(telefon="TELEFON", cay="ÇAY", komur="KÖMÜR", zirr="ZIRR", tiki="TIKI", demli="DEMLİ DAYI", bekir="BUZDOLABI BEKİR", lutfi="LAMBA LÜTFİ",
                     mahmut="MODEM MAHMUT", spiker="SPİKER", ayakkabi="AYAKKABILAR", anlatici=""),
-         "en": dict(komur="INKY", zirr="BUZZ", tiki="CLICKY", demli="UNCLE BREW", bekir="FRIDGE FRED", lutfi="LAMPY",
+         "en": dict(telefon="PHONE", cay="TEA", komur="INKY", zirr="BUZZ", tiki="CLICKY", demli="UNCLE BREW", bekir="FRIDGE FRED", lutfi="LAMPY",
                     mahmut="ROUTER RAY", spiker="NEWS ANCHOR", ayakkabi="THE SHOES", anlatici="")}
-COLORS = dict(komur=(0.88, 0.16, 0.18), zirr=(0.95, 0.45, 0.2), tiki=(0.3, 0.3, 0.4), demli=(0.55, 0.6, 0.7), bekir=(0.3, 0.6, 0.9),
+COLORS = dict(telefon=(0.25, 0.55, 0.95), cay=(0.8, 0.35, 0.15), komur=(0.88, 0.16, 0.18), zirr=(0.95, 0.45, 0.2), tiki=(0.3, 0.3, 0.4), demli=(0.55, 0.6, 0.7), bekir=(0.3, 0.6, 0.9),
               lutfi=(0.95, 0.75, 0.2), mahmut=(0.2, 0.7, 0.4), spiker=(0.4, 0.4, 0.5), ayakkabi=(0.6, 0.6, 0.65))
 
 # ------------------------------------------------------------------ sahneler (dünya koordinatı; zemin y=1500)
@@ -318,6 +396,17 @@ def scene_salon(ctx, night, t, a):
     ctx.rectangle(800, 540, 260, 180); ctx.set_source_rgb(0.5, 0.75, 0.55); ctx.fill()
     ctx.move_to(800, 720); ctx.line_to(900, 620); ctx.line_to(980, 690); ctx.line_to(1060, 600); ctx.line_to(1060, 720); ctx.close_path()
     ctx.set_source_rgb(0.3, 0.5, 0.35); ctx.fill()
+    hl = a.get("heat_room", 0)
+    if hl > 0:
+        ctx.rectangle(-2000, -3000, 8000, 8000); ctx.set_source_rgba(1, 0.45 - 0.25 * hl, 0.05, 0.18 + 0.4 * hl); ctx.fill()
+        if hl > 0.35:
+            for k in range(40):     # alevler
+                fx = -400 + k * 110
+                ph = (t * 2 + k * 0.37) % 1
+                fh = (120 + 260 * hl) * (0.6 + 0.4 * math.sin(t * 7 + k))
+                ctx.move_to(fx - 50, FLOOR + 30); ctx.curve_to(fx - 40, FLOOR - fh * 0.5, fx + 10, FLOOR - fh * 0.7, fx, FLOOR - fh)
+                ctx.curve_to(fx + 20, FLOOR - fh * 0.6, fx + 50, FLOOR - fh * 0.4, fx + 50, FLOOR + 30); ctx.close_path()
+                ctx.set_source_rgba(1, 0.55 + 0.3 * ph, 0.1, 0.85); ctx.fill()
 
 def scene_yatak(ctx, night, t, a):
     wall(ctx, -900, 3000, (0.72, 0.82, 0.92), night)
@@ -353,6 +442,20 @@ def scene_dunya(ctx, night, t, a):
         ctx.save(); ctx.translate(xx, cy + ly); ctx.scale(lw / 2, lh / 2); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
         ctx.set_source_rgb(0.25, 0.65, 0.35); ctx.fill()
     ctx.restore()
+    hs = a.get("hotspot", 0)
+    if hs:
+        px, py = cx + 110, cy - 150
+        rad = 20 + hs * 900
+        g = cairo.RadialGradient(px, py, 2, px, py, rad)
+        g.add_color_stop_rgba(0, 1, 1, 0.95, 1); g.add_color_stop_rgba(0.25, 1, 0.85, 0.3, 0.9); g.add_color_stop_rgba(1, 1, 0.3, 0.05, 0)
+        ctx.arc(px, py, rad, 0, 2 * math.pi); ctx.set_source(g); ctx.fill()
+        if a.get("earth_red"):
+            ctx.arc(cx, cy, r, 0, 2 * math.pi); ctx.set_source_rgba(1, 0.3, 0.05, 0.6 * a["earth_red"]); ctx.fill()
+    if a.get("sun"):
+        sx_, sy_, sr_ = cx - 380, cy - 520, 150
+        g = cairo.RadialGradient(sx_, sy_, 10, sx_, sy_, sr_ * 1.8)
+        g.add_color_stop_rgba(0, 1, 1, 0.8, 1); g.add_color_stop_rgba(0.5, 1, 0.8, 0.2, 0.9); g.add_color_stop_rgba(1, 1, 0.5, 0, 0)
+        ctx.arc(sx_, sy_, sr_ * 1.8, 0, 2 * math.pi); ctx.set_source(g); ctx.fill()
     if a.get("signal"):
         for k in range(6):
             ph = (t * 0.6 + k / 6) % 1
@@ -568,8 +671,30 @@ def draw_ui(ctx, ep, lang, segs, i, sg, lt, t):
     g = cairo.LinearGradient(0, 0, 0, 300)
     g.add_color_stop_rgba(0, 0, 0, 0, 0.55); g.add_color_stop_rgba(1, 0, 0, 0, 0)
     ctx.rectangle(0, 0, W, 300); ctx.set_source(g); ctx.fill()
-    text(ctx, ep["series"][lang], W / 2, 150, 58, fill=(1, 0.84, 0.1), sw=10)
-    text(ctx, ep["episode"][lang], W / 2, 222, 40, fill=(1, 1, 1), sw=8)
+    st_ = ep["series"][lang]
+    ctx.select_font_face(R.FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(58)
+    w_ = ctx.text_extents(st_).x_advance
+    text(ctx, st_, W / 2, 150, 58 if w_ < 980 else 58 * 980 / w_, fill=(1, 0.84, 0.1), sw=10)
+    if ep["episode"][lang]:
+        text(ctx, ep["episode"][lang], W / 2, 222, 40, fill=(1, 1, 1), sw=8)
+    hud = state(segs, i, "hud", None)
+    if hud:
+        rrect(ctx, 140, 262, W - 280, 168, 30); ctx.set_source_rgba(0, 0, 0, 0.5); ctx.fill()
+        sc_ = 1 + 0.12 * (1 - clamp(lt / 0.3)) if "hud" in b else 1
+        ctx.save(); ctx.translate(W / 2, 330); ctx.scale(sc_, sc_)
+        text(ctx, hud["label"][lang], 0, 0, 44, fill=(1, 0.84, 0.1), sw=8)
+        v = hud["value"][lang]
+        text(ctx, v, 0, 80, 72 if len(v) < 14 else 72 * 14 / len(v), fill=hud.get("color", (1, 1, 1)), sw=12)
+        ctx.restore()
+    soc = []
+    for it in b.get("social", []):
+        it = dict(it)
+        for k_, v_ in list(it.items()):
+            if isinstance(v_, dict) and set(v_) == {"tr", "en"}:
+                it[k_] = v_[lang]
+        it.setdefault("dur", sg["dur"] - it.get("t0", 0.3))
+        soc.append(it)
+    social.draw(ctx, soc, lt, lang)
     if b.get("title"):
         a = clamp(lt / 0.3) * clamp((sg["dur"] - lt) / 0.3)
         ctx.rectangle(0, 0, W, H); ctx.set_source_rgba(0, 0, 0, 0.55 * a); ctx.fill()

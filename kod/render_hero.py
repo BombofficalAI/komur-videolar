@@ -8,6 +8,7 @@ import render_short as S          # dikey ayarlar + ses üretimi
 import render_scale as R
 import render_long as L
 import render_v2 as V
+import social
 from render_scale import clamp, ease, back_out, text, rrect, stroke_fill
 
 W, H, GY = 1080, 1920, 1500
@@ -96,6 +97,41 @@ def draw_tree(ctx, x, gy, h, t, expr):
         for dx, dy in ((-0.12, 0.66), (0.14, 0.75), (0.02, 0.82), (-0.06, 0.6)):
             ctx.arc(x + dx * h + sw, gy - dy * h, 0.022 * h, 0, 2 * math.pi); ctx.set_source_rgb(0.9, 0.15, 0.15); ctx.fill()
 
+def draw_xmas(ctx, x, gy, h, t):
+    """Yılbaşı (çam) ağacı: gövde, 3 kat yeşil, süsler, ışıklar, yıldız."""
+    if h < 2:
+        return
+    lw = max(1.0, 0.006 * h)
+    tw = max(2, 0.05 * h)
+    ctx.rectangle(x - tw, gy - 0.12 * h, 2 * tw, 0.12 * h); stroke_fill(ctx, (0.45, 0.28, 0.15), lw, OL)
+    layers = [(0.08, 0.45, 0.36), (0.32, 0.68, 0.29), (0.55, 0.92, 0.2)]
+    for i, (yb, yt, hw) in enumerate(layers):
+        ctx.move_to(x - hw * h, gy - yb * h); ctx.line_to(x, gy - yt * h); ctx.line_to(x + hw * h, gy - yb * h); ctx.close_path()
+        stroke_fill(ctx, (0.1 + 0.03 * i, 0.5 + 0.05 * i, 0.25), lw, OL)
+    if h > 30:
+        cols = [(0.95, 0.2, 0.25), (0.95, 0.8, 0.2), (0.3, 0.6, 0.95), (0.9, 0.4, 0.9)]
+        for i, (yb, yt, hw) in enumerate(layers):
+            for k in range(5):
+                fy = yb + (yt - yb) * (0.15 + 0.15 * (k % 3))
+                fx = (k / 4 - 0.5) * 2 * hw * (1 - (fy - yb) / (yt - yb)) * 0.8
+                ctx.arc(x + fx * h, gy - fy * h, 0.018 * h, 0, 2 * math.pi); stroke_fill(ctx, cols[(i + k) % 4], lw * 0.6, OL)
+        for k in range(22):   # yanıp sönen ışıklar
+            ang = k * 2.4
+            fy = 0.12 + (k / 22) * 0.76
+            hw_ = 0.36 * (1 - fy) * 1.15
+            fx = math.sin(ang) * hw_
+            on = math.sin(t * 6 + k * 1.3) > 0
+            ctx.arc(x + fx * h, gy - fy * h, 0.008 * h, 0, 2 * math.pi)
+            ctx.set_source_rgb(1, 0.95, 0.5) if on else ctx.set_source_rgb(0.5, 0.45, 0.2); ctx.fill()
+    # yıldız
+    sr = 0.06 * h; sx, sy = x, gy - 0.93 * h
+    ctx.new_path()
+    for k in range(10):
+        a = -math.pi / 2 + k * math.pi / 5
+        rr = sr if k % 2 == 0 else sr * 0.45
+        ctx.line_to(sx + math.cos(a) * rr, sy + math.sin(a) * rr)
+    ctx.close_path(); stroke_fill(ctx, (1, 0.85, 0.15), lw, OL)
+
 def draw_apartment(ctx, x, gy, h, t, expr, floors=1, s=1.0):
     wpx = 14 * s
     lw = max(1.0, min(4, 0.02 * wpx))
@@ -166,7 +202,7 @@ def build_timeline(ep, vo):
     for i, st in enumerate(ep["stages"]):
         segs.append(dict(kind="stage", dur=max(3.0, vd[i + 1] + 0.35 + 0.45), frm=prev, to=st["value"], label=st["label"], cap=st["cap"],
                          pose=st["pose"], expr=st["expr"], kexpr=st.get("kexpr", st["expr"]), idx=i, vstart=0.35, vdur=vd[i + 1],
-                         floors=st.get("floors", 1), pfloors=segs[-1]["floors"]))
+                         floors=st.get("floors", 1), pfloors=segs[-1]["floors"], likes=st.get("likes", 0)))
         prev = st["value"]
     e = ep["end"]
     segs.append(dict(kind="end", dur=vd[-1] + 1.4, frm=prev, to=prev, label=ep["stages"][-1]["label"], cap=e["cap"], pose="wave",
@@ -184,6 +220,11 @@ def fmt_value(ep, v, seg, e1):
         iq = int(round(100 * ((v - 1.75) / 0.2 + 1)))
         n = f"{iq:,}".replace(",", "." if lang == "tr" else ",")
         return f"IQ {n}"
+    if f == "likes":
+        lk = seg.get("likes", 0)
+        n = f"{lk:,}".replace(",", "." if lang == "tr" else ",")
+        hh = R.fmt_len(v) if lang == "tr" else L.fmt_len(v, "en")
+        return hh
     if f == "floors":
         fl = seg.get("pfloors", seg["floors"]) + (seg["floors"] - seg.get("pfloors", seg["floors"])) * e1
         fl = int(round(fl))
@@ -244,6 +285,17 @@ def render_frame(ctx, ep, segs, t):
             L.figure3(ctx, HX + 2 * s, top, kpx, t, seg["pose"], seg["kexpr"])
         if kpx < 40:
             arrow_label(ctx, HX + 2 * s, top - max(kpx, 2), "BEN" if ep["lang"] == "tr" else "ME")
+    elif hero == "xmas":
+        kx = cam.X(max(ep.get("komur_x", 0.9), hf * 0.38 + 0.5))
+        draw_xmas(ctx, HX, GY, hpx, t)
+        if kpx >= 3:
+            L.figure3(ctx, kx, GY, kpx, t, seg["pose"], seg["kexpr"])
+            if kpx < 40 and kx < W - 20:
+                arrow_label(ctx, kx, GY - kpx, "BEN" if ep["lang"] == "tr" else "ME")
+    elif hero == "komur":
+        L.figure3(ctx, HX, GY, hpx, t, seg["pose"], seg["expr"])
+        if hpx < 40:
+            arrow_label(ctx, HX, GY - hpx, "BEN" if ep["lang"] == "tr" else "ME")
     elif hero == "brain":
         draw_brain_komur(ctx, HX, GY, hpx, t, seg["pose"], seg["kexpr"], s)
         if kpx < 40:
@@ -257,6 +309,19 @@ def render_frame(ctx, ep, segs, t):
         draw_end(ctx, ep["end"], lt)
     else:
         V.draw_caption(ctx, seg, lt)
+    src = ep["hook"] if seg["kind"] == "hook" else (ep["stages"][seg["idx"]] if seg["kind"] == "stage" else {})
+    items = []
+    for it in src.get("social", []):
+        it = dict(it); it.setdefault("dur", seg["dur"] - it.get("t0", 0.3))
+        it.setdefault("dy", 330); it.setdefault("base", 1150)
+        if it["type"] == "chat":
+            it["y"] = 560; it.setdefault("side", "right"); it.setdefault("w", 640)
+        if it["type"] in ("tweet", "trend"):
+            it["y"] = max(it.get("y", 600), 600)
+        if it["type"] == "likes":
+            it["y"] = 1080
+        items.append(it)
+    social.draw(ctx, items, lt, ep["lang"])
     if st and lt < 0.14:
         ctx.rectangle(0, 0, W, H); ctx.set_source_rgba(1, 1, 1, 0.45 * (1 - lt / 0.14)); ctx.fill()
 

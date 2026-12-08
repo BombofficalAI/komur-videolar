@@ -1,0 +1,273 @@
+{
+ "id": "begeni_tr",
+ "lang": "tr",
+ "title": "HER BEĞENİDE 1 CM UZASAYDIM?",
+ "music": "music/komiku_action_epic.mp3",
+ "hero": "komur",
+ "hx": 420,
+ "base_value": 1.75,
+ "cam_k": 1.15,
+ "fmt": "len",
+ "voice": 0,
+ "speed": 1.3,
+ "hook": {
+  "label": "0 BEĞENİ",
+  "pose": "point",
+  "expr": "happy",
+  "kexpr": "happy",
+  "say": "Sosyal medyada bir kural var: aldığım her beğeni için bir santim uzuyorum. Hadi ilk videomu paylaşalım!",
+  "cap": "Her beğeni = +1 cm. Hadi ilk videomu paylaşalım!"
+ },
+ "stages": [
+  {
+   "value": 1.85,
+   "likes": 10,
+   "label": "10 BEĞENİ",
+   "short": "10",
+   "pose": "wave",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "İlk videomu paylaştım. On beğeni geldi, on santim uzadım! Annem, teyzem ve sekiz tane bot.",
+   "cap": "10 beğeni: +10 cm! Annem, teyzem ve 8 tane bot.",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Anlıgram",
+     "text": "annen gönderini beğendi. annen yorum yaptı: maşallah oğlum"
+    }
+   ]
+  },
+  {
+   "value": 2.75,
+   "likes": 100,
+   "label": "100 BEĞENİ",
+   "short": "100",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Yüz beğeni. İki metre yetmiş beş! Artık kapılardan eğilerek geçiyorum.",
+   "cap": "100 beğeni: 2,75 metre! Kapılardan eğilerek geçiyorum.",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "abi boyun kaç"
+      ],
+      [
+       "burak_",
+       "bu ne filtresi"
+      ],
+      [
+       "nermin.teyze",
+       "oğlum kapıya dikkat et"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 11.75,
+   "likes": 1000,
+   "label": "1.000 BEĞENİ",
+   "short": "1B",
+   "pose": "point",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Bin beğeni. On bir metre! Selfie çekmek için artık drona ihtiyacım var.",
+   "cap": "1.000 beğeni: 11 metre! Selfie için drona ihtiyacım var.",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber",
+     "text": "Kömür'ün yeni selfie'si apartmanın çatısından çekilmiş. Çatıya da sığmamış.",
+     "likes": 12000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 101.75,
+   "likes": 10000,
+   "label": "10.000 BEĞENİ",
+   "short": "10B",
+   "pose": "arms_up",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "On bin beğeni. Yüz metre! Galata Kulesi'ne tepeden bakıyorum. Hayranlarım aşağıda sıra oldu.",
+   "cap": "10.000 beğeni: 100 metre! Galata Kulesi'ne tepeden bakıyorum.",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#KömürBüyüyor",
+      "#BeğenUzat",
+      "Galata Kulesi",
+      "Dev Selfie"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1001.75,
+   "likes": 100000,
+   "label": "100.000 BEĞENİ",
+   "short": "100B",
+   "pose": "wave",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Yüz bin beğeni. Bir kilometre! Burj Halife'yle aynı karede. Herkes benimle düet yapmak istiyor.",
+   "cap": "100.000 beğeni: 1 km! Burj Halife'yle aynı karede.",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Anlıgram",
+     "text": "Burj Halife seni takip etmeye başladı"
+    },
+    {
+     "type": "likes",
+     "t0": 0.6,
+     "n0": 100000,
+     "n1": 180000,
+     "y": 1200
+    }
+   ]
+  },
+  {
+   "value": 10001.75,
+   "likes": 1000000,
+   "label": "1 MİLYON BEĞENİ",
+   "short": "1M",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Bir milyon beğeni. On kilometre! Uçaklar artık beni etiketliyor.",
+   "cap": "1 milyon beğeni: 10 km! Uçaklar beni etiketliyor.",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Uçan Yolcu Havayolları",
+     "handle": "@ucanyolcu",
+     "text": "Sayın yolcularımız, sağ tarafta Kömür'ü görebilirsiniz. Lütfen el sallamayın, uçak sallanıyor.",
+     "likes": 480000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 100001.75,
+   "likes": 10000000,
+   "label": "10 MİLYON BEĞENİ",
+   "short": "10M",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "On milyon beğeni. Yüz kilometre! Uzaya çıktım. Ama bir sorun var: burada internet çekmiyor...",
+   "cap": "10 milyon beğeni: 100 km! Uzaya çıktım... ama internet çekmiyor.",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.5,
+     "app": "Telefon",
+     "text": "Bağlantı yok. Uzayda mobil veri kullanılamıyor."
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "kind": "house",
+   "x": 7,
+   "w": 9,
+   "h": 8,
+   "label": "Ev (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 19,
+   "w": 14,
+   "h": 30,
+   "label": "10 katlı apartman"
+  },
+  {
+   "kind": "tower",
+   "x": 62,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 330,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Halife (828 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 9000,
+   "w": 18000,
+   "h": 8849,
+   "label": "Everest (8.849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -1800,
+   "alt": 2000,
+   "w": 1600,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 2600,
+   "alt": 2400,
+   "w": 1900,
+   "minpx": 80
+  },
+  {
+   "kind": "cloud",
+   "x": 900,
+   "alt": 5900,
+   "w": 2300,
+   "minpx": 90
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 6300,
+   "w": 1700,
+   "minpx": 70
+  },
+  {
+   "kind": "plane",
+   "x": 4200,
+   "alt": 11000,
+   "w": 70,
+   "minpx": 64,
+   "label": "Yolcu uçağı (11 km)"
+  },
+  {
+   "kind": "line",
+   "alt": 100000,
+   "label": "UZAY SINIRI · 100 km"
+  }
+ ],
+ "end": {
+  "big": "PEKİ 1 MİLYAR BEĞENİDE?",
+  "sub": "Beğen, bir santim daha uzayayım!",
+  "next_label": "DÜNKÜ VİDEO:",
+  "next": "Çayım her saniye 2 kat ısınsaydı?",
+  "cta": "BEĞEN + ABONE OL",
+  "say": "Peki bir milyar beğenide nereye ulaşırım? Bu videoyu beğen, bir santim daha uzayayım!",
+  "cap": "1 milyar beğenide nerede olurum? Beğen, uzayayım!"
+ }
+}
