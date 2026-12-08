@@ -53,13 +53,17 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 ## Yayınlanan / planlanan
 | Tarih (GMT+3) | Kanal | Video | Durum |
 |---|---|---|---|
-| 6 Ara 08:50 | TR | Eğer Her Saniye 1 CM Uzasaydım? 1 Yıl Sonra Nerede Oldum? (https://youtu.be/KIy2nblwYhI) | planlı |
-| 6 Ara 16:50 | EN | What If I Grew 1 CM Every Second? Where Am I After 1 Year? (https://youtu.be/uysuBUsskVk, başlık/açıklama düzeltildi) | planlı |
-| 6 Ara 18:00 | TR | Merak Shorts'u 1 (v/teaser001_tr.mp4) | planlı |
-| 7 Ara 02:00 | EN | Teaser Short 1 (v/teaser001_en.mp4) | yapılacak |
-| 7 Ara 08:50 | TR | Eğer Her Saat Kilom 2 Katına Çıksaydı? 83. Saatte Olanlara İnanamayacaksın (v/long002b_tr.mp4, yeni giriş) | planlı |
-| 7 Ara 16:50 | EN | What If My Weight Doubled Every Hour? (v/long002b_en.mp4, yeni giriş) | yapılacak |
-| 7 Ara 18:00 / 8 Ara 02:00 | TR/EN | Bölüm 2 merak Shorts'u — render_weight için dikey sürüm yok; yeni bir dikey kilo şablonu yaz (sonu göstermeden) | yapılacak |
+| 6 Ara 08:50 | TR | Eğer Her Saniye 1 CM Uzasaydım? (https://youtu.be/KIy2nblwYhI) | yayınlandı |
+| 6 Ara 16:50 | EN | What If I Grew 1 CM Every Second? (https://youtu.be/uysuBUsskVk) | yayınlandı |
+| 7 Ara | TR/EN | Her özür dilediğimde 1 cm uzasaydım? Shorts | yayınlandı (TR 1,1 B izlenme) |
+| 7 Ara 02:00 | EN | Teaser Short 1 (v/teaser001_en.mp4) | atlandı: tarih geçti, 8 Ara yeni yönde merak fragmanı yok |
+| 8 Ara | TR | Eğer Her Saat Kilom 2 Katına Çıksaydı? (https://youtu.be/luOi5lGJ8tU) | yayınlandı |
+| 8 Ara | EN | What If My Weight Doubled Every Hour? (https://youtu.be/T6dfhpj3mec) | yayınlandı |
+| 7–8 Ara | TR/EN | Bölüm 2 merak Shorts'u | atlandı: tarih geçti, yeni yön (günde 1 bağımsız Shorts) |
+| 9–16 Ara | TR+EN | Kedi 2 kat, Eşyalar Konuşsaydı 1-3, apartman, ağaç, beyin, çay (bkz. YUKLEME_PLANI.md) | planlı (8 Ara 21:20 kontrol) |
+| 17–19 Ara | EN | beğeni, telefon, aile grubu | planlı |
+| 17–20 Ara | TR | beğeni, telefon, aile grubu, kumanda (v/*_tr.mp4) | render hazır, yüklenecek |
+| 20 Ara | EN | kumanda (v/kumanda_en.mp4) | render hazır, yüklenecek |
 
 ## Fikirler
 Fikirler artık FIKIRLER.md dosyasında. Saatlik araştırma görevi oraya ONAY BEKLİYOR olarak ekler; kullanıcı sohbette onaylar; günlük görev SADECE ONAYLANDI olanları üretir ve yayınlar.
