@@ -15,6 +15,12 @@
 - **EN kanal ABD için:** başlık/açıklama/etiketler doğal ABD İngilizcesi, video dili "English (United States)", yükleme varsayılanları İngilizce. Ülke (ikamet) alanı gerçek bilgi olarak kalır.
 - **Sonu asla açık etme**, fragman yok. Her Shorts açıklamasında bir önceki günün videosunun linki.
 
+## YENİ KURALLAR (kullanıcı, 9 Ara 2026)
+- **Eşyalar artık konuşmaz.** Hiçbir yeni videoda konuşan eşya, yüzü olan eşya karakteri yok. Sadece Kömür ve insanlar.
+- 7 bölümlük neşeli zombi Shorts senaryosu (kod/episodes/zombi.py) iptal, yüklenmez.
+- Yeni ana proje: ZOMBI_SERISI.md (17 bölüm, karanlık, sinematik, her bölüm en az 3 dk). Hafta sonu (12-13 Ara) zamanlanmış görevle üretilip yüklenecek.
+- 23-29 Ara Shorts slotları boş. Kullanıcıya sorulmadan doldurulmaz.
+
 ## Üretim (bulut çalışma alanında)
 ```
 git clone https://github.com/BombofficalAI/komur-videolar   # (add_repo push ile ekle)
