@@ -38,7 +38,7 @@ def speak(text, lang, cfg):
             from kokoro_onnx import Kokoro
             _en = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx"), os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
         a, sr = _en.create(text, voice=cfg.get("en_voice", "am_puck"), speed=cfg.get("en_speed", 1.08), lang="en-us")
-    if cfg.get("fx", True):
+    if cfg.get(f"{lang}_fx", cfg.get("fx", True)):
         return _fx(np.asarray(a, np.float32), sr)
     n = int(len(a) * OUT_SR / sr)
     return np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)

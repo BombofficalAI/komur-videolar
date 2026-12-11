@@ -505,5 +505,9 @@
     "en": "Space Station (~400 km)"
    }
   }
- ]
+ ],
+ "voice_cfg": {
+  "en_voice": "am_michael",
+  "en_fx": false
+ }
 }
