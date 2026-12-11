@@ -29,6 +29,14 @@ def cast(lang):
             "telefon": dict(model=OTHER_TR, speed=1.08, pitch=1.15),
             "emre": dict(model=OTHER_TR, speed=1.0, pitch=1.05),
             "zombi": dict(model=OTHER_TR, speed=0.72, pitch=0.78),
+            # Zombi Salgını (film) karakterleri
+            "anlatici": dict(model=KOMUR_TR, speed=0.88, pitch=1.0),
+            "nermin": dict(model=OTHER_TR, speed=0.95, pitch=1.32, formant="shifted"),
+            "deniz": dict(model=OTHER_TR, speed=1.06, pitch=1.38, formant="shifted"),
+            "anne": dict(model=OTHER_TR, speed=0.96, pitch=1.3, formant="shifted"),
+            "hikmet": dict(model=OTHER_TR, speed=0.9, pitch=0.86),
+            "radyo": dict(model=OTHER_TR, speed=1.02, pitch=0.97),
+            "adam": dict(model=OTHER_TR, speed=1.05, pitch=0.93),
         }
     EN_K = 1.14   # Kokoro TR'den yavaş konuşuyor; bölümler 3 dakikayı geçmesin
     base = {
@@ -45,6 +53,13 @@ def cast(lang):
         "telefon": dict(voice="af_bella", speed=1.05, pitch=1.0),
         "emre": dict(voice="am_liam", speed=1.0, pitch=1.0),
         "zombi": dict(voice="am_onyx", speed=0.75, pitch=0.8),
+        "anlatici": dict(voice="am_michael", speed=0.86, pitch=1.0),
+        "nermin": dict(voice="af_sarah", speed=0.92, pitch=0.97),
+        "deniz": dict(voice="af_nicole", speed=1.0, pitch=1.0),
+        "anne": dict(voice="af_heart", speed=0.92, pitch=1.0),
+        "hikmet": dict(voice="bm_george", speed=0.88, pitch=0.92),
+        "radyo": dict(voice="bm_lewis", speed=1.0, pitch=1.0),
+        "adam": dict(voice="am_adam", speed=1.0, pitch=1.0),
     }
     for v in base.values():
         v["speed"] = round(v["speed"] * EN_K, 3)
@@ -52,11 +67,11 @@ def cast(lang):
 
 _piper, _kokoro = {}, None
 
-def _post(a, sr, pitch):
+def _post(a, sr, pitch, formant="preserved"):
     """Yumuşak, doğal zincir: hafif sıcaklık + kompresör. Perde sadece eşyalar için."""
     af = []
     if abs(pitch - 1.0) > 0.01:
-        af.append(f"rubberband=pitch={pitch:.3f}:formant=preserved")
+        af.append(f"rubberband=pitch={pitch:.3f}:formant={formant}")
     af += ["highpass=f=70", "equalizer=f=220:t=q:w=1:g=2", "equalizer=f=3200:t=q:w=1.5:g=-1.5",
            "deesser=i=0.4", "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120"]
     raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", ",".join(af),
@@ -91,6 +106,6 @@ def speak(text, who, lang):
             from kokoro_onnx import Kokoro
             _kokoro = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx"), os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
         a, sr = _kokoro.create(text, voice=c["voice"], speed=c["speed"], lang="en-gb" if c["voice"].startswith("b") else "en-us")
-    x = _post(a, sr, c["pitch"])
+    x = _post(a, sr, c["pitch"], c.get("formant", "preserved"))
     np.save(p, x)
     return x
