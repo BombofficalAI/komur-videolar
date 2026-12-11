@@ -11,6 +11,28 @@ Eski 7 bölümlük neşeli zombi Shorts senaryosu (kod/episodes/zombi.py) **ipta
 - Her bölümün ortasında bir **HAYATTA KALMA KURALI #N** kartı (kısa, net, Kömür'ün sesiyle okunur).
 - Oynatma listesi: "Zombi Salgını" (TR) / "Zombie Outbreak" (EN).
 
+## ANİMASYON STİLİ (kullanıcı, 11 Ara 2026) — ÖNCELİKLİ
+Kullanıcı referans verdi: "Çubuk Adam" kanalı (@cubukadam.anlatiyor), örnek Shorts: youtube.com/shorts/S8zbUXFJ_UY. İstek: "videoların animasyonunu bu kanaldaki gibi yap".
+Referansın özellikleri:
+- **3D dünya + 2D karakter.** Arka planlar yumuşak ışıklı, low-poly, oyun motoru görünümlü 3D sahneler (arabalar, binalar, sokak, ağaçlar, derinlik bulanıklığı, güçlü renk ve ışık). Karakterler bu 3D dünyanın içinde duran düz 2D çizgi karakterler.
+- Kamera sık değişir: geniş plan, omuz üstü, yakın yüz, alçak açı. Her 2-4 saniyede bir yeni açı.
+- Altyazı: ekranın ortasında **kelime kelime** beliren büyük beyaz, kalın siyah konturlu yazı (seslendirmeyle senkron).
+- Üstte küçük yarı saydam kutuda anlatılan cümlenin tamamı.
+- Birinci ağızdan anlatım ("Bu adam her gün...").
+Kömür'ün kendi tasarımı değişmez. Sadece dünya, kamera ve altyazı bu stile geçer. Zombi serisi karanlık bir gece paletiyle aynı 3D görünümü kullanır.
+
+### Bulutta 3D üretim hattı (11 Ara'da test edildi)
+- `pip install --break-system-packages bpy==5.3.1` çalışıyor (Python 3.13). GPU yok, 2 çekirdek.
+- **Cycles CPU, 24 örnek + denoise: 1920x1080 bir kare ≈ 2 dk.** Eevee daha yavaş ve daha karanlık (EGL yok); Cycles kullan.
+- Her kareyi 3D render etmek imkânsız (~86 bin kare). Bunun yerine:
+  1. Mekânları (apartman dairesi, merdiven boşluğu, gece sokağı, çatı, market, metro tüneli, atölye, stadyum, hastane, liman) Blender'da low-poly kur. Her mekândan 3-6 kamera açısı için **plaka** render et: renk + derinlik (Z) pass'i. Gece/gündüz/fener ışığı varyasyonları ayrı plaka. Plakalar TR ve EN için ortaktır. Toplam ~40-60 plaka ≈ 1.5-2 saat.
+  2. Hareket 2.5D: plakada yavaş zoom/pan, derinlik haritasıyla hafif paralaks (OpenCV remap), sis/yağmur/toz katmanları.
+  3. Karakterler ve zombiler cairo ile 2D çizilip plakanın üstüne, zemin çizgisine oturtulur (perspektife göre ölçek). Zombi gözleri karanlıkta parlar.
+  4. El feneri: plakayı karartıp radyal maskeyle aydınlatma.
+  5. Altyazı: ortada kelime kelime büyük yazı + üstte cümle kutusu.
+- Örnek sahne kodu ve render: `kod/film3d/ornek_sokak_gece.py`, `kod/film3d/ornek_sokak_gece_cycles.png`. Kullanım: `python3 ornek_sokak_gece.py cycles cikti.png`.
+- Zaman bütçesi: önce plakaları arka planda render et, bu sırada senaryoları yaz.
+
 ## Görsel dil (sinematik — basit değil)
 - Kömür aynı karakter: siyah çöp adam, kırmızı kazak, mavi kot, kalın bağcıklı beyaz spor ayakkabı, gözler görünür, ağız sadece bağırırken/korkunca.
 - İnsanlar da aynı çizgi stilinde ama farklı kıyafet/saç renkleriyle.

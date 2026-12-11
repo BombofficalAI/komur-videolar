@@ -19,6 +19,7 @@
 - **Eşyalar artık konuşmaz.** Hiçbir yeni videoda konuşan eşya, yüzü olan eşya karakteri yok. Sadece Kömür ve insanlar.
 - 7 bölümlük neşeli zombi Shorts senaryosu (kod/episodes/zombi.py) iptal, yüklenmez.
 - Yeni ana proje: ZOMBI_SERISI.md (17 bölüm, karanlık, sinematik, her bölüm en az 3 dk). Hafta sonu (12-13 Ara) zamanlanmış görevle üretilip yüklenecek.
+- **Animasyon stili (11 Ara):** "Çubuk Adam" kanalı (@cubukadam.anlatiyor) gibi: 3D dünya + 2D karakter, sık kamera açısı, ortada kelime kelime altyazı. Ayrıntı ve bulut hattı: ZOMBI_SERISI.md "ANİMASYON STİLİ".
 - 23-29 Ara Shorts slotları boş. Kullanıcıya sorulmadan doldurulmaz.
 
 ## Üretim (bulut çalışma alanında)

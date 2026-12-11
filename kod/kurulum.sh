@@ -10,4 +10,5 @@ mkdir -p /home/claude/dl_tts/piper && cd /home/claude/dl_tts/piper
 # Türkçe Piper sesleri (HuggingFace kapalı olduğu için GitHub aynalarından)
 [ -s tr_TR-fahrettin-medium.onnx ] || { curl -sSL -o tr_TR-fahrettin-medium.onnx https://raw.githubusercontent.com/kzorluoglu/Audio-Service/main/voices/tr_TR-fahrettin-medium.onnx; curl -sSL -o tr_TR-fahrettin-medium.onnx.json https://raw.githubusercontent.com/kzorluoglu/Audio-Service/main/voices/tr_TR-fahrettin-medium.onnx.json; }
 [ -s tr_TR-fettah-medium.onnx ] || { curl -sSL -o tr_TR-fettah-medium.onnx https://raw.githubusercontent.com/benahmetcelik/ShortsCrafter/main/pipper/tr_TR-fettah-medium.onnx; curl -sSL -o tr_TR-fettah-medium.onnx.json https://raw.githubusercontent.com/benahmetcelik/ShortsCrafter/main/pipper/tr_TR-fettah-medium.onnx.json; }
+pip install --break-system-packages -q bpy==5.3.1 opencv-python-headless
 echo "kurulum tamam"
