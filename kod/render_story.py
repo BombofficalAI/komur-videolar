@@ -20,6 +20,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # ------------------------------------------------------------------ yüz (eşyalar için)
 def face(ctx, cx, cy, r, t, talk=0.0, expr="happy", night_glow=False, look=0.0, mouth=True, seed=0):
+    if os.environ.get("NOFACE"): return
     blink = ((t + seed * 0.77) % 3.4) < 0.11 and expr not in ("sleep", "evil")
     for side in (-1, 1):
         ex, ey = cx + side * 0.42 * r, cy - 0.1 * r

@@ -11,11 +11,14 @@ import story_voice as SV
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PL_DIR = os.path.join(ROOT, "film3d", "plates")
-W, H, FPS, SR = 1280, 720, 24, 44100
+VERT = os.environ.get("ORIENT", "v") == "v"
+W, H, FPS, SR = (720, 1280, 24, 44100) if VERT else (1280, 720, 24, 44100)
 PW, PH = 1920, 1080
-K = W / PW
+K = max(W / PW, H / PH)
+MAXD = 177.5
+USE3D = os.environ.get("CHARS3D", "1") == "1"   # Shorts: 3 dakikanın altında kal
 PRE = 1.12                      # plakalar bu oranda ön-ölçeklenir (zoom payı)
-BAR = 40                        # sinema bantları
+BAR = 0 if VERT else 40         # sinema bantları
 FONT = "Poppins"
 
 WHO = {"an": "anlatici", "k": "komur", "n": "nermin", "d": "deniz", "h": "hikmet", "e": "emre", "a": "anne", "r": "radyo", "ad": "adam", "z": "zombi"}
@@ -206,6 +209,69 @@ def face_eyes(ctx, x, cy, r, t, expr):
         k = {"happy": 0.1, "angry": -0.05, "worried": -0.07}.get(expr, 0.0)
         ctx.move_to(mx - 0.15 * r, my); ctx.curve_to(mx - 0.05 * r, my + k * r, mx + 0.05 * r, my + k * r, mx + 0.15 * r, my); ctx.stroke()
 
+
+# ------------------------------------------------------------------ 3D karakter spriteları (film3d/chars)
+CH_DIR = os.path.join(ROOT, "film3d", "chars")
+_SPR, _SMETA = {}, {}
+def sprite_meta(name):
+    if name not in _SMETA:
+        fp = os.path.join(CH_DIR, name, "meta.json")
+        _SMETA[name] = json.load(open(fp)) if os.path.exists(fp) else None
+    return _SMETA[name]
+
+def sprite(name, clip, i):
+    k = (name, clip, i)
+    if k not in _SPR:
+        fp = os.path.join(CH_DIR, name, clip, f"{i:02d}.png")
+        _SPR[k] = cairo.ImageSurface.create_from_png(fp) if os.path.exists(fp) else None
+    return _SPR[k]
+
+def sprite_name(o, seed):
+    n = o["name"]
+    if n == "z": return f"z{int(seed) % 4}"
+    return n
+
+def pick_clip(name, o, walking, speaking):
+    if name.startswith("z") and name[1:].isdigit() or name.endswith("_z"):
+        return "zwalk" if walking else "zombie"
+    if walking: return "walk"
+    if o["pose"] in ("flash", "point", "wave", "arms_up", "hands_head"): return o["pose"]
+    if o["expr"] == "scared": return "scared"
+    if speaking: return "talk"
+    return "idle"
+
+def sprite_person(ctx, name, o, x, y, h, t, walking, speaking, seed):
+    m = sprite_meta(name)
+    if not m: return False
+    clip = pick_clip(name, o, walking, speaking)
+    if clip not in m["clips"]: clip = "zombie" if "zombie" in m["clips"] else "idle"
+    nfr = len(m["clips"][clip]); fi = int(t * 12 + seed * 5) % nfr
+    srf = sprite(name, clip, fi)
+    if srf is None: return False
+    sw, sh = srf.get_width(), srf.get_height()
+    fx, fy = m["foot"][0] * sw, m["foot"][1] * sh
+    ph = (m["foot"][1] - m["top"][1]) * sh
+    sc_ = h / ph
+    mir = 1 if o["face"] == 1 else -1
+    DSC = abs(ctx.get_matrix().xx)
+    # temas gölgesi
+    ctx.save(); ctx.translate(x, y); ctx.scale(h * 0.2, h * 0.035)
+    gp = cairo.RadialGradient(0, 0, 0, 0, 0, 1); gp.add_color_stop_rgba(0, 0, 0, 0, 0.55); gp.add_color_stop_rgba(1, 0, 0, 0, 0)
+    ctx.set_source(gp); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.fill(); ctx.restore()
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc_ * mir, sc_); ctx.translate(-fx, -fy)
+    ctx.set_source_surface(srf, 0, 0); ctx.get_source().set_filter(cairo.FILTER_GOOD); ctx.paint()
+    info = m["clips"][clip][fi]
+    def dev(px, py):
+        return ctx.user_to_device(px * sw, py * sh)
+    if "eyes" in info:
+        for ex, ey in info["eyes"]:
+            gx, gy2 = dev(ex, ey); GLOW.append((gx, gy2, h * DSC * 0.11))
+    if "beam" in info:
+        bx, by = dev(*info["beam"]); dx, dy = ctx.user_to_device_distance(-0.6 * ph, 0.05 * ph)
+        BEAMS.append((bx, by, dx, dy, h))
+    ctx.restore()
+    return True
+
 # ------------------------------------------------------------------ cast ayrıştırma
 def parse_cast(s):
     out = []
@@ -215,6 +281,7 @@ def parse_cast(s):
         o = dict(name=name, spot=spot, expr="neutral", pose="idle", face=1, dx=0.0, move=0.0, scale=1.0, idx=i)
         for p in parts[1:]:
             if p in ("flash", "point", "hands_head", "arms_up", "wave", "zombie"): o["pose"] = p
+            elif p == "walk": o["walkflag"] = True
             elif p.startswith("f") and p[1:].lstrip("-").isdigit(): o["face"] = int(p[1:])
             elif p.startswith("x") and len(p) > 1: o["dx"] = float(p[1:])
             elif p.startswith("m") and len(p) > 1 and p[1] in "+-0123456789": o["move"] = float(p[1:])
@@ -237,7 +304,7 @@ def plate(name):
     import cv2
     fp = os.path.join(PL_DIR, META.get(name, {}).get("file", "yok.png"))
     img = cv2.imread(fp) if os.path.exists(fp) else np.full((PH, PW, 3), 30, np.uint8)
-    sw, sh = int(W * PRE), int(H * PRE)
+    sw, sh = int(PW * K * PRE), int(PH * K * PRE)
     img = cv2.resize(img, (sw, sh), interpolation=cv2.INTER_AREA)
     lum = img.max(axis=2).astype(np.float32) / 255
     a = np.clip((lum - 0.55) / 0.35, 0, 1)
@@ -309,7 +376,7 @@ def wrap(ctx, s, size, maxw, weight=cairo.FONT_WEIGHT_BOLD):
 # ------------------------------------------------------------------ zaman çizelgesi
 def load_ep(n):
     ep = None
-    for f in ("zf_a.py", "zf_b.py"):
+    for f in (("ya_a.py",) if n >= 100 else ("zf_a.py", "zf_b.py")):
         E = runpy.run_path(os.path.join(ROOT, "episodes", f))["EPS"]
         if n in E: ep = E[n]
     if ep is None: raise SystemExit("bölüm yok")
@@ -353,21 +420,41 @@ def word_times(text, x, t0):
         out.append((t0 + s + (e - s) * acc / tot, w)); acc += k
     return out, t0 + e
 
+_TC = {}
+def atempo(x, f):
+    if abs(f - 1) < 0.005: return x
+    k = (len(x), float(np.asarray(x[::97], np.float64).sum()), round(f, 3))
+    if k in _TC: return _TC[k]
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={f:.4f}", "-f", "f32le", "-"],
+                         input=np.asarray(x, np.float32).tobytes(), capture_output=True, check=True).stdout
+    _TC[k] = np.frombuffer(raw, np.float32).copy(); return _TC[k]
+
 def build(n, lang):
+    ep, segs, t, vo = build1(n, lang, 1.0)
+    if t > MAXD:
+        f = vo / max(1.0, vo - (t - MAXD + 0.5))
+        ep, segs, t, vo = build1(n, lang, min(f, 1.3))
+        if t > MAXD + 1: print("UYARI: süre", n, lang, round(t, 1), flush=True)
+    return ep, segs, t
+
+def build1(n, lang, tempo):
     ep = load_ep(n); nm = ep["name"][0 if lang == "tr" else 1]
+    vo_tot = 0.0
     segs, t = [], 0.0
     shots = ep["shots"]
     last_plate = shots[0]["p"]
     for i, s in enumerate(shots):
         if s.get("title"):
-            say = f"Zombi Salgını. Bölüm {n}. {nm}." if lang == "tr" else f"Zombie Outbreak. Episode {n}. {nm}."
-            x = SV.speak(say, "anlatici", lang)
-            segs.append(dict(kind="title", t0=t, dur=len(x) / SR + 1.4, vo=x, vo_t=t + 0.5, text="", who="anlatici", name=nm, plate=last_plate))
+            if n >= 100: say = nm + "?" if lang == "tr" else "What if " + nm[0].lower() + nm[1:] + "?"
+            else: say = f"Zombi Salgını. Bölüm {n}. {nm}." if lang == "tr" else f"Zombie Outbreak. Episode {n}. {nm}."
+            x = atempo(SV.speak(say, "anlatici", lang), tempo); vo_tot += len(x) / SR
+            segs.append(dict(kind="title", t0=t, dur=len(x) / SR + 1.4, vo=x, vo_t=t + 0.5, text="", who="anlatici", name=nm, plate=last_plate,
+                             series=ep.get("series", (None, None))[0 if lang == "tr" else 1]))
             t += segs[-1]["dur"]; continue
         if "rule" in s:
             body = s[lang]
             say = (f"Hayatta kalma kuralı {s['rule']}. " if lang == "tr" else f"Survival rule number {s['rule']}. ") + body
-            x = SV.speak(say, "komur", lang)
+            x = atempo(SV.speak(say, "komur", lang), tempo); vo_tot += len(x) / SR
             segs.append(dict(kind="rule", t0=t, dur=len(x) / SR + 1.6, vo=x, vo_t=t + 0.45, text=body, who="komur", rule=s["rule"], plate=last_plate))
             t += segs[-1]["dur"]; continue
         last_plate = s["p"]
@@ -375,16 +462,17 @@ def build(n, lang):
         key = WHO[who[2:] if mim else who]
         txt = s[lang]
         if txt:
-            x = SV.speak(txt, key, lang)
+            x = atempo(SV.speak(txt, key, lang), tempo)
             if mim: x = mimic(x)
-            lead = 0.55 if i == 0 else 0.18
-            dur = lead + len(x) / SR + 0.62
+            vo_tot += len(x) / SR
+            lead = 0.55 if i == 0 else 0.12
+            dur = lead + len(x) / SR + 0.45
         else:
             x, lead, dur = None, 0, s.get("dur", 2.6)
         segs.append(dict(kind="shot", t0=t, dur=dur, vo=x, vo_t=t + lead, text=txt, who=key, mimic=mim, s=s))
         t += dur
     # 3 dakikanın altındaysa sahne aralarına nefes payı ekle (en fazla +0.9 sn/sahne)
-    target = 183.0 - 6.0
+    target = 168.0 if n < 100 else 0.0
     short = target - t
     if short > 0:
         shots_only = [g for g in segs if g["kind"] == "shot"]
@@ -398,13 +486,14 @@ def build(n, lang):
         t = tt
     nxt = ("Bölüm " + str(n + 1) + " yarın." if n < 17 else "Son.") if lang == "tr" else ("Episode " + str(n + 1) + " tomorrow." if n < 17 else "The end.")
     say = (nxt + " Hayatta kalmak istiyorsan, abone ol.") if lang == "tr" else (nxt + " If you want to survive, subscribe.")
-    x = SV.speak(say, "komur", lang)
+    if n >= 100: say = "Yarın yeni bir Ya Olsaydı var. Kaçırmamak için abone ol." if lang == "tr" else "New What If tomorrow. Subscribe so you don't miss it."
+    x = atempo(SV.speak(say, "komur", lang), tempo); vo_tot += len(x) / SR
     segs.append(dict(kind="end", t0=t, dur=len(x) / SR + 2.2, vo=x, vo_t=t + 0.6, text="", who="komur", plate=last_plate))
     t += segs[-1]["dur"]
     for g in segs:
         if g.get("vo") is not None and g["kind"] == "shot" and g["text"]:
             g["words"], g["vo_end"] = word_times(g["text"], g["vo"], g["vo_t"])
-    return ep, segs, t
+    return ep, segs, t, vo_tot
 
 # ------------------------------------------------------------------ ses
 def tone(f, d, amp=1.0, kind="sine"):
@@ -531,13 +620,25 @@ def draw_scene(ctx, g, lt, TX, lang, plate_name=None, light=None, cast=None, fxs
     else:
         z, cx, cy = 1.03 + 0.02 * lt / g["dur"], 960, 540
     (ps, _), (hs, _) = plate(plate_name)
+    if VERT:
+        spots0 = META.get(plate_name, {}).get("spots", {})
+        pts, sp = [], []
+        for o in (cast or []):
+            if o["spot"] not in spots0 or o["name"] == "horde": continue
+            xx = spots0[o["spot"]][0] + o["dx"]; pts.append(xx)
+            if g["kind"] == "shot" and (o["name"] == g["who"] or (g.get("mimic") and (o["name"].endswith("_z") or o["name"] == "z"))): sp.append(xx)
+        if not pts:
+            hz = [spots0[o["spot"]][0] for o in (cast or []) if o["spot"] in spots0]
+            pts = hz
+        focus = sp[0] if sp else (sum(pts) / len(pts) if pts else 960)
+        cx = focus + (cx - 960) * 0.6
     zmax = 1.0 / PRE
     zz = max(z, 1.0)
-    halfw = PW / 2 / zz; halfh = PH / 2 / zz
+    halfw = W / 2 / (K * zz); halfh = H / 2 / (K * zz)
     cx = min(max(cx, halfw), PW - halfw); cy = min(max(cy, halfh), PH - halfh)
     ctx.save()
     ctx.translate(W / 2, H / 2); ctx.scale(K * zz, K * zz); ctx.translate(-cx, -cy)
-    ctx.save(); ctx.scale(PW / (W * PRE), PH / (H * PRE)); ctx.set_source_surface(ps, 0, 0); ctx.get_source().set_filter(cairo.FILTER_BILINEAR); ctx.paint(); ctx.restore()
+    ctx.save(); ctx.scale(PW / ps.get_width(), PH / ps.get_height()); ctx.set_source_surface(ps, 0, 0); ctx.get_source().set_filter(cairo.FILTER_BILINEAR); ctx.paint(); ctx.restore()
     spots = META.get(plate_name, {}).get("spots", {})
     # karakterleri derinliğe göre sırala
     items = []
@@ -547,20 +648,23 @@ def draw_scene(ctx, g, lt, TX, lang, plate_name=None, light=None, cast=None, fxs
         h = min(max(h, 40), 820) * o["scale"] * (0.92 if o["name"] == "komur" else 1.0)
         x += o["dx"]
         mv = o["move"]; walking = False
+        if o.get("walkflag"): walking = True
         if mv and g["kind"] == "shot":
             p = min(1.0, lt / min(2.6, g["dur"] * 0.8)); x += mv * (1 - p * p * (3 - 2 * p)); walking = p < 1
         if o["name"] == "horde":
             rg = random.Random(o["idx"] * 7 + len(plate_name))
             for k in range(7):
                 dd = rg.uniform(-0.25, 0.25)
-                items.append((y + dd * h * 0.25, x + rg.uniform(-1.6, 1.6) * h * 0.45, h * (1 + dd * 0.4), generic_zombie(rg.random()), o, rg.random() * 10))
+                items.append((y + dd * h * 0.25, x + rg.uniform(-1.6, 1.6) * h * 0.45, h * (1 + dd * 0.4), generic_zombie(rg.random()), dict(o, name="z"), rg.random() * 10))
         else:
             items.append((y, x, h, appearance(o["name"], o["idx"] * 13 + len(plate_name)), o, o["idx"] * 1.7, walking))
     items.sort(key=lambda it: it[0])
     for it in items:
         y, x, h, ap, o, seed = it[:6]
         walking = it[6] if len(it) > 6 else False
-        person(ctx, x, y, h, t, ap, o["expr"], o["pose"], o["face"], walking, seed)
+        speaking = g["kind"] == "shot" and o["name"] == g.get("who") and g.get("vo") is not None and g["vo_t"] <= t <= g.get("vo_end", 0)
+        if not (USE3D and sprite_person(ctx, sprite_name(o, seed), o, x, y, h, t, walking, speaking, seed)):
+            person(ctx, x, y, h, t, ap, o["expr"], o["pose"], o["face"], walking, seed)
     ctx.restore()
     # karanlık + fener
     dark = LIGHT.get(light or "night", 0.42)
@@ -584,7 +688,7 @@ def draw_scene(ctx, g, lt, TX, lang, plate_name=None, light=None, cast=None, fxs
             dc.line_to(tx_ - px * rad * 0.8, ty_ - py * rad * 0.8); dc.line_to(ex - px * 4, ey - py * 4); dc.close_path(); dc.fill()
         ctx.set_source_surface(ds, 0, 0); ctx.paint()
         # yanan pencereler/lambalar karanlıkta parlamaya devam etsin
-        ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(K * zz, K * zz); ctx.translate(-cx, -cy); ctx.scale(PW / (W * PRE), PH / (H * PRE))
+        ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(K * zz, K * zz); ctx.translate(-cx, -cy); ctx.scale(PW / hs.get_width(), PH / hs.get_height())
         ctx.set_source_surface(hs, 0, 0); ctx.paint_with_alpha(min(1.0, dark * 1.05)); ctx.restore()
         for (ex, ey, vx, vy, hh) in BEAMS:   # ışık huzmesi parıltısı
             ln = math.hypot(vx, vy) or 1; ux, uy = vx / ln, vy / ln
@@ -617,27 +721,29 @@ def caption(ctx, g, lt, lang):
     t = g["t0"] + lt
     who = g["who"]; mim = g.get("mimic")
     # üst cümle kutusu
-    lines = wrap(ctx, g["text"], 21, 860, cairo.FONT_WEIGHT_NORMAL)
+    FS, BW = (25, W - 70) if VERT else (21, 920)
+    TOP = 150 if VERT else BAR + 14
+    lines = wrap(ctx, g["text"], FS, BW - 50, cairo.FONT_WEIGHT_NORMAL)
     name = "" if who == "anlatici" else NAMES[lang].get(who, "")
     if mim: name = "???"
-    bh = 16 + 28 * len(lines) + (24 if name else 0)
+    bh = 16 + int(FS * 1.35) * len(lines) + (26 if name else 0)
     a = min(1, lt / 0.25)
-    rrect(ctx, W / 2 - 460, BAR + 14, 920, bh, 12); ctx.set_source_rgba(0, 0, 0, 0.55 * a); ctx.fill()
-    y = BAR + 14 + 30
+    rrect(ctx, W / 2 - BW / 2, TOP, BW, bh, 12); ctx.set_source_rgba(0, 0, 0, 0.55 * a); ctx.fill()
+    y = TOP + 8 + FS
     if name:
         tx(ctx, name, W / 2, y - 4, 17, fill=(0.95, 0.3, 0.25) if mim else NCOL.get(who, (1, 1, 1)), stroke=None, alpha=a); y += 24
     for ln in lines:
-        tx(ctx, ln, W / 2, y, 21, fill=(1, 1, 1), stroke=None, alpha=0.92 * a, weight=cairo.FONT_WEIGHT_NORMAL); y += 28
+        tx(ctx, ln, W / 2, y, FS, fill=(1, 1, 1), stroke=None, alpha=0.92 * a, weight=cairo.FONT_WEIGHT_NORMAL); y += int(FS * 1.35)
     # ortadaki tek kelime
     cur = None
     for (wt, w) in g.get("words", []):
         if t >= wt: cur = (wt, w)
     if cur and t < g.get("vo_end", 0) + 0.35:
         wt, w = cur; p = min(1, (t - wt) / 0.12); sc = 1.25 - 0.25 * p
-        ctx.save(); ctx.translate(W / 2, H * 0.8); ctx.scale(sc, sc)
+        ctx.save(); ctx.translate(W / 2, H * (0.71 if VERT else 0.8)); ctx.scale(sc, sc)
         if mim: ctx.translate(math.sin(t * 60) * 2, math.cos(t * 47) * 2)
         col = (1.0, 0.82, 0.8) if mim else (1, 1, 1)
-        tx(ctx, w, 0, 0, 58, fill=col, stroke=(0, 0, 0), sw=11)
+        tx(ctx, w, 0, 0, 66 if VERT else 58, fill=col, stroke=(0, 0, 0), sw=12)
         ctx.restore()
 
 def card_title(ctx, g, lt, lang, n):
@@ -646,19 +752,27 @@ def card_title(ctx, g, lt, lang, n):
     sc = 1.0 + 0.03 * lt
     ctx.save(); ctx.translate(W / 2, H * 0.47); ctx.scale(sc, sc)
     j = math.sin(lt * 50) * 1.5 if lt < 0.4 else 0
-    tx(ctx, SERIES[lang], j, 0, 96, fill=(0.88, 0.12, 0.1), stroke=(0, 0, 0), sw=10, alpha=a)
-    tx(ctx, (f"BÖLÜM {n}" if lang == "tr" else f"EPISODE {n}") + "  •  " + g["name"].upper(), 0, 62, 30, fill=(1, 1, 1), stroke=(0, 0, 0), sw=5, alpha=a)
+    if VERT:
+        ser = g.get("series") or SERIES[lang]
+        for k, wd in enumerate(ser.split()):
+            tx(ctx, wd, j, -60 + k * 96, 96, fill=(0.88, 0.12, 0.1), stroke=(0, 0, 0), sw=10, alpha=a)
+        if n < 100: tx(ctx, (f"BÖLÜM {n}" if lang == "tr" else f"EPISODE {n}"), 0, 120, 36, fill=(1, 1, 1), stroke=(0, 0, 0), sw=5, alpha=a)
+        for k, ln in enumerate(wrap(ctx, g["name"].upper(), 40, W - 80)):
+            tx(ctx, ln, 0, 170 + k * 50 - (50 if n >= 100 else 0), 40, fill=(1, 1, 1), stroke=(0, 0, 0), sw=5, alpha=a)
+    else:
+        tx(ctx, SERIES[lang], j, 0, 96, fill=(0.88, 0.12, 0.1), stroke=(0, 0, 0), sw=10, alpha=a)
+        tx(ctx, (f"BÖLÜM {n}" if lang == "tr" else f"EPISODE {n}") + "  •  " + g["name"].upper(), 0, 62, 30, fill=(1, 1, 1), stroke=(0, 0, 0), sw=5, alpha=a)
     ctx.restore()
 
 def card_rule(ctx, g, lt, lang):
     a = min(1, lt / 0.3) * min(1, (g["dur"] - lt) / 0.3)
     ctx.set_source_rgba(0, 0, 0, 0.72 * a); ctx.paint()
     hd = (f"HAYATTA KALMA KURALI #{g['rule']}" if lang == "tr" else f"SURVIVAL RULE #{g['rule']}")
-    rrect(ctx, W / 2 - 470, H / 2 - 120, 940, 240, 18); ctx.set_source_rgba(0.06, 0.06, 0.07, 0.9 * a); ctx.fill_preserve()
+    BW2 = (W - 50) if VERT else 940; lines = wrap(ctx, g["text"], 40, BW2 - 70); bh2 = max(240, 150 + 50 * len(lines))
+    rrect(ctx, W / 2 - BW2 / 2, H / 2 - bh2 / 2, BW2, bh2, 18); ctx.set_source_rgba(0.06, 0.06, 0.07, 0.9 * a); ctx.fill_preserve()
     ctx.set_source_rgba(0.85, 0.15, 0.12, a); ctx.set_line_width(4); ctx.stroke()
-    tx(ctx, hd, W / 2, H / 2 - 62, 34, fill=(0.95, 0.2, 0.15), stroke=None, alpha=a)
-    lines = wrap(ctx, g["text"], 40, 860)
-    y = H / 2 + 6 - (len(lines) - 1) * 24
+    tx(ctx, hd, W / 2, H / 2 - bh2 / 2 + 58, 30 if VERT else 34, fill=(0.95, 0.2, 0.15), stroke=None, alpha=a)
+    y = H / 2 + 30 - (len(lines) - 1) * 25
     for ln in lines:
         tx(ctx, ln, W / 2, y, 40, fill=(1, 1, 1), stroke=(0, 0, 0), sw=5, alpha=a); y += 50
 
@@ -666,8 +780,13 @@ def card_end(ctx, g, lt, lang, n):
     a = min(1, lt / 0.5)
     ctx.set_source_rgba(0, 0, 0, 0.8 * a); ctx.paint()
     big = (f"BÖLÜM {n + 1} YARIN" if lang == "tr" else f"EPISODE {n + 1} TOMORROW") if n < 17 else ("SON?" if lang == "tr" else "THE END?")
-    tx(ctx, big, W / 2, H * 0.45, 76, fill=(0.9, 0.14, 0.1), stroke=(0, 0, 0), sw=8, alpha=a)
-    tx(ctx, SERIES[lang], W / 2, H * 0.45 + 56, 28, fill=(1, 1, 1), stroke=None, alpha=a)
+    if n >= 100: big = "YARIN YENİ VİDEO" if lang == "tr" else "NEW VIDEO TOMORROW"
+    if VERT and (n < 17 or n >= 100):
+        b1, b2 = big.rsplit(" ", 1)
+        tx(ctx, b1, W / 2, H * 0.40, 80, fill=(0.9, 0.14, 0.1), stroke=(0, 0, 0), sw=8, alpha=a); tx(ctx, b2, W / 2, H * 0.40 + 86, 80, fill=(0.9, 0.14, 0.1), stroke=(0, 0, 0), sw=8, alpha=a)
+    else:
+        tx(ctx, big, W / 2, H * 0.45, 76, fill=(0.9, 0.14, 0.1), stroke=(0, 0, 0), sw=8, alpha=a)
+    tx(ctx, SERIES[lang] if n < 100 else ("KÖMÜR | YA OLSAYDI?" if lang == "tr" else "INKY | WHAT IF?"), W / 2, H * (0.40 + 0.11 if VERT else 0.45) + (30 if VERT else 56), 28, fill=(1, 1, 1), stroke=None, alpha=a)
     pul = 1 + 0.05 * math.sin(lt * 5)
     ctx.save(); ctx.translate(W / 2, H * 0.66); ctx.scale(pul, pul)
     rrect(ctx, -150, -34, 300, 68, 34); ctx.set_source_rgba(0.85, 0.1, 0.1, a); ctx.fill()
@@ -717,7 +836,7 @@ def main():
     nf = int(dur * FPS)
     if "--limit" in sys.argv: nf = min(nf, int(float(sys.argv[sys.argv.index("--limit") + 1]) * FPS))
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
-                          "-vf", "scale=1920:1080:flags=bilinear", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3200k", "-bufsize", "6400k", "-pix_fmt", "yuv420p",
+                          "-vf", ("scale=1080:1920:flags=bilinear" if VERT else "scale=1920:1080:flags=bilinear"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3200k", "-bufsize", "6400k", "-pix_fmt", "yuv420p",
                           "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", out],
                          stdin=subprocess.PIPE)
     for i in range(nf):

@@ -25,7 +25,7 @@ HOOK = {
 }
 def title(n, lang):
     nm = NAMES[n][0 if lang == "tr" else 1]
-    return f"Zombi Salgını | Bölüm {n}: {nm}" if lang == "tr" else f"Zombie Outbreak | Episode {n}: {nm}"
+    return f"Zombi Salgını | Bölüm {n}: {nm} #shorts" if lang == "tr" else f"Zombie Outbreak | Episode {n}: {nm} #shorts"
 def desc(n, lang, prev_id=None):
     h = HOOK[n][0 if lang == "tr" else 1]
     if lang == "tr":
@@ -43,3 +43,17 @@ def when(n, lang):
 AY = {12: "Ara", 1: "Oca"}
 def when_str(n, lang):
     d, hm = when(n, lang); return f"{d.day} {AY[d.month]} {d.year}", hm
+
+# ---- Ya Olsaydı 3D Shorts (101-114): TR 08:50, EN 16:50, 20 Ara - 2 Oca
+import runpy as _rp, os as _os
+_Y = _rp.run_path(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "episodes", "ya_a.py"))["EPS"]
+def ya_title(n, lang):
+    nm = _Y[n]["name"][0 if lang == "tr" else 1]
+    return (f"{nm}? 😳 #shorts" if lang == "tr" else f"What If {nm}? 😳 #shorts")
+def ya_desc(n, lang):
+    if lang == "tr":
+        return "Ya olsaydı? Kömür'ün gözünden bir ihtimal. Sen olsan ne yapardın? Yorumlara yaz 👇\n\nHer gün yeni bir Ya Olsaydı için abone ol.\n\n#shorts #yaolsaydı #animasyon #hikaye"
+    return "What if? One possibility, through Inky's eyes. What would you do? Tell me in the comments 👇\n\nSubscribe for a new What If every day.\n\n#shorts #whatif #animation #story"
+def ya_when_str(n, lang):
+    d = dt.date(2026, 12, 20) + dt.timedelta(days=n - 101)
+    return f"{d.day} {AY[d.month]} {d.year}", ("08:50" if lang == "tr" else "16:50")
