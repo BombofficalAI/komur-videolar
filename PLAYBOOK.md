@@ -67,9 +67,14 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | 8 Ara | TR | Eğer Her Saat Kilom 2 Katına Çıksaydı? (https://youtu.be/luOi5lGJ8tU) | yayınlandı |
 | 8 Ara | EN | What If My Weight Doubled Every Hour? (https://youtu.be/T6dfhpj3mec) | yayınlandı |
 | 7–8 Ara | TR/EN | Bölüm 2 merak Shorts'u | atlandı: tarih geçti, yeni yön (günde 1 bağımsız Shorts) |
-| 9–16 Ara | TR+EN | Kedi 2 kat, Eşyalar Konuşsaydı 1-3, apartman, ağaç, beyin, çay (bkz. YUKLEME_PLANI.md) | planlı (8 Ara 21:20 kontrol) |
-| 17–19 Ara | EN | beğeni, telefon, aile grubu | planlı |
-| 17–18 Ara | TR | beğeni (u4atXPodu7U), telefon (gdE5paochGw) | planlı (11 Ara kontrol) |
+| 9 Ara | TR+EN | Kedim 2 kat Shorts | yayınlandı (TR 1,26 B, EN 364) |
+| 10–12 Ara | TR+EN | Eşyalar Konuşsaydı 1-3 | SİLİNDİ (11 Ara 14:00–19:40 UTC arası, konuşan eşya kuralı; iki kanalda da yok) |
+| 12 Ara 08:50 | TR | Kedimin Tüyleri Her Saniye 1 CM Uzasaydı? (uzun, https://youtu.be/4DZ8oclolDo) | planlı (11 Ara 20:30 UTC) |
+| 12 Ara 16:50 | EN | What If My Cat's Fur Grew 1 CM Every Second? (uzun, https://youtu.be/AxnBcAyPon4) | planlı (11 Ara 20:30 UTC) |
+| 13–16 Ara | TR+EN | apartman, ağaç, beyin, çay (bkz. YUKLEME_PLANI.md) | planlı; 13 Ara açıklamalarındaki silinmiş "Eşyalar FİNAL" linki kedi tüyü videosuyla değiştirildi |
+| 17, 19 Ara | EN | beğeni, aile grubu | planlı |
+| 17 Ara | TR | beğeni (u4atXPodu7U) | planlı |
+| 18 Ara | TR+EN | Telefonum Konuşsaydı | SİLİNDİ (konuşan eşya). 08:50/16:50 Shorts slotu boş; akşam zombi bölümleri (TR 20:50 / EN 03:50) planlanınca gün dolu sayılır |
 | 19 Ara 08:50 | TR | Her 'Günaydın' Mesajında Evime 1 Kat Eklenseydi? (https://youtube.com/shorts/UdZg1Z7bRBc) | planlı (11 Ara) |
 | 20 Ara | TR+EN | kumanda (v/kumanda_*.mp4) | YÜKLENMEDİ: konuşan eşya içeriyor (9 Ara kuralı). Kullanıcı kararı bekleniyor |
 
@@ -79,6 +84,12 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 - EN son 28 gün: 435 izlenme, 1,7 saat, 0 abone. En iyi: Cat Doubled (356).
 - Not: TR/EN "Telefonum Konuşsaydı" (18 Ara) konuşan eşya içeriyor; 9 Ara kuralından önce planlanmış, dokunulmadı, kullanıcıya soruldu.
 - 20 Ara ve sonrası Shorts slotları boş (21-22 Ara yılbaşı/ayakkabı render hazır, 23-29 Ara kullanıcıya sorulmadan doldurulmaz).
+
+### Kontrol notu 11 Ara 2026 (20:30 UTC, zamanlanmış görev)
+- Eşyalar Konuşsaydı 1-3 ve Telefonum Konuşsaydı iki kanaldan da silinmiş (konuşan eşya kuralı). 12 Ara boş kalınca ONAYLANDI #3 (kedi tüyü uzun video, long003) iki kanala planlandı. long003_en bozuktu (moov yok), am_michael ile yeniden render edildi (3:01).
+- TR zombi B1 "Gizli" yüklü; EN zombi B1 yüklemesi "Beklemede" (yarım kalmış, başka oturum). Zombi yayınları ZOMBI_SERISI.md planına göre TR 13 Ara 20:50, EN 14 Ara 03:50'de başlıyor.
+- İstatistikler (28 gün, 10 Ara'ya kadar): TR 4,0 B izlenme, 28,1 saat, +9 abone (toplam 10), %64 önerilen. EN 435 izlenme, 1,7 saat, 0 abone, %21 arama. TO verisi Shorts ağırlıklı olduğundan anlamlı değil.
+- Kuyruk: 12–17 Ara iki kanalda dolu; 18 Ara sabah slotu boş (zombi akşam bölümü planlanınca dolu), 19 Ara dolu.
 
 ## Fikirler
 Fikirler artık FIKIRLER.md dosyasında. Saatlik araştırma görevi oraya ONAY BEKLİYOR olarak ekler; kullanıcı sohbette onaylar; günlük görev SADECE ONAYLANDI olanları üretir ve yayınlar.
