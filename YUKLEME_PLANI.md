@@ -1,4 +1,4 @@
-# Yükleme planı (8 Ara 2026'da hazırlandı; durumlar 8 Ara 21:20 Studio kontrolüyle güncellendi)
+# Yükleme planı (8 Ara 2026'da hazırlandı; durumlar 11 Ara 14:00 UTC Studio kontrolüyle güncellendi)
 
 Her gün 1 Shorts. TR 08:50, EN 16:50 (GMT+3). Her açıklamaya bir önceki günün videosunun linki eklenir. ID'ler yüklendikçe bu tabloya yazılır.
 
@@ -12,10 +12,10 @@ Her gün 1 Shorts. TR 08:50, EN 16:50 (GMT+3). Her açıklamaya bir önceki gün
 | 14 Ara | shortS04_tr / shortS04_en | Ağacım Her Saniye 1 Metre Uzasaydı? 🌳 #shorts | What If My Tree Grew 1 Meter Every Second? 🌳 #shorts | planlı |
 | 15 Ara | shortS05_tr / shortS05_en | Beynim Her Saniye 2 Kat Büyüseydi? 🧠 #shorts | What If My Brain Doubled Every Second? 🧠 #shorts | planlı |
 | 16 Ara | cay_isi_tr / cay_isi_en | Çayım Her Saniye 2 Kat Isınsaydı? ☕🔥 #shorts | What If My Tea Got 2x Hotter Every Second? ☕🔥 #shorts | ikisi de planlı |
-| 17 Ara | begeni_tr / begeni_en | (beğeni) | What If I Grew 1 CM For Every Like? ❤️ #shorts | EN planlı, TR yüklenecek |
-| 18 Ara | telefon_tr / telefon_en | (telefon konuşsaydı) | What If My Phone Could Talk? 📱😤 #shorts | EN planlı, TR yüklenecek |
-| 19 Ara | aile_tr / aile_en | (aile grubu) | What If Every 'Good Morning' Text Added a Floor to My House? 🏢📱 #shorts | EN planlı, TR yüklenecek |
-| 20 Ara | kumanda_tr / kumanda_en | (kumanda) | | ikisi de yüklenecek |
+| 17 Ara | begeni_tr / begeni_en | Her Beğenide 1 CM Uzasaydım? ❤️ #shorts (u4atXPodu7U) | What If I Grew 1 CM For Every Like? ❤️ #shorts (zGF7v2wMi9Q) | ikisi de planlı |
+| 18 Ara | telefon_tr / telefon_en | Telefonum Konuşsaydı? 📱😤 #shorts (gdE5paochGw) | What If My Phone Could Talk? 📱😤 #shorts (-rbwKXd1OsQ) | ikisi de planlı (konuşan eşya: kullanıcıya soruldu) |
+| 19 Ara | aile_tr / aile_en | Her 'Günaydın' Mesajında Evime 1 Kat Eklenseydi? 🏢📱 #shorts (UdZg1Z7bRBc) | What If Every 'Good Morning' Text Added a Floor to My House? 🏢📱 #shorts (y_W1OUofOjQ) | ikisi de planlı |
+| 20 Ara | kumanda_tr / kumanda_en | (kumanda) | | yüklenmedi: konuşan eşya (9 Ara kuralı), kullanıcı kararı bekleniyor |
 
 Hazırda bekleyen uzun video: long003 (Kedimin tüyleri her saniye 1 cm uzasaydı?), TR + EN.
 

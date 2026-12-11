@@ -68,8 +68,16 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | 7–8 Ara | TR/EN | Bölüm 2 merak Shorts'u | atlandı: tarih geçti, yeni yön (günde 1 bağımsız Shorts) |
 | 9–16 Ara | TR+EN | Kedi 2 kat, Eşyalar Konuşsaydı 1-3, apartman, ağaç, beyin, çay (bkz. YUKLEME_PLANI.md) | planlı (8 Ara 21:20 kontrol) |
 | 17–19 Ara | EN | beğeni, telefon, aile grubu | planlı |
-| 17–20 Ara | TR | beğeni, telefon, aile grubu, kumanda (v/*_tr.mp4) | render hazır, yüklenecek |
-| 20 Ara | EN | kumanda (v/kumanda_en.mp4) | render hazır, yüklenecek |
+| 17–18 Ara | TR | beğeni (u4atXPodu7U), telefon (gdE5paochGw) | planlı (11 Ara kontrol) |
+| 19 Ara 08:50 | TR | Her 'Günaydın' Mesajında Evime 1 Kat Eklenseydi? (https://youtube.com/shorts/UdZg1Z7bRBc) | planlı (11 Ara) |
+| 20 Ara | TR+EN | kumanda (v/kumanda_*.mp4) | YÜKLENMEDİ: konuşan eşya içeriyor (9 Ara kuralı). Kullanıcı kararı bekleniyor |
+
+### Kontrol notu 11 Ara 2026 (14:00 UTC)
+- Kuyruk: TR 19 Ara'ya, EN 19 Ara'ya kadar dolu. Uyarı/telif sorunu yok.
+- TR son 28 gün: 4,0 B izlenme, 28,1 saat izlenme süresi, +9 abone (toplam 10). En iyiler: Kedim 2 kat (1,2 B), Özür (1,2 B), Eşyalar B1 (1,1 B). Trafik: %64 önerilen.
+- EN son 28 gün: 435 izlenme, 1,7 saat, 0 abone. En iyi: Cat Doubled (356).
+- Not: TR/EN "Telefonum Konuşsaydı" (18 Ara) konuşan eşya içeriyor; 9 Ara kuralından önce planlanmış, dokunulmadı, kullanıcıya soruldu.
+- 20 Ara ve sonrası Shorts slotları boş (21-22 Ara yılbaşı/ayakkabı render hazır, 23-29 Ara kullanıcıya sorulmadan doldurulmaz).
 
 ## Fikirler
 Fikirler artık FIKIRLER.md dosyasında. Saatlik araştırma görevi oraya ONAY BEKLİYOR olarak ekler; kullanıcı sohbette onaylar; günlük görev SADECE ONAYLANDI olanları üretir ve yayınlar.
