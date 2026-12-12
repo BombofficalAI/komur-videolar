@@ -25,7 +25,7 @@ HOOK = {
 }
 def title(n, lang):
     nm = NAMES[n][0 if lang == "tr" else 1]
-    return f"Zombi Salgını | Bölüm {n}: {nm} #shorts" if lang == "tr" else f"Zombie Outbreak | Episode {n}: {nm} #shorts"
+    return f"Zombi Salgını | Bölüm {n}: {nm}" if lang == "tr" else f"Zombie Outbreak | Episode {n}: {nm}"
 def desc(n, lang, prev_id=None):
     h = HOOK[n][0 if lang == "tr" else 1]
     if lang == "tr":

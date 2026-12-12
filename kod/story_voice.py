@@ -38,7 +38,7 @@ def cast(lang):
             "radyo": dict(model=OTHER_TR, speed=1.02, pitch=0.97),
             "adam": dict(model=OTHER_TR, speed=1.05, pitch=0.93),
         }
-    EN_K = 1.14   # Kokoro TR'den yavaş konuşuyor; bölümler 3 dakikayı geçmesin
+    EN_K = float(os.environ.get("EN_K", "1.14"))   # Shorts: 1.14 (3 dk altı); Zombi filmi (yatay): 1.0
     base = {
         "komur": dict(voice="am_michael", speed=1.0, pitch=1.0),
         "demli": dict(voice="bm_george", speed=0.95, pitch=0.95),

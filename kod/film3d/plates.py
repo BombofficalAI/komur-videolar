@@ -380,6 +380,35 @@ BUILD = dict(sokak=lambda: build_sokak(False), sokakgun=lambda: build_sokak(True
              market=build_market, metro=build_metro, atolye=lambda: build_atolye(True), atolyekaranlik=lambda: build_atolye(False),
              stadyum=build_stadyum, hastane=build_hastane, liman=lambda: build_liman(True), limangece=lambda: build_liman(False))
 
+def depth_material():
+    m = bpy.data.materials.new("depth"); m.use_nodes = True; nt = m.node_tree
+    for nd in list(nt.nodes): nt.nodes.remove(nd)
+    cd = nt.nodes.new("ShaderNodeCameraData"); a = nt.nodes.new("ShaderNodeMath"); a.operation = "ADD"; a.inputs[1].default_value = 8.0
+    d = nt.nodes.new("ShaderNodeMath"); d.operation = "DIVIDE"; d.inputs[0].default_value = 8.0
+    em = nt.nodes.new("ShaderNodeEmission"); out = nt.nodes.new("ShaderNodeOutputMaterial")
+    zout = cd.outputs.get("View Z Depth") or cd.outputs[1]
+    nt.links.new(zout, a.inputs[0]); nt.links.new(a.outputs[0], d.inputs[1]); nt.links.new(d.outputs[0], em.inputs["Color"])
+    em.inputs["Strength"].default_value = 1.0; nt.links.new(em.outputs[0], out.inputs["Surface"])
+    return m
+
+def render_depth(path):
+    vl = sc.view_layers[0]; old_w = sc.world; old_s = sc.cycles.samples; old_d = sc.cycles.use_denoising
+    old_vt, old_look = sc.view_settings.view_transform, sc.view_settings.look
+    bw = bpy.data.worlds.new("blk"); bw.use_nodes = True; bw.node_tree.nodes["Background"].inputs[1].default_value = 0.0
+    sc.world = bw; vl.material_override = depth_material(); sc.cycles.samples = 2; sc.cycles.use_denoising = False
+    sc.cycles.filter_width = 0.01
+    for vt in ("Raw", "Standard"):
+        try: sc.view_settings.view_transform = vt; break
+        except Exception: pass
+    try: sc.view_settings.look = "None"
+    except Exception: pass
+    fs = sc.render.image_settings; old_fmt = (fs.color_mode, fs.color_depth)
+    fs.color_mode = "BW"; fs.color_depth = "16"
+    sc.render.filepath = path; bpy.ops.render.render(write_still=True)
+    fs.color_mode, fs.color_depth = old_fmt
+    sc.world = old_w; vl.material_override = None; sc.cycles.samples = old_s; sc.cycles.use_denoising = old_d; sc.cycles.filter_width = 1.5
+    sc.view_settings.view_transform = old_vt; sc.view_settings.look = old_look
+
 angles = BUILD[LOC]()
 cam_data = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_data); sc.collection.objects.link(cam); sc.camera = cam
 W, H = 1920, 1080
@@ -402,7 +431,11 @@ for name, a in angles.items():
         spots[k] = [round(p0.x * W, 1), round((1 - p0.y) * H, 1), round((p1.y - p0.y) * H, 1)]
     fn = f"{LOC}_{name}.png"; sc.render.filepath = os.path.join(OUT, fn)
     t = time.time(); bpy.ops.render.render(write_still=True)
-    meta[f"{LOC}_{name}"] = dict(file=fn, spots=spots)
+    # derinlik plakası: 8/(8+z) (yakın=1, uzak=0), 16 bit gri PNG
+    dfn = f"{LOC}_{name}_z.png"
+    if os.environ.get("DEPTH", "1") == "1":
+        render_depth(os.path.join(OUT, dfn))
+    meta[f"{LOC}_{name}"] = dict(file=fn, depth=dfn, spots=spots)
     print("PLATE", LOC, name, round(time.time() - t, 1), flush=True)
 mp = os.path.join(OUT, "spots.json")
 allm = json.load(open(mp)) if os.path.exists(mp) else {}

@@ -11,12 +11,12 @@ import story_voice as SV
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PL_DIR = os.path.join(ROOT, "film3d", "plates")
-VERT = os.environ.get("ORIENT", "v") == "v"
-W, H, FPS, SR = (720, 1280, 24, 44100) if VERT else (1280, 720, 24, 44100)
+VERT = os.environ.get("ORIENT", "h") == "v"     # Zombi filmi: yatay 16:9 (varsayılan). Dikey Shorts için ORIENT=v
+W, H, FPS, SR = (720, 1280, 24, 44100) if VERT else (1280, 720, int(os.environ.get("FPS", "30")), 44100)
 PW, PH = 1920, 1080
 K = max(W / PW, H / PH)
 MAXD = 177.5
-USE3D = os.environ.get("CHARS3D", "1") == "1"   # Shorts: 3 dakikanın altında kal
+USE3D = os.environ.get("CHARS3D", "0") == "1"   # Shorts: 3 dakikanın altında kal
 PRE = 1.12                      # plakalar bu oranda ön-ölçeklenir (zoom payı)
 BAR = 0 if VERT else 40         # sinema bantları
 FONT = "Poppins"
@@ -318,7 +318,42 @@ def plate(name):
     s1 = cairo.ImageSurface.create_for_data(memoryview(base), cairo.FORMAT_ARGB32, sw, sh)
     s2 = cairo.ImageSurface.create_for_data(memoryview(hl), cairo.FORMAT_ARGB32, sw, sh)
     _PL[name], _HL[name] = (s1, base), (s2, hl)
+    dfp = os.path.join(PL_DIR, META.get(name, {}).get("depth", "yok.png"))
+    if os.path.exists(dfp):
+        d = cv2.imread(dfp, cv2.IMREAD_UNCHANGED).astype(np.float32)
+        d = cv2.resize(d, (sw, sh), interpolation=cv2.INTER_AREA)
+        lo, hi = np.percentile(d, 2), np.percentile(d, 98)
+        d = np.clip((d - lo) / max(hi - lo, 1e-3), 0, 1)
+        d = cv2.GaussianBlur(d, (0, 0), 2.5)
+        _DP[name] = (d - float(np.median(d))).astype(np.float32)
     return _PL[name], _HL[name]
+
+_DP, _GRID, _KEEP = {}, {}, []
+PAR_A = float(os.environ.get("PARALLAX", "34"))   # derinlik paralaksı (plaka pikseli, 1920 uzayında)
+
+def depth_at(name, x, y):
+    D = _DP.get(name)
+    if D is None: return 0.0
+    sh, sw = D.shape; f = K * PRE
+    return float(D[min(sh - 1, max(0, int(y * f))), min(sw - 1, max(0, int(x * f)))])
+
+def plate_frame(name, u, dz, cx, cy):
+    """Derinlik haritasıyla 2.5D paralaks: yakın pikseller kamera kaymasıyla daha çok kayar, dolly'de daha çok büyür."""
+    (s1, base), (s2, hl) = plate(name)
+    D = _DP.get(name)
+    if D is None or (abs(u) < 0.3 and abs(dz) < 1e-4): return s1, s2
+    import cv2
+    sh, sw = D.shape; f = K * PRE
+    if (sw, sh) not in _GRID:
+        gx, gy = np.meshgrid(np.arange(sw, dtype=np.float32), np.arange(sh, dtype=np.float32)); _GRID[(sw, sh)] = (gx, gy)
+    gx, gy = _GRID[(sw, sh)]
+    mx = gx - D * (u * f) - (gx - cx * f) * D * dz
+    my = gy - (gy - cy * f) * D * dz
+    b2 = cv2.remap(base, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    h2 = cv2.remap(hl, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    _KEEP[:] = [b2, h2]
+    return (cairo.ImageSurface.create_for_data(memoryview(b2), cairo.FORMAT_ARGB32, sw, sh),
+            cairo.ImageSurface.create_for_data(memoryview(h2), cairo.FORMAT_ARGB32, sw, sh))
 
 # ------------------------------------------------------------------ hazır dokular
 def make_textures():
@@ -381,6 +416,8 @@ def load_ep(n):
         if n in E: ep = E[n]
     if ep is None: raise SystemExit("bölüm yok")
     X = runpy.run_path(os.path.join(ROOT, "episodes", "zf_extra.py"))["EXTRA"].get(n, [])
+    if n < 100 and not VERT:   # yatay film: 3:10+ için ek sahneler
+        X = X + runpy.run_path(os.path.join(ROOT, "episodes", "zf_extra2.py"))["EXTRA2"].get(n, [])
     shots = list(ep["shots"]); last = {}
     for anchor, shot in X:
         if shot is None: continue
@@ -431,7 +468,7 @@ def atempo(x, f):
 
 def build(n, lang):
     ep, segs, t, vo = build1(n, lang, 1.0)
-    if t > MAXD:
+    if VERT and t > MAXD:
         f = vo / max(1.0, vo - (t - MAXD + 0.5))
         ep, segs, t, vo = build1(n, lang, min(f, 1.3))
         if t > MAXD + 1: print("UYARI: süre", n, lang, round(t, 1), flush=True)
@@ -472,7 +509,7 @@ def build1(n, lang, tempo):
         segs.append(dict(kind="shot", t0=t, dur=dur, vo=x, vo_t=t + lead, text=txt, who=key, mimic=mim, s=s))
         t += dur
     # 3 dakikanın altındaysa sahne aralarına nefes payı ekle (en fazla +0.9 sn/sahne)
-    target = 168.0 if n < 100 else 0.0
+    target = 168.0 if (n < 100 and VERT) else 0.0   # yatay filmde sessizlik eklenmez; kısa bölüme sahne eklenir
     short = target - t
     if short > 0:
         shots_only = [g for g in segs if g["kind"] == "shot"]
@@ -585,6 +622,13 @@ def build_audio(segs, dur, path, music):
     if music:
         m = R.load_music(os.path.join(ROOT, "music", music), dur + 1).astype(np.float32)
         m = m.mean(axis=1) if m.ndim > 1 else m
+        nz = np.nonzero(np.abs(m) > 1e-4)[0]; m = m[: (nz[-1] + 1) if len(nz) else len(m)]
+        xf = int(3 * SR)
+        while len(m) < N and len(m) > 2 * xf:   # müzik kısa kalırsa yumuşak geçişle döngüye al
+            seg = R.load_music(os.path.join(ROOT, "music", music), dur + 1).astype(np.float32).mean(axis=1)
+            seg = seg[: (np.nonzero(np.abs(seg) > 1e-4)[0][-1] + 1)]
+            ramp = np.linspace(0, 1, xf, dtype=np.float32)
+            m = np.concatenate([m[:-xf], m[-xf:] * (1 - ramp) + seg[:xf] * ramp, seg[xf:]])
         mus[: min(N, len(m))] = m[:N]
     duck_s = np.convolve(duck, np.ones(2000) / 2000, mode="same").astype(np.float32)
     out = vo * 1.0 + fx * 0.55 + amb * 0.8 + mus * 0.16 * duck_s
@@ -595,7 +639,7 @@ def build_audio(segs, dur, path, music):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes())
 
 # ------------------------------------------------------------------ kare
-LIGHT = dict(day=0.0, dim=0.3, night=0.42, dark=0.66, black=0.86)
+LIGHT = dict(day=0.0, dim=0.22, night=0.32, dark=0.52, black=0.74)
 
 def cam_params(g, lt):
     s = g["s"]; mode = s.get("cam") or "in"; d = g["dur"]; p = min(1, lt / max(d, 0.1))
@@ -611,15 +655,98 @@ def cam_params(g, lt):
     oy = (math.sin(t * 2.3 + 2) + math.sin(t * 3.7) * 0.5) * sh
     return z, cx0 + ox, cy0 + oy
 
+def smooth(p): p = min(1, max(0, p)); return p * p * (3 - 2 * p)
+
+def cast_points(g, cast, pname):
+    spots = META.get(pname, {}).get("spots", {})
+    sp, allp = [], []
+    for o in cast:
+        if o["spot"] not in spots or o["name"] == "horde": continue
+        x, y, h = spots[o["spot"]]; x += o["dx"]; h = min(max(h, 40), 820) * o["scale"]
+        allp.append((x, y, h))
+        who = g.get("who")
+        if o["name"] == who or (who == "anlatici" and o["name"] == "komur") or (g.get("mimic") and (o["name"].endswith("_z") or o["name"] == "z")):
+            sp.append((x, y, h))
+    return (sp[0] if sp else None), allp
+
+def alt_plates(pname, cast):
+    loc = pname.split("_")[0]; out = []
+    for q in META:
+        if q == pname or q.split("_")[0] != loc: continue
+        sp = META[q].get("spots", {}); ok = True
+        for o in cast:
+            if o["name"] == "horde": continue
+            if o["spot"] not in sp: ok = False; break
+            x, y, h = sp[o["spot"]]
+            if not (160 < x + o["dx"] < 1760 and 250 < y < 1120 and 70 < h < 900): ok = False; break
+        if ok: out.append(q)
+    return out
+
+def subcuts(g):
+    """Uzun sahneyi 2-4 sn'lik kamera açılarına böler: senaryodaki açı, yakın plan, başka açı, orta plan."""
+    if "_cuts" in g: return g["_cuts"]
+    s = g["s"]; d = g["dur"]; cast = parse_cast(s.get("cast", ""))
+    rg = random.Random(hash(s["p"] + s["tr"][:24]) & 0xffffff)
+    k = 1 if (VERT or d < 4.4) else max(2, int(round(d / 3.1)))
+    b = [0.0] + sorted(d * (i + rg.uniform(-0.12, 0.12)) / k for i in range(1, k)) + [d]
+    sp, allp = cast_points(g, cast, s["p"])
+    alts = alt_plates(s["p"], cast)
+    seq = ["close", "alt", "medium", "close", "wide", "alt", "medium"] if allp else ["medium", "alt", "wide", "medium", "alt"]
+    off = rg.randrange(len(seq)); cuts = []
+    for i in range(k):
+        dr = rg.choice((-1, 1))
+        c = dict(t0=b[i], t1=b[i + 1], plate=s["p"], mode="base", dir=dr)
+        if i > 0:
+            m = seq[(off + i) % len(seq)]
+            if m == "alt" and not alts: m = "medium"
+            if m == "close" and not (sp or allp): m = "medium"
+            if m == "alt":
+                c["plate"] = alts[(i + off) % len(alts)]; c["mode"] = "wide"
+                c.update(fx=960 + rg.uniform(-80, 80), fy=540, z0=1.02, z1=1.08, pan=rg.uniform(-50, 50))
+            elif m == "close":
+                x, y, h = sp or allp[(i + off) % len(allp)]
+                z = min(2.15, max(1.5, 1080 / (1.15 * h)))
+                c.update(mode="close", fx=x + rg.uniform(-0.15, 0.15) * h, fy=y - 0.72 * h, z0=z, z1=z * 1.05, pan=rg.uniform(-30, 30))
+            elif m == "medium":
+                if allp:
+                    xs = [p[0] for p in allp]; ys = [p[1] - 0.55 * p[2] for p in allp]; hh = max(p[2] for p in allp)
+                    fx_, fy_ = sum(xs) / len(xs), sum(ys) / len(ys); z = min(1.6, max(1.2, 1080 / (1.9 * hh)))
+                else:
+                    fx_, fy_, z = 960 + rg.uniform(-300, 300), 540 + rg.uniform(-80, 80), 1.3
+                c.update(mode="medium", fx=fx_, fy=fy_, z0=z, z1=z * 1.06, pan=rg.uniform(-60, 60))
+            else:
+                c.update(mode="wide", fx=960 + rg.uniform(-60, 60), fy=540, z0=1.0, z1=1.06, pan=rg.uniform(-70, 70))
+        cuts.append(c)
+    g["_cuts"] = cuts
+    return cuts
+
+def shot_cam(g, lt):
+    cuts = subcuts(g); c = cuts[-1]
+    for cc in cuts:
+        if cc["t0"] <= lt < cc["t1"]: c = cc; break
+    e = smooth((lt - c["t0"]) / max(0.1, c["t1"] - c["t0"]))
+    if c["mode"] == "base":
+        z, cx, cy = cam_params(g, lt)
+        dz = 0.05 * e if (g["s"].get("cam") or "in") == "in" else (0.05 * (1 - e) if g["s"].get("cam") == "out" else 0.0)
+    else:
+        t = g["t0"] + lt
+        z = c["z0"] + (c["z1"] - c["z0"]) * e
+        cx = c["fx"] + c["pan"] * (e - 0.5) + (math.sin(t * 1.7) + math.sin(t * 2.9 + 1) * 0.6) * 2.0
+        cy = c["fy"] + (math.sin(t * 2.3 + 2) + math.sin(t * 3.7) * 0.5) * 2.0
+        dz = 0.03 * e
+    u = c["dir"] * PAR_A * (e - 0.5) * 2
+    return c["plate"], z, cx, cy, u, dz
+
 def draw_scene(ctx, g, lt, TX, lang, plate_name=None, light=None, cast=None, fxs=None):
     t = g["t0"] + lt
     GLOW.clear(); BEAMS.clear()
     if g["kind"] == "shot":
-        s = g["s"]; plate_name = s["p"]; light = s.get("l", "night"); cast = parse_cast(s.get("cast", "")); fxs = s.get("fx", "").split()
-        z, cx, cy = cam_params(g, lt)
+        s = g["s"]; light = s.get("l", "night"); cast = parse_cast(s.get("cast", "")); fxs = s.get("fx", "").split()
+        plate_name, z, cx, cy, u, dz = shot_cam(g, lt)
     else:
         z, cx, cy = 1.03 + 0.02 * lt / g["dur"], 960, 540
-    (ps, _), (hs, _) = plate(plate_name)
+        u, dz = 18 * (lt / g["dur"] - 0.5), 0.03 * lt / g["dur"]
+    ps, hs = plate_frame(plate_name, u, dz, cx, cy)
     if VERT:
         spots0 = META.get(plate_name, {}).get("spots", {})
         pts, sp = [], []
@@ -647,6 +774,8 @@ def draw_scene(ctx, g, lt, TX, lang, plate_name=None, light=None, cast=None, fxs
         x, y, h = spots[o["spot"]]
         h = min(max(h, 40), 820) * o["scale"] * (0.92 if o["name"] == "komur" else 1.0)
         x += o["dx"]
+        dd = depth_at(plate_name, x, y)
+        x += dd * u + (x - cx) * dd * dz; y += (y - cy) * dd * dz; h *= 1 + dd * dz
         mv = o["move"]; walking = False
         if o.get("walkflag"): walking = True
         if mv and g["kind"] == "shot":
@@ -836,7 +965,7 @@ def main():
     nf = int(dur * FPS)
     if "--limit" in sys.argv: nf = min(nf, int(float(sys.argv[sys.argv.index("--limit") + 1]) * FPS))
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
-                          "-vf", ("scale=1080:1920:flags=bilinear" if VERT else "scale=1920:1080:flags=bilinear"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3200k", "-bufsize", "6400k", "-pix_fmt", "yuv420p",
+                          "-vf", ("scale=1080:1920:flags=bilinear" if VERT else "scale=1920:1080:flags=bilinear"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "2500k", "-bufsize", "5000k", "-pix_fmt", "yuv420p",
                           "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", out],
                          stdin=subprocess.PIPE)
     for i in range(nf):

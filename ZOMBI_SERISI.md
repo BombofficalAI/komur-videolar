@@ -78,7 +78,28 @@ Kömür'ün kendi tasarımı değişmez. Sadece dünya, kamera ve altyazı bu st
 ## Durum (her çalışma bunu günceller)
 | Bölüm | Senaryo | Render TR | Render EN | Yüklendi TR | Yüklendi EN |
 |---|---|---|---|---|---|
-| 1-17 | - | - | - | - | - |
+| 1 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | eski render (3:18) | kuyrukta | YAYINDA 12 Ara (tyndLMkWVPQ), eski render | - |
+| 2 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 3 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 4 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 5 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 6 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 7 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 8 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 9 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 10 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 11 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 12 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 13 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 14 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 15 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 16 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+| 17 | hazır (zf_a/zf_b + zf_extra + zf_extra2) | kuyrukta | kuyrukta | - | - |
+
+Notlar (12 Ara 09:30 UTC, zamanlanmış çalışma):
+- TR Bölüm 1 eski yatay render ile 12 Ara'da yayına girmiş (Herkese açık). Yeniden yüklenmez. Yeni TR oynatma listesi "Zombi Salgını" oluşturuldu (PLUlMQQgxZLvg), B1 eklendi.
+- EN Bölüm 1 eski yüklemesi Studio'da %74'te "Beklemede" asılı (tamamlanmamış). Dokunulmadı; yeni render yüklenecek.
+- 11 Ara'da yatay denemeler silinip dikey 3D Shorts'a geçilmişti; bu çalışma görev talimatına ve bu dosyaya göre YATAY 16:9 normal video üretir (render_film.py varsayılanı artık ORIENT=h, 2D karakter).
 
 ## Yayın planı
 - TR: her gün 20:50 GMT+3, 13 Ara'dan 29 Ara'ya.
