@@ -1,0 +1,225 @@
+{
+ "id": "alkis_tr",
+ "lang": "tr",
+ "title": "HER ALKIŞIM 2 KAT GÜRÜLTÜLÜ OLSAYDI?",
+ "music": "music/komiku_action_epic.mp3",
+ "hero": "sound",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "1. ALKIŞ",
+  "pose": "clap",
+  "expr": "happy",
+  "amount": 90,
+  "say": "Bir alkış yaklaşık doksan desibeldir. Ama benim her alkışım bir öncekinden iki kat daha gürültülü!",
+  "cap": "Her alkışım bir öncekinden 2 kat gürültülü!"
+ },
+ "stages": [
+  {
+   "value": 100.0,
+   "amount": 100,
+   "label": "2. ALKIŞ",
+   "short": "2",
+   "pose": "clap",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "İkinci alkış: yüz desibel. Motosiklet kadar! Kedim kanepenin altına kaçtı.",
+   "cap": "2. alkış: 100 dB. Motosiklet kadar!"
+  },
+  {
+   "value": 316.22776601683796,
+   "amount": 110,
+   "label": "3. ALKIŞ",
+   "short": "3",
+   "pose": "clap",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Üçüncü alkış: yüz on desibel. Rock konseri kadar. Komşular duvara vurmaya başladı.",
+   "cap": "3. alkış: 110 dB. Rock konseri!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Apartman Grubu",
+     "text": "Nermin Teyze: Kim bu saatte konser veriyor?!"
+    }
+   ]
+  },
+  {
+   "value": 1000.0,
+   "amount": 120,
+   "label": "4. ALKIŞ",
+   "short": "4",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Dördüncü alkış: yüz yirmi desibel. Gök gürültüsü kadar! Kulaklarım ağrıyor ve bütün sokağın araba alarmları çalıyor.",
+   "cap": "4. alkış: 120 dB. Gök gürültüsü kadar!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "deprem mi oldu"
+      ],
+      [
+       "burak_",
+       "arabam kendi kendine çalıyor"
+      ],
+      [
+       "teyze_58",
+       "oğlum yeter artık"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 10000.0,
+   "amount": 140,
+   "label": "6. ALKIŞ",
+   "short": "6",
+   "pose": "clap",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Altıncı alkış: yüz kırk desibel. Kalkan bir jet motoru kadar. Mahallenin bütün camları zangırdıyor.",
+   "cap": "6. alkış: 140 dB. Jet motoru kadar!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber",
+     "text": "Şehrin her yerinden aynı anda alkış sesi duyuluyor. Kaynağı bulunamadı.",
+     "likes": 21000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 100000.0,
+   "amount": 160,
+   "label": "8. ALKIŞ",
+   "short": "8",
+   "pose": "clap",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Sekizinci alkış: yüz altmış desibel. Bu ses kulak zarını patlatabilir. Neyse ki dev bir kulaklık taktım.",
+   "cap": "8. alkış: 160 dB. Kulak zarı patlatan ses!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#GizemliAlkış",
+      "#KömürDurdur",
+      "Kulaklık Stoku Bitti",
+      "Kırılan Camlar"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1000000.0,
+   "amount": 180,
+   "label": "10. ALKIŞ",
+   "short": "10",
+   "pose": "clap",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Onuncu alkış: yüz seksen desibel. Uzaya roket fırlatmak kadar! Alkışım bin kilometre öteden duyuluyor.",
+   "cap": "10. alkış: 180 dB. Roket fırlatması kadar!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Haber",
+     "text": "Bilim insanları alkış sesinin kaynağını arıyor"
+    }
+   ]
+  },
+  {
+   "value": 5011872.336272725,
+   "amount": 194,
+   "label": "12. ALKIŞ",
+   "short": "12",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "On ikinci alkış: yüz doksan dört desibel. Havada olabilecek en yüksek ses bu! Krakatoa yanardağı gibi, dört bin sekiz yüz kilometre öteden duyuluyor.",
+   "cap": "12. alkış: 194 dB. Havadaki en yüksek ses!"
+  }
+ ],
+ "end": {
+  "big": "PEKİ 13. ALKIŞTA?",
+  "sub": "Sen kaçıncı alkışta dururdun?",
+  "next_label": "DÜNKÜ VİDEO:",
+  "next": "Her milisaniyede 1 TL kazansaydım?",
+  "cta": "ABONE OL",
+  "say": "Peki on üçüncü alkışta ne olur? Sen kaçıncı alkışta dururdun? Yorumlara yaz, abone ol!",
+  "cap": "Sen kaçıncı alkışta dururdun? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 14,
+   "w": 7,
+   "h": 8,
+   "label": "Evimiz"
+  },
+  {
+   "kind": "building",
+   "x": 40,
+   "w": 14,
+   "h": 30,
+   "label": "Komşu apartman"
+  },
+  {
+   "kind": "tower",
+   "x": 120,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 30000,
+   "w": 12000,
+   "h": 8849,
+   "label": "Everest (8.849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1500,
+   "alt": 2100,
+   "w": 1700,
+   "minpx": 80
+  },
+  {
+   "kind": "plane",
+   "x": 6000,
+   "alt": 10600,
+   "w": 70,
+   "minpx": 70
+  }
+ ],
+ "hx": 540,
+ "base_value": 1.0,
+ "cam_min": 2.4,
+ "cam_k": 2.2,
+ "unit": {
+  "suf": " dB"
+ },
+ "amount_lin": true
+}

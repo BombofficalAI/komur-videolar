@@ -1,0 +1,268 @@
+{
+ "id": "para_tr",
+ "lang": "tr",
+ "title": "HER MİLİSANİYEDE 1 TL KAZANSAYDIM?",
+ "music": "music/holizna_make_funk.mp3",
+ "hero": "money",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 1,
+  "say": "Her milisaniyede bir lira kazanıyorum. Yani saniyede bin lira! Hepsini iki yüzlük banknot olarak istedim.",
+  "cap": "Her milisaniyede 1 TL = saniyede 1.000 TL!"
+ },
+ "stages": [
+  {
+   "value": 0.0005,
+   "amount": 1000,
+   "label": "1. SANİYE",
+   "short": "1sn",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Daha göz kırpmadım, cebimde bin lira var!",
+   "cap": "1 saniye: 1.000 TL!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Banka",
+     "text": "Hesabınıza 1.000 TL yatırıldı. Hesabınıza 1.000 TL yatırıldı. Hesabınıza..."
+    }
+   ]
+  },
+  {
+   "value": 0.030000000000000002,
+   "amount": 60000,
+   "label": "1. DAKİKA",
+   "short": "1dk",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Bir dakika: altmış bin lira. Asgari ücretin iki katından fazla! Ve ben sadece bekliyorum.",
+   "cap": "1 dakika: 60.000 TL. Asgari ücretin 2 katından fazla!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "abi bana da"
+      ],
+      [
+       "burak_",
+       "kanka borcumu unutma"
+      ],
+      [
+       "teyze_58",
+       "oğlum bir çay ısmarla"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1.8,
+   "amount": 3600000.0,
+   "label": "1. SAAT",
+   "short": "1sa",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Bir saat: üç milyon altı yüz bin lira. Banknot yığını artık benden uzun!",
+   "cap": "1 saat: 3,6 milyon TL. Yığın benden uzun!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Banka",
+     "text": "Şube müdürünüz sizinle acilen görüşmek istiyor"
+    }
+   ]
+  },
+  {
+   "value": 43.2,
+   "amount": 86400000.0,
+   "label": "1. GÜN",
+   "short": "1gün",
+   "pose": "hands_head",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Bir gün: seksen altı milyon lira. Yığın on dört katlı apartman boyunda. Banka müdürü bayıldı.",
+   "cap": "1 gün: 86,4 milyon TL. 14 katlı apartman boyunda!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber",
+     "text": "Sokağımızda 43 metrelik para kulesi var. Rüzgârda banknot yağıyor.",
+     "likes": 18000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 302.40000000000003,
+   "amount": 604800000.0,
+   "label": "1. HAFTA",
+   "short": "1hf",
+   "pose": "point",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Bir hafta: altı yüz milyon lira. Para kulem Galata Kulesi'nin dört buçuk katı!",
+   "cap": "1 hafta: 604,8 milyon TL. Galata Kulesi'nin 4,5 katı!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#KömürZengin",
+      "#MilisaniyedeBirLira",
+      "Para Kulesi",
+      "Banknot Yağmuru"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1296.0,
+   "amount": 2592000000.0,
+   "label": "1. AY",
+   "short": "1ay",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Bir ay: iki buçuk milyar lira. Para kulem Burj Halife'yi geçti!",
+   "cap": "1 ay: 2,6 milyar TL. Burj Halife'yi geçtim!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Haber",
+     "text": "Dünyanın en yüksek yapısı artık bir banknot yığını"
+    }
+   ]
+  },
+  {
+   "value": 15768.0,
+   "amount": 31536000000.0,
+   "label": "1. YIL",
+   "short": "1yıl",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Bir yıl: otuz bir buçuk milyar lira! Yığın on beş kilometre. Uçaklar artık etrafından dolanıyor.",
+   "cap": "1 yıl: 31,5 milyar TL. Yığın 15 km, uçaklar etrafından dolanıyor!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "pilot_can",
+       "kule görüş alanımı kapatıyor"
+      ],
+      [
+       "ali.k",
+       "enflasyon bunu da yer mi"
+      ],
+      [
+       "deniz",
+       "1 tane de bana at"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "big": "PEKİ 10 YIL SONRA?",
+  "sub": "Bu parayla ilk ne alırdın?",
+  "next_label": "DÜNKÜ VİDEO:",
+  "next": "Her 'Günaydın' mesajında evime 1 kat eklenseydi?",
+  "cta": "ABONE OL",
+  "say": "Peki on yıl sonra ne olur? Bu parayla ilk ne alırdın? Yorumlara yaz, abone ol!",
+  "cap": "Bu parayla ilk ne alırdın? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 9,
+   "w": 6,
+   "h": 8,
+   "label": "Ev (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 18,
+   "w": 12,
+   "h": 42,
+   "label": "14 katlı apartman"
+  },
+  {
+   "kind": "tower",
+   "x": 40,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 420,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Halife (828 m)"
+  },
+  {
+   "kind": "mountain",
+   "x": 7000,
+   "w": 12000,
+   "h": 8849,
+   "label": "Everest (8.849 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1500,
+   "alt": 2100,
+   "w": 1700,
+   "minpx": 80
+  },
+  {
+   "kind": "plane",
+   "x": 3800,
+   "alt": 10600,
+   "w": 70,
+   "minpx": 70,
+   "label": "Yolcu uçağı (10-11 km)"
+  }
+ ],
+ "hx": 470,
+ "base_value": 0.0001,
+ "cam_min": 2.2,
+ "cam_k": 1.15,
+ "komur_x": 0.55,
+ "unit": {
+  "suf": " TL"
+ },
+ "note_col": [
+  0.74,
+  0.5,
+  0.8
+ ],
+ "sym": "₺"
+}

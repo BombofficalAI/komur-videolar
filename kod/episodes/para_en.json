@@ -1,0 +1,273 @@
+{
+ "id": "para_en",
+ "lang": "en",
+ "title": "WHAT IF I EARNED $1 EVERY MILLISECOND?",
+ "music": "music/holizna_make_funk.mp3",
+ "hero": "money",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "START",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 1,
+  "say": "I earn one dollar every millisecond. That's a thousand dollars every second! And I want it all in one dollar bills.",
+  "cap": "$1 every millisecond = $1,000 every second!"
+ },
+ "stages": [
+  {
+   "value": 0.10900000000000001,
+   "amount": 1000,
+   "label": "SECOND 1",
+   "short": "1s",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "I haven't even blinked, and I already have a thousand bucks!",
+   "cap": "1 second: $1,000!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Bank",
+     "text": "$1,000 deposited. $1,000 deposited. $1,000 deposited..."
+    }
+   ]
+  },
+  {
+   "value": 6.54,
+   "amount": 60000,
+   "label": "MINUTE 1",
+   "short": "1m",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "One minute: sixty thousand dollars. That's a full year's pay for a lot of people! And I'm just standing here.",
+   "cap": "1 minute: $60,000. A year's salary for a lot of people!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "emma.y",
+       "venmo me pls"
+      ],
+      [
+       "noah_",
+       "bro remember the $20 I lent you"
+      ],
+      [
+       "aunt.linda",
+       "call your aunt sweetie"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 392.40000000000003,
+   "amount": 3600000.0,
+   "label": "HOUR 1",
+   "short": "1h",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "One hour: three point six million dollars. My stack of bills is taller than the Empire State Building's roof!",
+   "cap": "1 hour: $3.6 million. Taller than the Empire State Building's roof!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Bank",
+     "text": "Your branch manager would like to speak with you. Urgently."
+    }
+   ]
+  },
+  {
+   "value": 9417.6,
+   "amount": 86400000.0,
+   "label": "DAY 1",
+   "short": "1d",
+   "pose": "hands_head",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Day one: eighty six million dollars. The stack is nine kilometers tall. Higher than Mount Everest!",
+   "cap": "Day 1: $86.4 million. Taller than Mount Everest!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Local News",
+     "handle": "@localnews",
+     "text": "A 6-mile tower of dollar bills appeared on Maple Street overnight. Neighbors report it's raining money.",
+     "likes": 18000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 65923.2,
+   "amount": 604800000.0,
+   "label": "WEEK 1",
+   "short": "1w",
+   "pose": "point",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "One week: six hundred million dollars. My money tower is higher than any airplane has ever flown!",
+   "cap": "Week 1: $604.8 million. Higher than any plane has ever flown!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#InkyIsRich",
+      "#DollarEveryMillisecond",
+      "Money Tower",
+      "It's Raining Cash"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 282528.0,
+   "amount": 2592000000.0,
+   "label": "MONTH 1",
+   "short": "1mo",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "One month: two point six billion dollars. The stack is two hundred eighty kilometers high. Astronauts can see it.",
+   "cap": "Month 1: $2.6 billion. Astronauts can see it!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "News",
+     "text": "Tallest structure ever built: a stack of one dollar bills"
+    }
+   ]
+  },
+  {
+   "value": 3437424.0,
+   "amount": 31536000000.0,
+   "label": "YEAR 1",
+   "short": "1y",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "One year: thirty one and a half billion dollars! The stack is way past the Space Station. They had to steer around it.",
+   "cap": "Year 1: $31.5 billion. Way past the Space Station!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "iss_crew",
+       "please move your money"
+      ],
+      [
+       "ali.k",
+       "taxes are gonna be wild"
+      ],
+      [
+       "lily",
+       "toss me just one"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "big": "WHAT ABOUT 10 YEARS?",
+  "sub": "What would you buy first?",
+  "next_label": "YESTERDAY'S SHORT:",
+  "next": "What if every 'Good Morning' text added a floor?",
+  "cta": "SUBSCRIBE",
+  "say": "So what happens after ten years? What would you buy first? Tell me in the comments, and subscribe!",
+  "cap": "What would you buy first? Tell me in the comments!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 9,
+   "w": 6,
+   "h": 8,
+   "label": "House (26 ft)"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 150,
+   "w": 60,
+   "h": 443,
+   "label": "Empire State Building"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 700,
+   "w": 120,
+   "h": 828,
+   "label": "Burj Khalifa"
+  },
+  {
+   "kind": "mountain",
+   "x": 9000,
+   "w": 12000,
+   "h": 8849,
+   "label": "Mount Everest"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1500,
+   "alt": 2100,
+   "w": 1700,
+   "minpx": 80
+  },
+  {
+   "kind": "plane",
+   "x": 3800,
+   "alt": 10600,
+   "w": 70,
+   "minpx": 70
+  },
+  {
+   "kind": "line",
+   "alt": 100000,
+   "label": "Edge of space (62 miles)"
+  },
+  {
+   "kind": "iss",
+   "x": -60000,
+   "alt": 408000,
+   "w": 109,
+   "minpx": 90,
+   "label": "Space Station (254 mi)"
+  }
+ ],
+ "hx": 470,
+ "base_value": 0.000109,
+ "cam_min": 2.2,
+ "cam_k": 1.15,
+ "komur_x": 0.55,
+ "unit": {
+  "pre": "$"
+ },
+ "note_col": [
+  0.55,
+  0.75,
+  0.5
+ ],
+ "sym": "$"
+}

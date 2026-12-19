@@ -135,6 +135,10 @@ def figure3(ctx, x, gy, h, t, pose="idle", expr="neutral"):
     elif pose == "point":
         arms = [[L, (x - 0.13 * h, sh + 0.13 * h), (x - 0.15 * h, sh + 0.25 * h + sway)],
                 [Rr, (x + 0.17 * h, sh + 0.06 * h), (x + 0.31 * h, sh + 0.0 * h)]]
+    elif pose == "clap":       # alkış: eller göğüs önünde birleşip ayrılır
+        g = 0.012 * h + abs(math.sin(t * 7)) * 0.09 * h
+        arms = [[L, (x - 0.17 * h, sh + 0.12 * h), (x - g, sh + 0.06 * h)],
+                [Rr, (x + 0.17 * h, sh + 0.12 * h), (x + g, sh + 0.06 * h)]]
     else:
         arms = [[L, (x - 0.13 * h, sh + 0.13 * h), (x - 0.15 * h, sh + 0.25 * h + sway)],
                 [Rr, (x + 0.13 * h, sh + 0.13 * h), (x + 0.15 * h, sh + 0.25 * h - sway)]]

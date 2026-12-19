@@ -189,6 +189,97 @@ def draw_brain_komur(ctx, x, gy, h, t, pose, expr, s):
                 ctx.arc(cx + math.cos(a) * bw * 0.56, cy + math.sin(a) * extra * 0.56, max(3, bw * 0.012), 0, 2 * math.pi)
                 ctx.set_source_rgba(1, 0.95, 0.4, 0.9); ctx.fill()
 
+def draw_money(ctx, x, gy, h, t, s, col=(0.72, 0.5, 0.78), sym="₺"):
+    """Banknot yığını. h = yığın yüksekliği px. Genişlik gerçek (0,16 m) ama en az 26 px."""
+    if h < 0.3:
+        return
+    w = max(26.0, 0.16 * s)
+    x0 = x - w / 2
+    lw = max(1.0, min(3.0, w * 0.02))
+    top = gy - h
+    ctx.rectangle(x0, top, w, h); stroke_fill(ctx, col, lw, (0.15, 0.12, 0.18))
+    # banknot çizgileri: her ~0,7 mm bir şerit, çok sıksa sabit aralık
+    gap = max(5.0, 0.0007 * s * 10)
+    if h > 8:
+        ctx.set_source_rgba(1, 1, 1, 0.35); ctx.set_line_width(max(1, lw * 0.6))
+        y = gy - gap
+        k0 = max(0, int((gy - H) / gap))
+        y = gy - (k0 + 1) * gap
+        while y > top and y > -10:
+            if y < H:
+                ctx.move_to(x0 + 2, y); ctx.line_to(x0 + w - 2, y)
+            y -= gap
+        ctx.stroke()
+    # tepe: üstteki banknot + sembol + parıltı
+    if top > -60:
+        ctx.rectangle(x0 - w * 0.08, top - max(3, w * 0.04), w * 1.16, max(6, w * 0.08)); stroke_fill(ctx, col, lw, (0.15, 0.12, 0.18))
+        if w > 40:
+            text(ctx, sym, x, top + min(h, w) * 0.55, max(16, w * 0.35), fill=(1, 1, 1), sw=4)
+        for i in range(3):
+            a = t * 3 + i * 2.1
+            ctx.arc(x + math.cos(a) * w * 0.7, top - 10 + math.sin(a * 1.3) * 12, 4 + 2 * math.sin(t * 8 + i), 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 0.95, 0.4, 0.9); ctx.fill()
+    # yağan banknotlar
+    for i in range(6):
+        ph = (t * 0.9 + i * 0.37) % 1.0
+        fx = x + math.sin(i * 2.3 + t) * w * 1.4
+        fy = top - 220 + ph * 220
+        if fy < top - 4:
+            ctx.save(); ctx.translate(fx, fy); ctx.rotate(math.sin(t * 4 + i) * 0.6)
+            ctx.rectangle(-22, -10, 44, 20); stroke_fill(ctx, col, 1.5, (0.15, 0.12, 0.18)); ctx.restore()
+
+def draw_sound(ctx, x, cy, r, t):
+    """Alkıştan çıkan ses halkaları. r = ses dalgasının ulaştığı yarıçap (px)."""
+    if r < 4:
+        return
+    for k in range(5):
+        ph = ((t * 0.8) + k / 5) % 1.0
+        rr = r * (0.15 + 0.85 * ph)
+        a = (1 - ph) * 0.85
+        ctx.arc(x, cy, rr, 0, 2 * math.pi)
+        ctx.set_source_rgba(1, 1, 1, a * 0.9); ctx.set_line_width(max(3, r * 0.025)); ctx.stroke_preserve()
+        ctx.set_source_rgba(1.0, 0.82, 0.1, a); ctx.set_line_width(max(2, r * 0.014)); ctx.stroke()
+    ctx.arc(x, cy, r, 0, 2 * math.pi)
+    ctx.set_source_rgba(1.0, 0.82, 0.1, 0.12); ctx.fill()
+    ctx.arc(x, cy, r, 0, 2 * math.pi)
+    ctx.set_dash([18, 14]); ctx.set_source_rgba(1, 0.3, 0.2, 0.9); ctx.set_line_width(4); ctx.stroke(); ctx.set_dash([])
+
+def draw_glow(ctx, x, cy, r, t):
+    """Radyoaktif yeşil parıltı. r = parıltı yarıçapı (px)."""
+    if r < 3:
+        return
+    pulse = 1 + 0.06 * math.sin(t * 6)
+    g = cairo.RadialGradient(x, cy, 0, x, cy, r * pulse)
+    g.add_color_stop_rgba(0, 0.75, 1.0, 0.3, 0.85)
+    g.add_color_stop_rgba(0.45, 0.45, 1.0, 0.2, 0.45)
+    g.add_color_stop_rgba(1, 0.3, 0.95, 0.15, 0.0)
+    ctx.arc(x, cy, r * pulse, 0, 2 * math.pi); ctx.set_source(g); ctx.fill()
+    rng = (int(t * 12) * 7919) % 1000
+    for i in range(14):      # tıkırtı parçacıkları
+        a = (i * 2.399 + rng * 0.01) % (2 * math.pi)
+        d = r * (0.2 + ((i * 37 + rng) % 70) / 100)
+        ctx.arc(x + math.cos(a) * d, cy + math.sin(a) * d, max(2.5, r * 0.012), 0, 2 * math.pi)
+        ctx.set_source_rgba(0.85, 1, 0.5, 0.9); ctx.fill()
+
+def big_num(n, lang):
+    """Büyük sayıyı okunur yaz: 86,4 MİLYON / 86.4 MILLION."""
+    names = [(1e18, "KENTİLYON", "QUINTILLION"), (1e15, "KATRİLYON", "QUADRILLION"), (1e12, "TRİLYON", "TRILLION"),
+             (1e9, "MİLYAR", "BILLION"), (1e6, "MİLYON", "MILLION")]
+    for v, trn, enn in names:
+        if n >= v:
+            x = n / v
+            sx = (f"{x:.1f}" if x < 100 else f"{x:.0f}")
+            if sx.endswith(".0"):
+                sx = sx[:-2]
+            return (sx.replace(".", ",") + " " + trn) if lang == "tr" else (sx + " " + enn)
+    if n >= 10:
+        v = int(round(n))
+        return f"{v:,}".replace(",", "." if lang == "tr" else ",")
+    if abs(n - round(n)) < 0.05:
+        return str(int(round(n)))
+    sx = f"{n:.1f}"
+    return sx.replace(".", ",") if lang == "tr" else sx
+
 # ------------------------------------------------------------ zaman çizelgesi
 def build_timeline(ep, vo):
     SR = 44100
@@ -197,17 +288,19 @@ def build_timeline(ep, vo):
     segs = []
     hk = ep["hook"]
     segs.append(dict(kind="hook", dur=vd[0] + 0.5, frm=base, to=base, label=hk["label"], cap=hk["cap"], pose=hk["pose"],
-                     expr=hk["expr"], kexpr=hk.get("kexpr", hk["expr"]), idx=-1, vstart=0.15, vdur=vd[0], floors=hk.get("floors", 1)))
+                     expr=hk["expr"], kexpr=hk.get("kexpr", hk["expr"]), idx=-1, vstart=0.15, vdur=vd[0], floors=hk.get("floors", 1),
+                     amount=hk.get("amount", 0), pamount=hk.get("amount", 0)))
     prev = base
     for i, st in enumerate(ep["stages"]):
         segs.append(dict(kind="stage", dur=max(3.0, vd[i + 1] + 0.35 + 0.45), frm=prev, to=st["value"], label=st["label"], cap=st["cap"],
                          pose=st["pose"], expr=st["expr"], kexpr=st.get("kexpr", st["expr"]), idx=i, vstart=0.35, vdur=vd[i + 1],
-                         floors=st.get("floors", 1), pfloors=segs[-1]["floors"], likes=st.get("likes", 0)))
+                         floors=st.get("floors", 1), pfloors=segs[-1]["floors"], likes=st.get("likes", 0),
+                         amount=st.get("amount", 0), pamount=segs[-1]["amount"]))
         prev = st["value"]
     e = ep["end"]
     segs.append(dict(kind="end", dur=vd[-1] + 1.4, frm=prev, to=prev, label=ep["stages"][-1]["label"], cap=e["cap"], pose="wave",
                      expr=ep["stages"][-1]["expr"], kexpr="happy", idx=len(ep["stages"]) - 1, vstart=0.2, vdur=vd[-1],
-                     floors=segs[-1]["floors"]))
+                     floors=segs[-1]["floors"], amount=segs[-1]["amount"], pamount=segs[-1]["amount"]))
     t = 0
     for sg in segs:
         sg["t0"] = t; t += sg["dur"]
@@ -225,6 +318,15 @@ def fmt_value(ep, v, seg, e1):
         n = f"{lk:,}".replace(",", "." if lang == "tr" else ",")
         hh = R.fmt_len(v) if lang == "tr" else L.fmt_len(v, "en")
         return hh
+    if f == "amount":
+        a0, a1 = seg.get("pamount", 0), seg.get("amount", 0)
+        if ep.get("amount_lin") or a0 <= 0 or a1 <= 0:
+            a = a0 + (a1 - a0) * e1
+        else:
+            a = math.exp(math.log(a0) + (math.log(a1) - math.log(a0)) * e1)
+        u = ep.get("unit", {})
+        pre, suf = u.get("pre", ""), u.get("suf", "")
+        return pre + big_num(a, lang) + suf
     if f == "floors":
         fl = seg.get("pfloors", seg["floors"]) + (seg["floors"] - seg.get("pfloors", seg["floors"])) * e1
         fl = int(round(fl))
@@ -296,6 +398,23 @@ def render_frame(ctx, ep, segs, t):
         L.figure3(ctx, HX, GY, hpx, t, seg["pose"], seg["expr"])
         if hpx < 40:
             arrow_label(ctx, HX, GY - hpx, "BEN" if ep["lang"] == "tr" else "ME")
+    elif hero == "money":
+        kx = cam.X(ep.get("komur_x", 0.6))
+        if kpx >= 3:
+            L.figure3(ctx, kx, GY, kpx, t, seg["pose"], seg["kexpr"])
+            if kpx < 40 and kx < W - 20:
+                arrow_label(ctx, kx, GY - kpx, "BEN" if ep["lang"] == "tr" else "ME")
+        draw_money(ctx, HX, GY, hpx, t, s, tuple(ep.get("note_col", (0.72, 0.5, 0.78))), ep.get("sym", "₺"))
+    elif hero in ("sound", "glow"):
+        cy = GY - max(kpx * 0.62, 0)
+        if hero == "sound":
+            draw_sound(ctx, HX, cy, hpx, t)
+        else:
+            draw_glow(ctx, HX, cy, hpx, t)
+        if kpx >= 3:
+            L.figure3(ctx, HX, GY, kpx, t, seg["pose"], seg["kexpr"])
+        if kpx < 40:
+            arrow_label(ctx, HX, GY - max(kpx, 2), "BEN" if ep["lang"] == "tr" else "ME")
     elif hero == "brain":
         draw_brain_komur(ctx, HX, GY, hpx, t, seg["pose"], seg["kexpr"], s)
         if kpx < 40:
