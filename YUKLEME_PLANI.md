@@ -15,7 +15,10 @@ Her gün 1 Shorts. TR 08:50, EN 16:50 (GMT+3). Her açıklamaya bir önceki gün
 | 17 Ara | begeni_tr / begeni_en | Her Beğenide 1 CM Uzasaydım? ❤️ #shorts (u4atXPodu7U) | What If I Grew 1 CM For Every Like? ❤️ #shorts (zGF7v2wMi9Q) | ikisi de planlı |
 | 18 Ara | telefon_tr / telefon_en | (Telefonum Konuşsaydı) | | SİLİNDİ (konuşan eşya); sabah slotu boş |
 | 19 Ara | aile_tr / aile_en | Her 'Günaydın' Mesajında Evime 1 Kat Eklenseydi? 🏢📱 #shorts (UdZg1Z7bRBc) | What If Every 'Good Morning' Text Added a Floor to My House? 🏢📱 #shorts (y_W1OUofOjQ) | ikisi de planlı |
-| 20 Ara | kumanda_tr / kumanda_en | (kumanda) | | yüklenmedi: konuşan eşya (9 Ara kuralı), kullanıcı kararı bekleniyor |
+| 20 Ara | kumanda_tr / kumanda_en | (kumanda) | | yüklenmedi: konuşan eşya (9 Ara kuralı) |
+| 20 Ara | para_tr / para_en | Her Milisaniyede 1 TL Kazansaydım? 💸 #shorts (1PrSrtQwwBo) | What If I Earned $1 Every Millisecond? 💸 #shorts (sHUw0_rmE74) | ikisi de planlı |
+| 21 Ara | alkis_tr / alkis_en | Her Alkışım 2 Kat Daha Gürültülü Olsaydı? 👏🔊 #shorts (YJUz-WR4oQY) | What If Every Clap Was 2x Louder? 👏🔊 #shorts (LZDJjAu51OM) | ikisi de planlı |
+| 22 Ara | radyo_tr / radyo_en | Her Saniye %1 Daha Radyoaktif Olsaydım? ☢️ #shorts (D3VzCJ4Gg-8) | What If I Got 1% More Radioactive Every Second? ☢️ #shorts (9Z2bZRQNTUE) | ikisi de planlı |
 
 long003 (kedi tüyü) 12 Ara'ya planlandı.
 

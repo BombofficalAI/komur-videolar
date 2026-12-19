@@ -76,7 +76,11 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | 17 Ara | TR | beğeni (u4atXPodu7U) | planlı |
 | 18 Ara | TR+EN | Telefonum Konuşsaydı | SİLİNDİ (konuşan eşya). 08:50/16:50 Shorts slotu boş; akşam zombi bölümleri (TR 20:50 / EN 03:50) planlanınca gün dolu sayılır |
 | 19 Ara 08:50 | TR | Her 'Günaydın' Mesajında Evime 1 Kat Eklenseydi? (https://youtube.com/shorts/UdZg1Z7bRBc) | planlı (11 Ara) |
-| 20 Ara | TR+EN | kumanda (v/kumanda_*.mp4) | YÜKLENMEDİ: konuşan eşya içeriyor (9 Ara kuralı). Kullanıcı kararı bekleniyor |
+| 20 Ara | TR+EN | kumanda (v/kumanda_*.mp4) | YÜKLENMEDİ: konuşan eşya içeriyor (9 Ara kuralı). Yerine #2 kondu |
+| 20 Ara 08:50 / 16:50 | TR+EN | Her Milisaniyede 1 TL Kazansaydım? / What If I Earned $1 Every Millisecond? (v/para_*.mp4; TR 1PrSrtQwwBo, EN sHUw0_rmE74) | planlı (19 Ara) |
+| 21 Ara 08:50 / 16:50 | TR+EN | Her Alkışım 2 Kat Daha Gürültülü Olsaydı? / What If Every Clap Was 2x Louder? (v/alkis_*.mp4; TR YJUz-WR4oQY, EN LZDJjAu51OM) | planlı (19 Ara) |
+| 22 Ara 08:50 / 16:50 | TR+EN | Her Saniye %1 Daha Radyoaktif Olsaydım? / What If I Got 1% More Radioactive Every Second? (v/radyo_*.mp4; TR D3VzCJ4Gg-8, EN 9Z2bZRQNTUE) | planlı (19 Ara) |
+| 23 Ara → | TR+EN | — | BOŞ: 23-29 Ara kuralı (kullanıcıya sorulmadan doldurulmaz). Hazır onaylı fikir: #6 güneş |
 
 ### Kontrol notu 11 Ara 2026 (14:00 UTC)
 - Kuyruk: TR 19 Ara'ya, EN 19 Ara'ya kadar dolu. Uyarı/telif sorunu yok.
@@ -90,6 +94,13 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 - TR zombi B1 "Gizli" yüklü; EN zombi B1 yüklemesi "Beklemede" (yarım kalmış, başka oturum). Zombi yayınları ZOMBI_SERISI.md planına göre TR 13 Ara 20:50, EN 14 Ara 03:50'de başlıyor.
 - İstatistikler (28 gün, 10 Ara'ya kadar): TR 4,0 B izlenme, 28,1 saat, +9 abone (toplam 10), %64 önerilen. EN 435 izlenme, 1,7 saat, 0 abone, %21 arama. TO verisi Shorts ağırlıklı olduğundan anlamlı değil.
 - Kuyruk: 12–17 Ara iki kanalda dolu; 18 Ara sabah slotu boş (zombi akşam bölümü planlanınca dolu), 19 Ara dolu.
+
+### Kontrol notu 19 Ara 2026 (07:30 UTC, zamanlanmış görev)
+- Kuyruk 19 Ara'da bitiyordu (TR 19 Ara yayında, EN 19 Ara 16:50 planlı). ONAYLANDI #2, #4, #5'ten TR+EN Shorts üretildi ve 20-22 Ara'ya planlandı. Yeni şablon: render_hero.py `money` / `sound` / `glow` kahramanları + `fmt: amount`; senaryolar episodes/gen_ya2.py.
+- 19 Ara TR (UdZg1Z7bRBc) ve EN (y_W1OUofOjQ) açıklamalarındaki silinmiş "Telefonum konuşsaydı" linkleri 17 Ara beğeni videosuna çevrildi.
+- Zombi serisi durmuş: sadece TR B1 yayında; EN B1 Studio'da "İşlenme sonlandırıldı / Video yüklenemedi". B2-17 render edilmedi.
+- İstatistik (28 gün, 17 Ara'ya kadar): TR 11,2 B izlenme, 78,2 saat, +20 abone (toplam 21), %59 önerilen; en iyi: Çay (1,4 B), Apartman (1,2 B), Kedi 2 kat (1,2 B). EN 3,4 B izlenme, 17,7 saat, +5 abone (toplam 5), %66 önerilen, %22 arama; en iyi: Ağaç (1,2 B), Beğeni (1,2 B). TO Shorts ağırlıklı olduğu için gösterilmiyor.
+- Not: episodes/begeni_en.json'un sosyal öğeleri Türkçe (17 Ara EN Shorts'unda Türkçe bildirim olabilir).
 
 ## Fikirler
 Fikirler artık FIKIRLER.md dosyasında. Saatlik araştırma görevi oraya ONAY BEKLİYOR olarak ekler; kullanıcı sohbette onaylar; günlük görev SADECE ONAYLANDI olanları üretir ve yayınlar.
