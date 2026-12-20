@@ -1,0 +1,204 @@
+{
+ "id": "gunes_en",
+ "lang": "en",
+ "title": "WHAT IF THE SUN GOT 3 MILES CLOSER EVERY SECOND?",
+ "music": "music/komiku_tension.mp3",
+ "hero": "sun",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "START",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 92955807.0,
+  "say": "The Sun is ninety three million miles away. But starting today, it gets three miles closer every single second!",
+  "cap": "The Sun gets 3 miles closer every second!"
+ },
+ "stages": [
+  {
+   "value": 1.002796218851894,
+   "amount": 92696607.0,
+   "label": "DAY 1",
+   "short": "1d",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "In one day, it moved two hundred fifty nine thousand miles closer. That's farther than the Moon! But nobody noticed.",
+   "cap": "Day 1: 259,200 miles closer. Farther than the Moon!"
+  },
+  {
+   "value": 1.019907526773204,
+   "amount": 91141407.0,
+   "label": "WEEK 1",
+   "short": "1w",
+   "pose": "wave",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "One week: almost two million miles. The sunlight is four percent stronger. It's December, and it feels like spring.",
+   "cap": "Week 1: sunlight 4% stronger. Spring in December!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Weather",
+     "text": "Record warm temperatures expected across the country today"
+    }
+   ]
+  },
+  {
+   "value": 1.0912892418269977,
+   "amount": 85179807.0,
+   "label": "MONTH 1",
+   "short": "1mo",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "One month: the sunlight is nineteen percent stronger. Winter is canceled! We're going to the beach in January.",
+   "cap": "Month 1: sunlight 19% stronger. Winter is canceled!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "emma.y",
+       "beach day in january??"
+      ],
+      [
+       "noah_",
+       "no snow days this year"
+      ],
+      [
+       "aunt.linda",
+       "wear a hat sweetie"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1.3350385572247019,
+   "amount": 69627807.0,
+   "label": "MONTH 3",
+   "short": "3mo",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Three months: we're almost where Venus orbits. The sunlight is nearly twice as strong! The asphalt is soft, and my flip flops are sticking to the road.",
+   "cap": "Month 3: almost at Venus. Sunlight nearly 2x!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Local News",
+     "handle": "@localnews",
+     "text": "Main Street asphalt melted overnight. Residents report flip flops stuck to the road.",
+     "likes": 19000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 1.718990656949419,
+   "amount": 54075807.0,
+   "label": "MONTH 5",
+   "short": "5mo",
+   "pose": "point",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Five months: the sunlight is three times stronger. The Sun looks almost twice as big in the sky. Everyone sleeps all day and lives at night.",
+   "cap": "Month 5: sunlight 3x. Everyone lives at night!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#TheSunIsComing",
+      "#NightLife",
+      "AC Sold Out",
+      "Sunglasses"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 2.4129444683387598,
+   "amount": 38523807.0,
+   "label": "MONTH 7",
+   "short": "7mo",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Seven months: we're almost at Mercury's orbit! Daytime on Mercury hits eight hundred degrees Fahrenheit. That's hot enough to melt lead!",
+   "cap": "Month 7: almost at Mercury. Days there hit 800°F!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "News",
+     "text": "Scientists: everyone should move to underground shelters"
+    }
+   ]
+  },
+  {
+   "value": 4.046516976222201,
+   "amount": 22971807.0,
+   "label": "MONTH 9",
+   "short": "9mo",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Nine months: only twenty three million miles left. The Sun looks four times bigger, and the sunlight is sixteen times stronger!",
+   "cap": "Month 9: 23 million miles left. Sunlight 16x!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "jake",
+       "no wifi in the bunker"
+      ],
+      [
+       "ali.k",
+       "is spf 50 enough"
+      ],
+      [
+       "lily",
+       "run inky run"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "big": "AND MONTH 11?",
+  "sub": "Where should Inky hide?",
+  "next_label": "YESTERDAY'S SHORT:",
+  "next": "What if I got 1% more radioactive every second?",
+  "cta": "SUBSCRIBE",
+  "say": "So what happens in month eleven? Where should I hide? Tell me in the comments, and subscribe!",
+  "cap": "Where should I hide? Comment below!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": -3.4,
+   "w": 3.6,
+   "h": 4.6,
+   "label": "Our house"
+  }
+ ],
+ "hx": 540,
+ "base_value": 1.0,
+ "cam_min": 9.0,
+ "cam_k": 0.01,
+ "komur_x": 1.6,
+ "unit": {
+  "suf": " MILES"
+ }
+}

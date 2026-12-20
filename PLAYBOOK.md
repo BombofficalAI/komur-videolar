@@ -80,7 +80,7 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | 20 Ara 08:50 / 16:50 | TR+EN | Her Milisaniyede 1 TL Kazansaydım? / What If I Earned $1 Every Millisecond? (v/para_*.mp4; TR 1PrSrtQwwBo, EN sHUw0_rmE74) | planlı (19 Ara) |
 | 21 Ara 08:50 / 16:50 | TR+EN | Her Alkışım 2 Kat Daha Gürültülü Olsaydı? / What If Every Clap Was 2x Louder? (v/alkis_*.mp4; TR YJUz-WR4oQY, EN LZDJjAu51OM) | planlı (19 Ara) |
 | 22 Ara 08:50 / 16:50 | TR+EN | Her Saniye %1 Daha Radyoaktif Olsaydım? / What If I Got 1% More Radioactive Every Second? (v/radyo_*.mp4; TR D3VzCJ4Gg-8, EN 9Z2bZRQNTUE) | planlı (19 Ara) |
-| 23 Ara → | TR+EN | — | BOŞ: 23-29 Ara kuralı (kullanıcıya sorulmadan doldurulmaz). Hazır onaylı fikir: #6 güneş |
+| 23 Ara → | TR+EN | Güneş Her Saniye 5 KM Yaklaşsaydı? / What If the Sun Got 3 Miles Closer Every Second? (v/gunes_*.mp4, açıklamalar YUKLEME_PLANI.md) | HAZIR, YÜKLENMEDİ: 23-29 Ara kuralı (kullanıcıya sorulmadan doldurulmaz). Kullanıcı onaylarsa 23 Ara TR 08.50 / EN 16:50 |
 
 ### Kontrol notu 11 Ara 2026 (14:00 UTC)
 - Kuyruk: TR 19 Ara'ya, EN 19 Ara'ya kadar dolu. Uyarı/telif sorunu yok.
@@ -101,6 +101,11 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 - Zombi serisi durmuş: sadece TR B1 yayında; EN B1 Studio'da "İşlenme sonlandırıldı / Video yüklenemedi". B2-17 render edilmedi.
 - İstatistik (28 gün, 17 Ara'ya kadar): TR 11,2 B izlenme, 78,2 saat, +20 abone (toplam 21), %59 önerilen; en iyi: Çay (1,4 B), Apartman (1,2 B), Kedi 2 kat (1,2 B). EN 3,4 B izlenme, 17,7 saat, +5 abone (toplam 5), %66 önerilen, %22 arama; en iyi: Ağaç (1,2 B), Beğeni (1,2 B). TO Shorts ağırlıklı olduğu için gösterilmiyor.
 - Not: episodes/begeni_en.json'un sosyal öğeleri Türkçe (17 Ara EN Shorts'unda Türkçe bildirim olabilir).
+
+### Kontrol notu 20 Ara 2026 (07:40 UTC, zamanlanmış görev)
+- Studio: 20 Ara TR para Shorts'u yayında (ilk 1 sa 49 dk'da sadece 1 izlenme — önceki Shorts'lar ~1,2 B'ye çıkıyordu, sonraki çalışmada kontrol et); EN para 20 Ara 16:50, alkış 21 Ara, radyo 22 Ara iki kanalda planlı. Uyarı/kısıtlama yok.
+- İstatistik (28 gün, 18 Ara'ya kadar): TR 12,5 B izlenme, 84,7 saat, +21 abone (toplam 21), %58 önerilen; en iyi: Çay (1,4 B), Apartman (1,2 B), Kedi 2 kat (1,2 B). EN 3,4 B izlenme, 17,7 saat, +5 abone (toplam 7), %66 önerilen, %22 arama; en iyi: Ağaç (1,2 B), Beğeni (1,2 B). 'Günaydın' EN ilk 18 saatte 1,2 B, ort. izleme %43. TO Shorts ağırlıklı olduğu için gösterilmiyor.
+- Kuyruk 22 Ara'da bitiyor. Onaylı tek fikir #6 güneş: yeni `sun` kahramanıyla (render_hero.py draw_sun/draw_heat, episodes/gen_gunes.py) TR 62,9 sn + EN 73,9 sn render edildi, push edildi; 23-29 Ara kuralı yüzünden planlanmadı. Sonra onaylı fikir kalmıyor (#7-#18 ONAY BEKLİYOR).
 
 ## Fikirler
 Fikirler artık FIKIRLER.md dosyasında. Saatlik araştırma görevi oraya ONAY BEKLİYOR olarak ekler; kullanıcı sohbette onaylar; günlük görev SADECE ONAYLANDI olanları üretir ve yayınlar.

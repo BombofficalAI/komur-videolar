@@ -1,0 +1,204 @@
+{
+ "id": "gunes_tr",
+ "lang": "tr",
+ "title": "GÜNEŞ HER SANİYE 5 KM YAKLAŞSAYDI?",
+ "music": "music/komiku_tension.mp3",
+ "hero": "sun",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 149597870.7,
+  "say": "Güneş bizden yüz elli milyon kilometre uzakta. Ama bugünden itibaren her saniye beş kilometre yaklaşıyor!",
+  "cap": "Güneş her saniye 5 km yaklaşıyor!"
+ },
+ "stages": [
+  {
+   "value": 1.0028961048393492,
+   "amount": 149165870.7,
+   "label": "1. GÜN",
+   "short": "1g",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Bir günde dört yüz otuz iki bin kilometre yaklaştı. Ay'a olan mesafeden bile fazla! Ama kimse fark etmedi.",
+   "cap": "1 gün: 432.000 km yaklaştı. Ay'dan bile uzak bir yol!"
+  },
+  {
+   "value": 1.0206312351960014,
+   "amount": 146573870.7,
+   "label": "1. HAFTA",
+   "short": "1hf",
+   "pose": "wave",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "Bir hafta: üç milyon kilometre. Güneş ışığı yüzde dört daha güçlü. Aralık ortasında hava bahar gibi.",
+   "cap": "1 hafta: ışık %4 daha güçlü. Aralık'ta bahar!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Hava Durumu",
+     "text": "Bugün İstanbul'da mevsim normallerinin çok üzerinde sıcaklık bekleniyor"
+    }
+   ]
+  },
+  {
+   "value": 1.094849253238546,
+   "amount": 136637870.7,
+   "label": "1. AY",
+   "short": "1ay",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Bir ay: güneş ışığı yüzde yirmi daha güçlü. Kış iptal! Ocak ayında denize giriyoruz.",
+   "cap": "1 ay: ışık %20 daha güçlü. Kış iptal!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "ocakta mayo giydim"
+      ],
+      [
+       "burak_",
+       "kar tatili ne zaman"
+      ],
+      [
+       "teyze_58",
+       "oğlum şapkanı tak"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1.3511628227149424,
+   "amount": 110717870.69999999,
+   "label": "3. AY",
+   "short": "3ay",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Üç ay: Venüs'ün yörüngesine çok yaklaştık. Güneş ışığı neredeyse iki katı! Asfalt yumuşadı, terliklerim yola yapışıyor.",
+   "cap": "3 ay: neredeyse Venüs'ün yerindeyiz. Işık 2 katı!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber",
+     "text": "Bağdat Caddesi'nde asfalt eridi, terlikler yolda kaldı.",
+     "likes": 19000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 1.764170131455907,
+   "amount": 84797870.69999999,
+   "label": "5. AY",
+   "short": "5ay",
+   "pose": "point",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Beş ay: güneş ışığı üç katı. Güneş gökyüzünde neredeyse iki kat büyük görünüyor. Herkes gündüz uyuyor, hayat geceye kaydı.",
+   "cap": "5 ay: ışık 3 katı. Hayat geceye kaydı!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#GüneşYaklaşıyor",
+      "#GeceHayatı",
+      "Klima Stoku Bitti",
+      "Güneş Gözlüğü"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 2.540816590705955,
+   "amount": 58877870.69999999,
+   "label": "7. AY",
+   "short": "7ay",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Yedi ay: Merkür'ün yörüngesine geldik! Merkür'de gündüz dört yüz otuz derece. Kurşunu eritecek kadar sıcak!",
+   "cap": "7 ay: Merkür'ün yerindeyiz! Orada gündüz 430°C!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Haber",
+     "text": "Bilim insanları: Herkes yer altı sığınaklarına geçsin"
+    }
+   ]
+  },
+  {
+   "value": 4.539063583983296,
+   "amount": 32957870.699999988,
+   "label": "9. AY",
+   "short": "9ay",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Dokuz ay: Güneş'e sadece otuz üç milyon kilometre kaldı. Gökyüzünde dört buçuk kat büyük ve ışığı yirmi kat güçlü!",
+   "cap": "9 ay: 33 milyon km kaldı. Işık 20 kat güçlü!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "deniz",
+       "sığınakta wifi yok"
+      ],
+      [
+       "ali.k",
+       "güneş kremi yeter mi"
+      ],
+      [
+       "selin.k",
+       "kömür kaç bakalım"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "big": "PEKİ 11. AYDA?",
+  "sub": "Sence Kömür nereye saklanmalı?",
+  "next_label": "DÜNKÜ VİDEO:",
+  "next": "Her saniye %1 daha radyoaktif olsaydım?",
+  "cta": "ABONE OL",
+  "say": "Peki on birinci ayda ne olur? Sence nereye saklanmalıyım? Yorumlara yaz, abone ol!",
+  "cap": "Sence nereye saklanmalıyım? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": -3.4,
+   "w": 3.6,
+   "h": 4.6,
+   "label": "Evimiz"
+  }
+ ],
+ "hx": 540,
+ "base_value": 1.0,
+ "cam_min": 9.0,
+ "cam_k": 0.01,
+ "komur_x": 1.6,
+ "unit": {
+  "suf": " KM"
+ }
+}

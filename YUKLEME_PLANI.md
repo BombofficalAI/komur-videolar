@@ -19,6 +19,11 @@ Her gün 1 Shorts. TR 08:50, EN 16:50 (GMT+3). Her açıklamaya bir önceki gün
 | 20 Ara | para_tr / para_en | Her Milisaniyede 1 TL Kazansaydım? 💸 #shorts (1PrSrtQwwBo) | What If I Earned $1 Every Millisecond? 💸 #shorts (sHUw0_rmE74) | ikisi de planlı |
 | 21 Ara | alkis_tr / alkis_en | Her Alkışım 2 Kat Daha Gürültülü Olsaydı? 👏🔊 #shorts (YJUz-WR4oQY) | What If Every Clap Was 2x Louder? 👏🔊 #shorts (LZDJjAu51OM) | ikisi de planlı |
 | 22 Ara | radyo_tr / radyo_en | Her Saniye %1 Daha Radyoaktif Olsaydım? ☢️ #shorts (D3VzCJ4Gg-8) | What If I Got 1% More Radioactive Every Second? ☢️ #shorts (9Z2bZRQNTUE) | ikisi de planlı |
+| 23 Ara (onay bekliyor) | gunes_tr / gunes_en | Güneş Her Saniye 5 KM Yaklaşsaydı? ☀️ #shorts | What If the Sun Got 3 Miles Closer Every Second? ☀️ #shorts | HAZIR (20 Ara), YÜKLENMEDİ: 23-29 Ara kuralı, kullanıcı onayı bekleniyor |
+
+gunes açıklamaları (hazır):
+- TR: "Güneş bizden 150 milyon km uzakta... Ama bugünden itibaren her saniye 5 km yaklaşıyor! 1 gün, 1 hafta, 1 ay, Venüs'ün yörüngesi, Merkür'ün yörüngesi... Sence 11. ayda ne olur? Tahminini yorumlara yaz! 👇\n\nDünkü video 👉 Her saniye %1 daha radyoaktif olsaydım? https://youtube.com/shorts/D3VzCJ4Gg-8\n\nMüzik (CC0): Komiku - Tension\n\n#shorts #yaolsaydı #animasyon #bilim #güneş #uzay"
+- EN: "The Sun is 93 million miles away... But starting today, it gets 3 miles closer every second! Day 1, week 1, month 1, Venus's orbit, Mercury's orbit... What do you think happens in month 11? Tell me in the comments! 👇\n\nYesterday's Short 👉 What if I got 1% more radioactive every second? https://youtube.com/shorts/9Z2bZRQNTUE\n\nMusic (CC0): Komiku - Tension\n\n#shorts #whatif #animation #science #sun #space"
 
 long003 (kedi tüyü) 12 Ara'ya planlandı.
 

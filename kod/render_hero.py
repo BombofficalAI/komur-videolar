@@ -261,6 +261,43 @@ def draw_glow(ctx, x, cy, r, t):
         ctx.arc(x + math.cos(a) * d, cy + math.sin(a) * d, max(2.5, r * 0.012), 0, 2 * math.pi)
         ctx.set_source_rgba(0.85, 1, 0.5, 0.9); ctx.fill()
 
+def draw_sun(ctx, m, t, cx=730, cy=1010, r0=60):
+    """Yaklaşan Güneş. m = görünür büyüklük katı (1/d). Işık şiddeti m^2 -> gökyüzü sıcak renge döner."""
+    inten = m * m
+    heat = clamp(math.log(inten) / math.log(25))
+    ctx.rectangle(0, 0, W, GY); ctx.set_source_rgba(1.0, 0.55 - 0.2 * heat, 0.1, 0.55 * heat); ctx.fill()
+    r = r0 * m
+    halo = cairo.RadialGradient(cx, cy, r * 0.8, cx, cy, r * (2.4 + heat))
+    halo.add_color_stop_rgba(0, 1.0, 0.95, 0.6, 0.75)
+    halo.add_color_stop_rgba(1, 1.0, 0.7, 0.2, 0.0)
+    ctx.arc(cx, cy, r * (2.4 + heat), 0, 2 * math.pi); ctx.set_source(halo); ctx.fill()
+    n = 16
+    for i in range(n):
+        a = i * 2 * math.pi / n + t * 0.25
+        l = r * (1.25 + 0.12 * math.sin(t * 4 + i))
+        ctx.move_to(cx + math.cos(a - 0.08) * r * 1.02, cy + math.sin(a - 0.08) * r * 1.02)
+        ctx.line_to(cx + math.cos(a) * l, cy + math.sin(a) * l)
+        ctx.line_to(cx + math.cos(a + 0.08) * r * 1.02, cy + math.sin(a + 0.08) * r * 1.02)
+        ctx.close_path(); ctx.set_source_rgba(1.0, 0.85, 0.2, 0.85); ctx.fill()
+    core = cairo.RadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r)
+    core.add_color_stop_rgb(0, 1.0, 1.0, 0.85)
+    core.add_color_stop_rgb(1, 1.0, 0.78, 0.12)
+    ctx.arc(cx, cy, r, 0, 2 * math.pi); ctx.set_source(core); ctx.fill_preserve()
+    ctx.set_source_rgb(1.0, 0.6, 0.05); ctx.set_line_width(max(3, r * 0.04)); ctx.stroke()
+    return heat
+
+def draw_heat(ctx, heat, t):
+    """Yerde sıcak hava dalgalanması + turuncu ton."""
+    if heat <= 0.02:
+        return
+    ctx.rectangle(0, GY, W, H - GY); ctx.set_source_rgba(0.85, 0.45, 0.1, 0.6 * heat); ctx.fill()
+    for k in range(6):
+        y = GY - 40 - k * 70 + 12 * math.sin(t * 3 + k)
+        ctx.move_to(0, y)
+        for x in range(0, W + 40, 40):
+            ctx.line_to(x, y + 8 * math.sin(x / 60 + t * 5 + k))
+        ctx.set_source_rgba(1, 0.9, 0.7, 0.18 * heat); ctx.set_line_width(4); ctx.stroke()
+
 def big_num(n, lang):
     """Büyük sayıyı okunur yaz: 86,4 MİLYON / 86.4 MILLION."""
     names = [(1e18, "KENTİLYON", "QUINTILLION"), (1e15, "KATRİLYON", "QUADRILLION"), (1e12, "TRİLYON", "TRILLION"),
@@ -351,6 +388,7 @@ def render_frame(ctx, ep, segs, t):
     ctx.save()
     ctx.translate(W / 2 + shake, H / 2); ctx.scale(punch, punch); ctx.translate(-W / 2, -H / 2)
     R.draw_world(ctx, cam, t)
+    heat = draw_sun(ctx, hf, t) if ep["hero"] == "sun" else 0
     objs = ep["objects"]
     for o in objs:
         if o["kind"] == "mountain":
@@ -415,6 +453,10 @@ def render_frame(ctx, ep, segs, t):
             L.figure3(ctx, HX, GY, kpx, t, seg["pose"], seg["kexpr"])
         if kpx < 40:
             arrow_label(ctx, HX, GY - max(kpx, 2), "BEN" if ep["lang"] == "tr" else "ME")
+    elif hero == "sun":
+        draw_heat(ctx, heat, t)
+        kx = cam.X(ep.get("komur_x", 1.6))
+        L.figure3(ctx, kx, GY, kpx, t, seg["pose"], seg["kexpr"])
     elif hero == "brain":
         draw_brain_komur(ctx, HX, GY, hpx, t, seg["pose"], seg["kexpr"], s)
         if kpx < 40:
