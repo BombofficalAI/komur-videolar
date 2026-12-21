@@ -20,7 +20,7 @@
 - 7 bölümlük neşeli zombi Shorts senaryosu (kod/episodes/zombi.py) iptal, yüklenmez.
 - Yeni ana proje: ZOMBI_SERISI.md (17 bölüm, karanlık, sinematik, her bölüm en az 3 dk). Hafta sonu (12-13 Ara) zamanlanmış görevle üretilip yüklenecek.
 - **Animasyon stili (11 Ara):** "Çubuk Adam" kanalı (@cubukadam.anlatiyor) gibi: 3D dünya + 2D karakter, sık kamera açısı, ortada kelime kelime altyazı. Ayrıntı ve bulut hattı: ZOMBI_SERISI.md "ANİMASYON STİLİ".
-- 23-29 Ara Shorts slotları boş. Kullanıcıya sorulmadan doldurulmaz.
+- 23-29 Ara Shorts slotları: kullanıcı 21 Ara'da onayladı. 23 Ara #6 güneş (hazır), 24 Ara #17 çanta, 25 Ara #18 herkes dahi, 26 Ara #14 evrim, 27 Ara #16 sınav, 28 Ara #9 ciğer, 29 Ara #8 laf sokma. Her gün TR 08.50 / EN 16:50. Diğer bekleyen fikirler (#7, #10, #11, #12, #13, #15) onaylanmadı, üretilmez.
 
 ## Üretim (bulut çalışma alanında)
 ```
@@ -80,7 +80,7 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | 20 Ara 08:50 / 16:50 | TR+EN | Her Milisaniyede 1 TL Kazansaydım? / What If I Earned $1 Every Millisecond? (v/para_*.mp4; TR 1PrSrtQwwBo, EN sHUw0_rmE74) | planlı (19 Ara) |
 | 21 Ara 08:50 / 16:50 | TR+EN | Her Alkışım 2 Kat Daha Gürültülü Olsaydı? / What If Every Clap Was 2x Louder? (v/alkis_*.mp4; TR YJUz-WR4oQY, EN LZDJjAu51OM) | planlı (19 Ara) |
 | 22 Ara 08:50 / 16:50 | TR+EN | Her Saniye %1 Daha Radyoaktif Olsaydım? / What If I Got 1% More Radioactive Every Second? (v/radyo_*.mp4; TR D3VzCJ4Gg-8, EN 9Z2bZRQNTUE) | planlı (19 Ara) |
-| 23 Ara → | TR+EN | Güneş Her Saniye 5 KM Yaklaşsaydı? / What If the Sun Got 3 Miles Closer Every Second? (v/gunes_*.mp4, açıklamalar YUKLEME_PLANI.md) | HAZIR, YÜKLENMEDİ: 23-29 Ara kuralı (kullanıcıya sorulmadan doldurulmaz). Kullanıcı onaylarsa 23 Ara TR 08.50 / EN 16:50 |
+| 23 Ara → | TR+EN | Güneş Her Saniye 5 KM Yaklaşsaydı? / What If the Sun Got 3 Miles Closer Every Second? (v/gunes_*.mp4, açıklamalar YUKLEME_PLANI.md) | HAZIR, YÜKLENMEDİ. Kullanıcı 21 Ara'da onayladı: 23 Ara TR 08.50 / EN 16:50'ye planlanacak |
 
 ### Kontrol notu 11 Ara 2026 (14:00 UTC)
 - Kuyruk: TR 19 Ara'ya, EN 19 Ara'ya kadar dolu. Uyarı/telif sorunu yok.

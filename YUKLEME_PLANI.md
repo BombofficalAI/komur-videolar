@@ -19,7 +19,7 @@ Her gün 1 Shorts. TR 08:50, EN 16:50 (GMT+3). Her açıklamaya bir önceki gün
 | 20 Ara | para_tr / para_en | Her Milisaniyede 1 TL Kazansaydım? 💸 #shorts (1PrSrtQwwBo) | What If I Earned $1 Every Millisecond? 💸 #shorts (sHUw0_rmE74) | ikisi de planlı |
 | 21 Ara | alkis_tr / alkis_en | Her Alkışım 2 Kat Daha Gürültülü Olsaydı? 👏🔊 #shorts (YJUz-WR4oQY) | What If Every Clap Was 2x Louder? 👏🔊 #shorts (LZDJjAu51OM) | ikisi de planlı |
 | 22 Ara | radyo_tr / radyo_en | Her Saniye %1 Daha Radyoaktif Olsaydım? ☢️ #shorts (D3VzCJ4Gg-8) | What If I Got 1% More Radioactive Every Second? ☢️ #shorts (9Z2bZRQNTUE) | ikisi de planlı |
-| 23 Ara (onay bekliyor) | gunes_tr / gunes_en | Güneş Her Saniye 5 KM Yaklaşsaydı? ☀️ #shorts | What If the Sun Got 3 Miles Closer Every Second? ☀️ #shorts | HAZIR (20 Ara), YÜKLENMEDİ: 23-29 Ara kuralı, kullanıcı onayı bekleniyor |
+| 23 Ara (onaylandı 21 Ara) | gunes_tr / gunes_en | Güneş Her Saniye 5 KM Yaklaşsaydı? ☀️ #shorts | What If the Sun Got 3 Miles Closer Every Second? ☀️ #shorts | HAZIR (20 Ara), YÜKLENMEDİ: kullanıcı 21 Ara'da onayladı, TR 08.50 / EN 16:50'ye planlanacak |
 
 gunes açıklamaları (hazır):
 - TR: "Güneş bizden 150 milyon km uzakta... Ama bugünden itibaren her saniye 5 km yaklaşıyor! 1 gün, 1 hafta, 1 ay, Venüs'ün yörüngesi, Merkür'ün yörüngesi... Sence 11. ayda ne olur? Tahminini yorumlara yaz! 👇\n\nDünkü video 👉 Her saniye %1 daha radyoaktif olsaydım? https://youtube.com/shorts/D3VzCJ4Gg-8\n\nMüzik (CC0): Komiku - Tension\n\n#shorts #yaolsaydı #animasyon #bilim #güneş #uzay"
