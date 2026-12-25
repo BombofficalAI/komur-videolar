@@ -117,6 +117,12 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 - İstatistik (28 gün, 27 Kas–24 Ara): TR 15,1 B izlenme, 100,6 saat, +21 abone (toplam 21), %56 önerilen; en iyi: Çay (1,4 B), Günaydın (1,3 B), Apartman (1,2 B); radyo Shorts'u ilk 3,5 günde 1,2 B, ort. izleme %70. TR para Shorts'u hâlâ 20 izlenmede (diğerleri ~1,2 B). EN 6,4 B izlenme, 33,2 saat, +8 abone (toplam 8), %60 önerilen, %26 arama; en iyi: Günaydın, Ağaç, Beğeni (her biri 1,2 B); radyo EN 124 izlenme. TO Shorts ağırlıklı olduğu için gösterilmiyor.
 - Onay bekleyen fikir: 1 (#13 çay karıştırma). 7 Oca slotu boş (gelecek cuma görevi).
 
+### Kontrol notu 25 Ara 2026 (19:20 UTC, zamanlanmış görev)
+- Studio: iki kanalda 26 Ara–4 Oca 10'ar Shorts "Planlandı", doğru tarihte; uyarı/kısıtlama yok, artık taslak yok.
+- 5 Oca kolay (TR) yüklemesi denendi: "Günlük yükleme sınırına ulaşıldı" (önceki 10 yükleme ~2 saat önceydi, sınır 24 saatte açılıyor). Yarım yükleme listede kalmadı. EN'de de aynı saatte 10 yükleme yapıldığı için denenmedi. kolay + lag (5-6 Oca) iki kanalda 26 Ara 18 UTC sonrası ilk çalışmada yüklenecek.
+- 7 günlük pencere (25 Ara–1 Oca) dolu; yeni bölüm gerekmedi. Onaylı ama yüklenmemiş: #10, #11. Onay bekleyen: #13.
+- İstatistik değişmedi (veri 24 Ara'ya kadar): TR 15,1 B izlenme, 100,6 saat, +21 abone (toplam 21); radyo Shorts'u 1,2 B, ort. izleme %70. EN 6,4 B izlenme, 33,2 saat, +8 abone (toplam 8); radyo EN 124 izlenme, %44. TO Shorts ağırlıklı olduğu için gösterilmiyor.
+
 ## Fikirler
 Fikirler artık FIKIRLER.md dosyasında. Saatlik araştırma görevi oraya ONAY BEKLİYOR olarak ekler; kullanıcı sohbette onaylar; günlük görev SADECE ONAYLANDI olanları üretir ve yayınlar.
 
