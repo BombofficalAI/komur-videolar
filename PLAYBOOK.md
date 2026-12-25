@@ -20,7 +20,7 @@
 - 7 bölümlük neşeli zombi Shorts senaryosu (kod/episodes/zombi.py) iptal, yüklenmez.
 - Yeni ana proje: ZOMBI_SERISI.md (17 bölüm, karanlık, sinematik, her bölüm en az 3 dk). Hafta sonu (12-13 Ara) zamanlanmış görevle üretilip yüklenecek.
 - **Animasyon stili (11 Ara):** "Çubuk Adam" kanalı (@cubukadam.anlatiyor) gibi: 3D dünya + 2D karakter, sık kamera açısı, ortada kelime kelime altyazı. Ayrıntı ve bulut hattı: ZOMBI_SERISI.md "ANİMASYON STİLİ".
-- 23-29 Ara Shorts slotları: kullanıcı 21 Ara'da onayladı. 23 Ara #6 güneş (hazır), 24 Ara #17 çanta, 25 Ara #18 herkes dahi, 26 Ara #14 evrim, 27 Ara #16 sınav, 28 Ara #9 ciğer, 29 Ara #8 laf sokma. Her gün TR 08.50 / EN 16:50. Diğer bekleyen fikirler (#7, #10, #11, #12, #13, #15) onaylanmadı, üretilmez.
+- 23-29 Ara Shorts slotları: kullanıcı 21 Ara'da onayladı (23 güneş, 24 çanta, 25 dahi, 26 evrim, 27 sınav, 28 ciğer, 29 laf; TR 08.50 / EN 16:50). 23-25 Ara bilgisayar kapalı olduğu için geçti: güneş, çanta, dahi YENİ GÜN ONAYI BEKLİYOR, kullanıcı evet demeden başka günde yüklenmez. 26-29 Ara onaylı günlerinde geçerli.
 
 ## Üretim (bulut çalışma alanında)
 ```
@@ -80,7 +80,7 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | 20 Ara 08:50 / 16:50 | TR+EN | Her Milisaniyede 1 TL Kazansaydım? / What If I Earned $1 Every Millisecond? (v/para_*.mp4; TR 1PrSrtQwwBo, EN sHUw0_rmE74) | planlı (19 Ara) |
 | 21 Ara 08:50 / 16:50 | TR+EN | Her Alkışım 2 Kat Daha Gürültülü Olsaydı? / What If Every Clap Was 2x Louder? (v/alkis_*.mp4; TR YJUz-WR4oQY, EN LZDJjAu51OM) | planlı (19 Ara) |
 | 22 Ara 08:50 / 16:50 | TR+EN | Her Saniye %1 Daha Radyoaktif Olsaydım? / What If I Got 1% More Radioactive Every Second? (v/radyo_*.mp4; TR D3VzCJ4Gg-8, EN 9Z2bZRQNTUE) | planlı (19 Ara) |
-| 23 Ara → | TR+EN | Güneş Her Saniye 5 KM Yaklaşsaydı? / What If the Sun Got 3 Miles Closer Every Second? (v/gunes_*.mp4, açıklamalar YUKLEME_PLANI.md) | HAZIR, YÜKLENMEDİ. Kullanıcı 21 Ara'da onayladı: 23 Ara TR 08.50 / EN 16:50'ye planlanacak |
+| 23 Ara → | TR+EN | Güneş Her Saniye 5 KM Yaklaşsaydı? / What If the Sun Got 3 Miles Closer Every Second? (v/gunes_*.mp4, açıklamalar YUKLEME_PLANI.md) | HAZIR, YÜKLENMEDİ. 21 Ara onayı 23 Ara içindi, o gün geçti. Yeni gün önerisi 1 Oca, YAYIN ONAYI BEKLİYOR |
 
 ### Kontrol notu 11 Ara 2026 (14:00 UTC)
 - Kuyruk: TR 19 Ara'ya, EN 19 Ara'ya kadar dolu. Uyarı/telif sorunu yok.
@@ -109,3 +109,9 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 
 ## Fikirler
 Fikirler artık FIKIRLER.md dosyasında. Saatlik araştırma görevi oraya ONAY BEKLİYOR olarak ekler; kullanıcı sohbette onaylar; günlük görev SADECE ONAYLANDI olanları üretir ve yayınlar.
+
+### Hazırlık notu 25 Ara 2026 (cuma görevi "Kömür: 2 haftalık videoları hazırla")
+- Kullanıcı 24 Ara: fikir seçimi ve üretim onaysız; YouTube'da yayın/planlama kullanıcı onayıyla. Cuma görevinin kendi seçtiği fikirler ONAYLANDI yapılmaz, "HAZIR, YAYIN ONAYI BEKLİYOR" yazılır.
+- Cuma çalışması videoları üretti ama kaydedemedi (paylaşılan klasör ve push izni yoktu). Aynı gün görev oturumunda aynı senaryolarla yeniden üretildi ve buraya push edildi (TR+EN, 22 video): 26 evrim (#14), 27 sınav (#16), 28 ciğer (#9), 29 laf (#8) [onaylı günlerinde]; 30 dahi (#18), 31 çanta (#17), 1 Oca güneş (#6) [yeni gün onayı bekliyor]; 2-6 Oca kısalma (#7), gülme (#12), yarı (#15), kolay gelsin (#10), lag (#11) [yayın onayı bekliyor]. 7 Oca boş.
+- Yeni kahramanlar render_hero.py: bag, breath, crowd, evo, fly; fmt "alt". render_v2.build_audio'daki yavaş np.convolve aynı sonucu veren cumsum ile değiştirildi (ses 10x+ hızlı). 4 çekirdekte 22 video ~13 dk.
+- Zamanlanmış cuma görevi bulut oturumunda çalışır: repo o oturuma push yetkisiyle eklenmezse videolar kaybolur.
