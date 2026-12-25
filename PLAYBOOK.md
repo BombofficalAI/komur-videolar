@@ -80,7 +80,9 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | 20 Ara 08:50 / 16:50 | TR+EN | Her Milisaniyede 1 TL Kazansaydım? / What If I Earned $1 Every Millisecond? (v/para_*.mp4; TR 1PrSrtQwwBo, EN sHUw0_rmE74) | planlı (19 Ara) |
 | 21 Ara 08:50 / 16:50 | TR+EN | Her Alkışım 2 Kat Daha Gürültülü Olsaydı? / What If Every Clap Was 2x Louder? (v/alkis_*.mp4; TR YJUz-WR4oQY, EN LZDJjAu51OM) | planlı (19 Ara) |
 | 22 Ara 08:50 / 16:50 | TR+EN | Her Saniye %1 Daha Radyoaktif Olsaydım? / What If I Got 1% More Radioactive Every Second? (v/radyo_*.mp4; TR D3VzCJ4Gg-8, EN 9Z2bZRQNTUE) | planlı (19 Ara) |
-| 23 Ara → | TR+EN | Güneş Her Saniye 5 KM Yaklaşsaydı? / What If the Sun Got 3 Miles Closer Every Second? (v/gunes_*.mp4, açıklamalar YUKLEME_PLANI.md) | HAZIR, YÜKLENMEDİ. 21 Ara onayı 23 Ara içindi, o gün geçti. Yeni gün önerisi 1 Oca, YAYIN ONAYI BEKLİYOR |
+| 23 Ara → 1 Oca | TR+EN | Güneş Her Saniye 5 KM Yaklaşsaydı? / What If the Sun Got 3 Miles Closer Every Second? (v/gunes_*.mp4, açıklamalar YUKLEME_PLANI.md) | 1 Oca'ya planlandı (kullanıcı 25 Ara onayı; TR aL2rM42faQY, EN kTd_m41EECs) |
+| 26 Ara–4 Oca 08:50 / 16:50 | TR+EN | evrim 3D, sınav, ciğer, laf, dahi, çanta, güneş, kısalma, gülme, yarı (ID'ler YUKLEME_PLANI.md) | planlı (25 Ara 17-18 UTC zamanlanmış görev) |
+| 5–6 Oca | TR+EN | kolay gelsin (#10), lag (#11) | onaylı, HAZIR; günlük yükleme sınırı yüzünden yüklenmedi → sonraki çalışma |
 
 ### Kontrol notu 11 Ara 2026 (14:00 UTC)
 - Kuyruk: TR 19 Ara'ya, EN 19 Ara'ya kadar dolu. Uyarı/telif sorunu yok.
@@ -106,6 +108,14 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 - Studio: 20 Ara TR para Shorts'u yayında (ilk 1 sa 49 dk'da sadece 1 izlenme — önceki Shorts'lar ~1,2 B'ye çıkıyordu, sonraki çalışmada kontrol et); EN para 20 Ara 16:50, alkış 21 Ara, radyo 22 Ara iki kanalda planlı. Uyarı/kısıtlama yok.
 - İstatistik (28 gün, 18 Ara'ya kadar): TR 12,5 B izlenme, 84,7 saat, +21 abone (toplam 21), %58 önerilen; en iyi: Çay (1,4 B), Apartman (1,2 B), Kedi 2 kat (1,2 B). EN 3,4 B izlenme, 17,7 saat, +5 abone (toplam 7), %66 önerilen, %22 arama; en iyi: Ağaç (1,2 B), Beğeni (1,2 B). 'Günaydın' EN ilk 18 saatte 1,2 B, ort. izleme %43. TO Shorts ağırlıklı olduğu için gösterilmiyor.
 - Kuyruk 22 Ara'da bitiyor. Onaylı tek fikir #6 güneş: yeni `sun` kahramanıyla (render_hero.py draw_sun/draw_heat, episodes/gen_gunes.py) TR 62,9 sn + EN 73,9 sn render edildi, push edildi; 23-29 Ara kuralı yüzünden planlanmadı. Sonra onaylı fikir kalmıyor (#7-#18 ONAY BEKLİYOR).
+
+### Kontrol notu 25 Ara 2026 (16:42 UTC, zamanlanmış görev)
+- Kullanıcının 25 Ara 19:31 onayıyla 26 Ara–4 Oca iki kanala planlandı (20 Shorts, TR 08.50 / EN 16:50 GMT+3). Studio İçerik listesinde hepsi "Planlandı", doğru tarihte. Uyarı/telif yok.
+- **Günlük yükleme sınırı: kanal başına 10 video** (telefon doğrulaması yok). 11. yüklemede "Günlük yükleme sınırına ulaşıldı" çıkıyor; doğrulama kullanıcı işi. 5-6 Oca (kolay, lag) iki kanalda da sonraki çalışmada yüklenecek; kuyruk şu an 4 Oca'ya kadar dolu.
+- Not: "Video yayınlandı" başlıklı onay penceresi bazen planlı videoda da çıkıyor; asıl kontrol Studio listesindeki "Planlandı" durumu.
+- Yükleme ipucu: başlık kutusuna computer.type yerine execCommand('insertText') kullan; kutuda "\n" kalırsa "Yeni satırlara izin verilmez" hatası verir, metin düğümünden \n silinip input olayı gönderilince düzelir. Tarih: #datepicker-trigger tıkla, açılan input'u seç, "27 Ara 2026" yaz + Enter; saat input'u seç, "08:50" yaz + Enter. Saat dilimi varsayılan GMT+0300.
+- İstatistik (28 gün, 27 Kas–24 Ara): TR 15,1 B izlenme, 100,6 saat, +21 abone (toplam 21), %56 önerilen; en iyi: Çay (1,4 B), Günaydın (1,3 B), Apartman (1,2 B); radyo Shorts'u ilk 3,5 günde 1,2 B, ort. izleme %70. TR para Shorts'u hâlâ 20 izlenmede (diğerleri ~1,2 B). EN 6,4 B izlenme, 33,2 saat, +8 abone (toplam 8), %60 önerilen, %26 arama; en iyi: Günaydın, Ağaç, Beğeni (her biri 1,2 B); radyo EN 124 izlenme. TO Shorts ağırlıklı olduğu için gösterilmiyor.
+- Onay bekleyen fikir: 1 (#13 çay karıştırma). 7 Oca slotu boş (gelecek cuma görevi).
 
 ## Fikirler
 Fikirler artık FIKIRLER.md dosyasında. Saatlik araştırma görevi oraya ONAY BEKLİYOR olarak ekler; kullanıcı sohbette onaylar; günlük görev SADECE ONAYLANDI olanları üretir ve yayınlar.
