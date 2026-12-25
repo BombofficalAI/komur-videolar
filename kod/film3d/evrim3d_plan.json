@@ -1,0 +1,10 @@
+{"fps": 12, "res": [540, 960], "segments": [
+ {"dur": 6.28, "pose": "wave", "evo": 0, "shots": [["wide", 2.5], ["med", 99]]},
+ {"dur": 9.93, "pose": "hands_head", "evo": 1, "sleep": 1.0, "shots": [["med", 1.0], ["close", 3.0], ["low", 3.0], ["med", 99]]},
+ {"dur": 7.84, "pose": "point", "evo": 2, "sleep": 1.0, "shots": [["side", 1.0], ["close", 3.0], ["med", 99]]},
+ {"dur": 6.92, "pose": "hands_head", "evo": 3, "sleep": 1.0, "shots": [["med", 1.0], ["close", 2.8], ["low", 99]]},
+ {"dur": 8.27, "pose": "point", "evo": 4, "sleep": 1.0, "shots": [["side", 1.0], ["close", 3.2], ["med", 99]]},
+ {"dur": 7.16, "pose": "hands_head", "evo": 4, "sleep": 1.0, "shots": [["wide", 1.0], ["med", 3.0], ["side", 99]]},
+ {"dur": 7.78, "pose": "arms_up", "evo": 5, "sleep": 1.0, "shots": [["low", 1.0], ["close", 3.0], ["wide", 99]]},
+ {"dur": 6.49, "pose": "wave", "evo": 5, "shots": [["med", 99]]}
+]}

@@ -500,6 +500,10 @@ def render_frame(ctx, ep, segs, t):
     shake = (math.sin(lt * 90) * 7 * (1 - clamp(lt / 0.35))) if st else 0
     ctx.save()
     ctx.translate(W / 2 + shake, H / 2); ctx.scale(punch, punch); ctx.translate(-W / 2, -H / 2)
+    if ep.get("bg3d"):          # 3D kare dizisi (film3d/evrim3d.py): dünya + karakter görüntüden, yazılar üstte
+        draw_bg3d(ctx, ep, segs.index(seg), lt)
+        ctx.restore()
+        return _overlays(ctx, ep, segs, seg, lt, hf, e1, st)
     R.draw_world(ctx, cam, t)
     heat = draw_sun(ctx, hf, t) if ep["hero"] == "sun" else 0
     objs = ep["objects"]
@@ -613,6 +617,22 @@ def render_frame(ctx, ep, segs, t):
         if kpx < 40:
             arrow_label(ctx, HX, GY - kpx, "BEN" if ep["lang"] == "tr" else "ME", side=True)
     ctx.restore()
+    _overlays(ctx, ep, segs, seg, lt, hf, e1, st)
+
+_BG = {}
+def draw_bg3d(ctx, ep, k, lt):
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), ep["bg3d"]); fps = ep.get("bg3d_fps", 12)
+    i = int(lt * fps)
+    while i > 0 and not os.path.exists(os.path.join(d, f"s{k:02d}_{i:04d}.png")):
+        i -= 1
+    path = os.path.join(d, f"s{k:02d}_{i:04d}.png")
+    img = _BG.get(path)
+    if img is None:
+        _BG.clear(); img = _BG[path] = cairo.ImageSurface.create_from_png(path)
+    ctx.save(); ctx.scale(W / img.get_width(), H / img.get_height())
+    ctx.set_source_surface(img, 0, 0); ctx.get_source().set_filter(cairo.FILTER_BILINEAR); ctx.paint(); ctx.restore()
+
+def _overlays(ctx, ep, segs, seg, lt, hf, e1, st):
     n = len(ep["stages"])
     idx = seg["idx"]
     prog = clamp(0 if idx < 0 else (idx + (e1 if st else 1)) / n)
