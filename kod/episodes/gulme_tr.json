@@ -1,0 +1,163 @@
+{
+ "id": "gulme_tr",
+ "lang": "tr",
+ "title": "HER GÜLDÜĞÜMDE 1 YAŞ YAŞLANSAYDIM?",
+ "music": "music/holizna_make_funk.mp3",
+ "hero": "komur",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "SABAH",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 10,
+  "say": "On yaşındayım. Ama bugün her güldüğümde bir yaş yaşlanıyorum. Gülmemem lazım!",
+  "cap": "Her gülüş = 1 yaş!"
+ },
+ "stages": [
+  {
+   "value": 1.75,
+   "amount": 15,
+   "label": "KAHVALTI",
+   "short": "kahv.",
+   "pose": "hands_head",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Kahvaltıda dedem fıkra anlattı. Beş kez güldüm. On beş yaşındayım, sesim kalınlaştı!",
+   "cap": "5 gülüş: 15 yaş!"
+  },
+  {
+   "value": 1.75,
+   "amount": 32,
+   "label": "OKUL",
+   "short": "okul",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Okulda sınıfın soytarısı yine başladı. Otuz iki yaşındayım. Öğretmen beni veli sandı.",
+   "cap": "Okulda: 32 yaş!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "kömür neden sakallı"
+      ],
+      [
+       "burak_",
+       "kanka vergi mi ödüyorsun"
+      ],
+      [
+       "teyze_58",
+       "evladım evlen artık"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 48,
+   "label": "ÖĞLEN",
+   "short": "öğlen",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Öğle yemeğinde biri tepsisini düşürdü. Kırk sekiz yaşındayım. Belim ağrıyor.",
+   "cap": "Öğlen: 48 yaş!"
+  },
+  {
+   "value": 1.75,
+   "amount": 67,
+   "label": "AKŞAM",
+   "short": "akşam",
+   "pose": "point",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Akşam kedim kendi kuyruğunu kovaladı. Altmış yedi yaşındayım. Emekli oldum.",
+   "cap": "Akşam: 67 yaş. Emekli oldum!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "text": "Bir çocuk sabah okula gitti, akşam emekli olarak döndü.",
+     "likes": 24000,
+     "y": 330,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber"
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 95,
+   "label": "DİZİ SAATİ",
+   "short": "dizi",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Ailecek komedi dizisi izliyoruz. Doksan beş yaşındayım. Bilinen en uzun yaşayan insan yüz yirmi iki yaşına ulaşmıştı.",
+   "cap": "95 yaş. Rekor 122!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#KömürGülmesin",
+      "#SakınGüldürme",
+      "Komedi Yasağı",
+      "Dedemin Fıkraları"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 95,
+   "label": "SON SAHNE",
+   "short": "?",
+   "pose": "point",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Dizinin en komik sahnesi geliyor. Herkes bana bakıyor. Dudaklarımı ısırıyorum.",
+   "cap": "En komik sahne geliyor..."
+  }
+ ],
+ "end": {
+  "big": "GÜLERSEM?",
+  "sub": "Gece kaç yaşında olurum?",
+  "next_label": "ÖNCEKİ VİDEO:",
+  "next": "Telefonuma her baktığımda 1 cm kısalsaydım?",
+  "cta": "ABONE OL",
+  "say": "Peki gece yatarken kaç yaşında olurum? Tahminini yorumlara yaz, abone ol!",
+  "cap": "Gece kaç yaşında olurum? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 4.5,
+   "w": 6,
+   "h": 8,
+   "label": "Evimiz"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  }
+ ],
+ "hx": 540,
+ "base_value": 1.75,
+ "cam_min": 2.6,
+ "cam_k": 1.0,
+ "unit": {
+  "suf": " YAŞ"
+ },
+ "amount_lin": true
+}

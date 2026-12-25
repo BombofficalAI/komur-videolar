@@ -1,0 +1,171 @@
+{
+ "id": "sinav_tr",
+ "lang": "tr",
+ "title": "SINAVDAKİ HER YANLIŞIM GERÇEK OLSAYDI?",
+ "music": "music/bartmann_tick_tick_boom.mp3",
+ "hero": "komur",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "SINAV BAŞLADI",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 0,
+  "say": "Deneme sınavındayım. Ama bugün yanlış yazdığım her cevap gerçek oluyor!",
+  "cap": "Yanlış yazdığım her cevap gerçek oluyor!"
+ },
+ "stages": [
+  {
+   "value": 1.75,
+   "amount": 1,
+   "label": "1. YANLIŞ",
+   "short": "1",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Türkiye'nin başkenti İstanbul yazdım. Meclis vapura binip Boğaz'a taşındı!",
+   "cap": "Başkent: İstanbul. Meclis vapurla taşındı!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Haber",
+     "text": "Son dakika: TBMM vapurla İstanbul'a taşınıyor"
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 2,
+   "label": "2. YANLIŞ",
+   "short": "2",
+   "pose": "point",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Su elli derecede kaynar yazdım. Artık hiçbir evde çay düzgün demlenmiyor.",
+   "cap": "Su 50 derecede kaynıyor. Çaylar demlenmiyor!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "çayım neden su gibi"
+      ],
+      [
+       "burak_",
+       "annem çok sinirli"
+      ],
+      [
+       "teyze_58",
+       "kim yaptı bunu"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 3,
+   "label": "3. YANLIŞ",
+   "short": "3",
+   "pose": "hands_head",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Galata Kulesi üç metre yazdım. Kule bir anda küçüldü, turistler büyüteçle arıyor.",
+   "cap": "Kule 3 metreye indi!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Gezgin Ayşe",
+     "handle": "@gezginayse",
+     "text": "Galata Kulesi'nin önündeyim ama kuleyi bulamıyorum. Yerde minik bir şey var.",
+     "likes": 22000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 4,
+   "label": "4. YANLIŞ",
+   "short": "4",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Bir yılda on iki gün var yazdım. Yılbaşı her hafta geliyor, herkes yorgun.",
+   "cap": "1 yıl = 12 gün. Her hafta yılbaşı!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#YineYılbaşı",
+      "#SınavıDurdurun",
+      "Mini Kule",
+      "Demlenmeyen Çay"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 5,
+   "label": "5. YANLIŞ",
+   "short": "5",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Öğretmen kağıdımı almak için koşuyor. Sınıf panikte. Ama daha son soru kaldı.",
+   "cap": "Öğretmen kağıdı geri istiyor!"
+  },
+  {
+   "value": 1.75,
+   "amount": 6,
+   "label": "SON SORU",
+   "short": "?",
+   "pose": "point",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Son soru: Dünya'nın şekli nedir? Kalemim titriyor.",
+   "cap": "Son soru: Dünya'nın şekli nedir?"
+  }
+ ],
+ "end": {
+  "big": "NE YAZMALIYIM?",
+  "sub": "Sence ne yazmalıyım?",
+  "next_label": "ÖNCEKİ VİDEO:",
+  "next": "Her uyuduğumda 10.000 yıl evrimleşseydim?",
+  "cta": "ABONE OL",
+  "say": "Sence ne yazmalıyım? Cevabını yorumlara yaz, abone ol!",
+  "cap": "Sence ne yazmalıyım? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 4.5,
+   "w": 6,
+   "h": 8,
+   "label": "Evimiz"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  }
+ ],
+ "hx": 540,
+ "base_value": 1.75,
+ "cam_min": 2.6,
+ "cam_k": 1.0,
+ "unit": {
+  "suf": " YANLIŞ"
+ },
+ "amount_lin": true
+}

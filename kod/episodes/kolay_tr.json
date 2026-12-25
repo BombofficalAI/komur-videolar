@@ -1,0 +1,193 @@
+{
+ "id": "kolay_tr",
+ "lang": "tr",
+ "title": "HER \"KOLAY GELSİN\"DE 2 KAT YÜKSEĞE UÇSAYDIM?",
+ "music": "music/komiku_action_epic.mp3",
+ "hero": "fly",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "alt",
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 0.001,
+  "say": "Her kolay gelsin dediğimde havaya yükseliyorum. İlki bir santim, sonra her seferinde iki katı!",
+  "cap": "Her \"kolay gelsin\" = 2 kat yükseğe!"
+ },
+ "stages": [
+  {
+   "value": 1.76,
+   "amount": 0.01,
+   "label": "1. SÖZ",
+   "short": "1",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "Bakkala kolay gelsin dedim. Bir santim yükseldim. Kimse fark etmedi.",
+   "cap": "1. söz: 1 cm"
+  },
+  {
+   "value": 3.0300000000000002,
+   "amount": 1.28,
+   "label": "8. SÖZ",
+   "short": "8",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Otobüs şoförüne, simitçiye, kapıcıya... Sekizinci sözde bir metreyi geçtim.",
+   "cap": "8. söz: 1,28 m havadayım!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "kömür uçuyor mu"
+      ],
+      [
+       "burak_",
+       "kanka in aşağı"
+      ],
+      [
+       "teyze_58",
+       "evladım ne terbiyeli çocuk"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 83.67,
+   "amount": 81.92,
+   "label": "14. SÖZ",
+   "short": "14",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "İnşaattaki ustaya da söyledim. On dördüncü söz: seksen iki metre. Galata Kulesi'nin tepesini geçtim!",
+   "cap": "14. söz: Galata'nın üstünde!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "text": "Galata Kulesi'nin üstünde nazik bir çocuk süzülüyor.",
+     "likes": 19000,
+     "y": 330,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber"
+    }
+   ]
+  },
+  {
+   "value": 1312.47,
+   "amount": 1310.72,
+   "label": "18. SÖZ",
+   "short": "18",
+   "pose": "point",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Dilim alıştı, durduramıyorum. On sekizinci söz: bin üç yüz metre. Bulutların arasındayım.",
+   "cap": "18. söz: bulutlardayım!"
+  },
+  {
+   "value": 10487.51,
+   "amount": 10485.76,
+   "label": "21. SÖZ",
+   "short": "21",
+   "pose": "arms_up",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Pilota el salladım, kolay gelsin dedim. On kilometre yüksekteyim. Yolcu uçaklarıyla aynı yerde!",
+   "cap": "21. söz: uçaklarla aynı yükseklik!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#KolayGelsinÇocuk",
+      "#KömürİnAşağı",
+      "Uçan Çocuk",
+      "Nezaket Rekoru"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 83887.83,
+   "amount": 83886.08,
+   "label": "24. SÖZ",
+   "short": "24",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Yirmi dördüncü söz: seksen dört kilometre. Gökyüzü kararıyor. Dünya'nın kıvrımını görüyorum.",
+   "cap": "24. söz: 84 km!"
+  }
+ ],
+ "end": {
+  "big": "BİR KEZ DAHA DERSEM?",
+  "sub": "Sence nereye varırım?",
+  "next_label": "ÖNCEKİ VİDEO:",
+  "next": "Benim dışımda herkesin parası yarıya inseydi?",
+  "cta": "ABONE OL",
+  "say": "Peki bir kez daha kolay gelsin dersem nereye varırım? Yorumlara yaz, abone ol!",
+  "cap": "Bir kez daha dersem? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 9,
+   "w": 6,
+   "h": 8,
+   "label": "Ev (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 20,
+   "w": 12,
+   "h": 42,
+   "label": "14 katlı apartman"
+  },
+  {
+   "kind": "tower",
+   "x": 45,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1500,
+   "alt": 2100,
+   "w": 1700,
+   "minpx": 80
+  },
+  {
+   "kind": "plane",
+   "x": 3800,
+   "alt": 10600,
+   "w": 70,
+   "minpx": 70,
+   "label": "Yolcu uçağı (10-11 km)"
+  },
+  {
+   "kind": "line",
+   "alt": 100000,
+   "label": "Uzayın sınırı (100 km)"
+  }
+ ],
+ "hx": 540,
+ "base_value": 1.751,
+ "cam_min": 2.6,
+ "cam_k": 1.25
+}

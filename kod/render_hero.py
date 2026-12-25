@@ -298,6 +298,107 @@ def draw_heat(ctx, heat, t):
             ctx.line_to(x, y + 8 * math.sin(x / 60 + t * 5 + k))
         ctx.set_source_rgba(1, 0.9, 0.7, 0.18 * heat); ctx.set_line_width(4); ctx.stroke()
 
+def draw_bag(ctx, x, gy, h, t, s):
+    """Okul çantası (sırt çantası). h = çanta boyu px. Ağırlaştıkça zemine gömülür, çatlak çıkar."""
+    if h < 2:
+        return
+    w = h * 0.78
+    lw = max(1.2, min(5, 0.02 * w))
+    x0, top = x - w / 2, gy - h
+    if h > 60:      # zeminde çatlaklar
+        ctx.set_source_rgba(0.15, 0.1, 0.08, 0.8); ctx.set_line_width(max(2, 0.01 * w))
+        for k in range(6):
+            a = math.pi * (0.1 + 0.16 * k)
+            ctx.move_to(x + math.cos(a) * w * 0.45, gy + 4)
+            ctx.line_to(x + math.cos(a) * w * 0.8, gy + 10 + abs(math.sin(a)) * 40)
+        ctx.stroke()
+    rrect(ctx, x0, top, w, h, w * 0.22); stroke_fill(ctx, (0.18, 0.42, 0.78), lw, OL)
+    rrect(ctx, x0 + w * 0.15, top + h * 0.5, w * 0.7, h * 0.38, w * 0.1); stroke_fill(ctx, (0.13, 0.33, 0.64), lw, OL)
+    ctx.move_to(x0 + w * 0.2, top + h * 0.62); ctx.line_to(x0 + w * 0.8, top + h * 0.62)
+    ctx.set_source_rgb(0.95, 0.8, 0.2); ctx.set_line_width(max(1, 0.02 * w)); ctx.stroke()
+    ctx.move_to(x - w * 0.18, top + 2); ctx.curve_to(x - w * 0.18, top - h * 0.18, x + w * 0.18, top - h * 0.18, x + w * 0.18, top + 2)
+    ctx.set_source_rgb(*OL); ctx.set_line_width(max(3, 0.07 * w) + 2 * lw); ctx.stroke_preserve()
+    ctx.set_source_rgb(0.12, 0.28, 0.55); ctx.set_line_width(max(3, 0.07 * w)); ctx.stroke()
+    if h > 30:
+        for k in range(3):    # ağırlık titreşimi çizgileri
+            yy = top + h * (0.25 + 0.2 * k)
+            ph = math.sin(t * 9 + k)
+            ctx.move_to(x0 - 12 - 6 * ph, yy); ctx.line_to(x0 - 30 - 6 * ph, yy)
+            ctx.move_to(x0 + w + 12 + 6 * ph, yy); ctx.line_to(x0 + w + 30 + 6 * ph, yy)
+        ctx.set_source_rgba(1, 1, 1, 0.8); ctx.set_line_width(3); ctx.stroke()
+
+def draw_breath(ctx, x, cy, r, t):
+    """Tek nefeste doldurulan hava: açık mavi balon küre. r = yarıçap px."""
+    if r < 3:
+        return
+    pulse = 1 + 0.03 * math.sin(t * 3)
+    g = cairo.RadialGradient(x - r * 0.35, cy - r * 0.35, r * 0.05, x, cy, r * pulse)
+    g.add_color_stop_rgba(0, 0.95, 0.98, 1.0, 0.75)
+    g.add_color_stop_rgba(1, 0.45, 0.75, 1.0, 0.35)
+    ctx.arc(x, cy, r * pulse, 0, 2 * math.pi); ctx.set_source(g); ctx.fill_preserve()
+    ctx.set_source_rgba(1, 1, 1, 0.9); ctx.set_line_width(max(2, r * 0.02)); ctx.stroke()
+    for i in range(8):      # hava akımı çizgileri
+        a = t * 0.8 + i * 0.785
+        d = r * (0.35 + 0.25 * math.sin(t * 2 + i))
+        ctx.arc(x + math.cos(a) * d, cy + math.sin(a) * d, max(2, r * 0.03), a, a + 1.2)
+        ctx.set_source_rgba(1, 1, 1, 0.6); ctx.set_line_width(max(2, r * 0.012)); ctx.stroke()
+
+def draw_smart_person(ctx, x, gy, body, brain, t, expr):
+    """'Herkes'i temsil eden gri insan + kafasında büyüyen beyin. body/brain = px."""
+    if body < 3:
+        return
+    R.figure(ctx, x, gy, body, t + 1.3, "point", expr, cap=False, color=(0.35, 0.35, 0.42))
+    if brain <= 1:
+        return
+    bw = brain * 1.25
+    cx, cy = x, gy - body * 0.9 - brain / 2
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(bw / 2, brain / 2); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(max(2, 0.03 * bw)); ctx.stroke_preserve()
+    ctx.set_source_rgb(0.98, 0.62 + 0.04 * math.sin(t * 5), 0.74); ctx.fill()
+    if bw > 30:
+        ctx.set_source_rgb(0.85, 0.38, 0.52); ctx.set_line_width(max(1, 0.018 * bw)); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(cx, cy - brain * 0.48); ctx.line_to(cx, cy + brain * 0.45); ctx.stroke()
+        for i in range(8):
+            a = i / 8 * 2 * math.pi
+            px, py = cx + math.cos(a) * bw * 0.3, cy + math.sin(a) * brain * 0.3
+            ctx.move_to(px, py); ctx.curve_to(px + bw * 0.08, py - brain * 0.1, px + bw * 0.12, py + brain * 0.08, px + bw * 0.16 * math.cos(a + 1), py + brain * 0.16 * math.sin(a + 1))
+            ctx.stroke()
+    for i in range(4):
+        a = t * 1.5 + i * 1.57
+        ctx.arc(cx + math.cos(a) * bw * 0.6, cy + math.sin(a) * brain * 0.6, max(3, bw * 0.015), 0, 2 * math.pi)
+        ctx.set_source_rgba(1, 0.95, 0.4, 0.9); ctx.fill()
+
+def draw_evo(ctx, head, level, t):
+    """Evrim katmanları: 1 sivri kulak, 2 parlayan gözler, 3 solungaç, 4 üçüncü göz, 5 anten."""
+    if not head or level <= 0:
+        return
+    hx, hy, r = head
+    lw = max(1.5, r * 0.06)
+    if level >= 1:
+        for d in (-1, 1):
+            ctx.move_to(hx + d * r * 0.8, hy - r * 0.2); ctx.line_to(hx + d * r * 1.35, hy - r * 1.0); ctx.line_to(hx + d * r * 0.5, hy - r * 0.7); ctx.close_path()
+            stroke_fill(ctx, (0.12, 0.12, 0.14), lw, OL)
+    if level >= 2:
+        for d in (-1, 1):
+            g = cairo.RadialGradient(hx + d * r * 0.35, hy - r * 0.05, 0, hx + d * r * 0.35, hy - r * 0.05, r * 0.4)
+            g.add_color_stop_rgba(0, 0.6, 1, 0.9, 0.8); g.add_color_stop_rgba(1, 0.6, 1, 0.9, 0)
+            ctx.arc(hx + d * r * 0.35, hy - r * 0.05, r * 0.4, 0, 2 * math.pi); ctx.set_source(g); ctx.fill()
+    if level >= 3:
+        ctx.set_source_rgb(0.95, 0.45, 0.5); ctx.set_line_width(max(1.5, r * 0.05))
+        for d in (-1, 1):
+            for k in range(3):
+                ctx.move_to(hx + d * r * 0.55, hy + r * (0.35 + 0.15 * k)); ctx.line_to(hx + d * r * 0.85, hy + r * (0.3 + 0.15 * k))
+        ctx.stroke()
+    if level >= 4:
+        ctx.save(); ctx.translate(hx, hy - r * 0.55); ctx.scale(r * 0.16, r * 0.2); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+        stroke_fill(ctx, (1, 1, 1), lw, OL)
+        ctx.arc(hx, hy - r * 0.55, r * 0.08, 0, 2 * math.pi); ctx.set_source_rgb(0.4, 0.2, 0.8); ctx.fill()
+    if level >= 5:
+        for d in (-1, 1):
+            ctx.move_to(hx + d * r * 0.2, hy - r * 0.95); ctx.curve_to(hx + d * r * 0.3, hy - r * 1.6, hx + d * r * 0.7, hy - r * 1.7, hx + d * r * 0.8, hy - r * 1.9)
+            ctx.set_source_rgb(*OL); ctx.set_line_width(lw * 1.4); ctx.stroke()
+            ctx.arc(hx + d * r * 0.8, hy - r * 1.9, r * 0.12 * (1 + 0.2 * math.sin(t * 6)), 0, 2 * math.pi); ctx.set_source_rgb(0.5, 1, 0.5); ctx.fill()
+
 def big_num(n, lang):
     """Büyük sayıyı okunur yaz: 86,4 MİLYON / 86.4 MILLION."""
     names = [(1e18, "KENTİLYON", "QUINTILLION"), (1e15, "KATRİLYON", "QUADRILLION"), (1e12, "TRİLYON", "TRILLION"),
@@ -332,12 +433,12 @@ def build_timeline(ep, vo):
         segs.append(dict(kind="stage", dur=max(3.0, vd[i + 1] + 0.35 + 0.45), frm=prev, to=st["value"], label=st["label"], cap=st["cap"],
                          pose=st["pose"], expr=st["expr"], kexpr=st.get("kexpr", st["expr"]), idx=i, vstart=0.35, vdur=vd[i + 1],
                          floors=st.get("floors", 1), pfloors=segs[-1]["floors"], likes=st.get("likes", 0),
-                         amount=st.get("amount", 0), pamount=segs[-1]["amount"]))
+                         amount=st.get("amount", 0), pamount=segs[-1]["amount"], evo=st.get("evo", 0)))
         prev = st["value"]
     e = ep["end"]
     segs.append(dict(kind="end", dur=vd[-1] + 1.4, frm=prev, to=prev, label=ep["stages"][-1]["label"], cap=e["cap"], pose="wave",
                      expr=ep["stages"][-1]["expr"], kexpr="happy", idx=len(ep["stages"]) - 1, vstart=0.2, vdur=vd[-1],
-                     floors=segs[-1]["floors"], amount=segs[-1]["amount"], pamount=segs[-1]["amount"]))
+                     floors=segs[-1]["floors"], amount=segs[-1]["amount"], pamount=segs[-1]["amount"], evo=segs[-1].get("evo", 0)))
     t = 0
     for sg in segs:
         sg["t0"] = t; t += sg["dur"]
@@ -364,6 +465,18 @@ def fmt_value(ep, v, seg, e1):
         u = ep.get("unit", {})
         pre, suf = u.get("pre", ""), u.get("suf", "")
         return pre + big_num(a, lang) + suf
+    if f == "alt":      # yükseklik (metre) -> TR cm/m/km, EN ft/mi
+        a0, a1 = seg.get("pamount", 0), seg.get("amount", 0)
+        a = math.exp(math.log(max(a0, 1e-4)) + (math.log(max(a1, 1e-4)) - math.log(max(a0, 1e-4))) * e1)
+        if lang == "tr":
+            return R.fmt_len(a)
+        ft = a * 3.28084
+        if ft < 1:
+            return f"{ft * 12:.1f} IN" if ft * 12 < 10 else f"{ft * 12:.0f} IN"
+        if ft < 5280:
+            return f"{ft:,.0f} FT"
+        mi = ft / 5280
+        return f"{mi:,.1f} MILES"
     if f == "floors":
         fl = seg.get("pfloors", seg["floors"]) + (seg["floors"] - seg.get("pfloors", seg["floors"])) * e1
         fl = int(round(fl))
@@ -453,6 +566,44 @@ def render_frame(ctx, ep, segs, t):
             L.figure3(ctx, HX, GY, kpx, t, seg["pose"], seg["kexpr"])
         if kpx < 40:
             arrow_label(ctx, HX, GY - max(kpx, 2), "BEN" if ep["lang"] == "tr" else "ME")
+    elif hero == "bag":
+        kx = cam.X(ep.get("komur_x", -0.6))
+        bpx = hf * s
+        draw_bag(ctx, HX, GY + min(bpx * 0.04, 30), bpx, t, s)
+        if kpx >= 3:
+            L.figure3(ctx, kx, GY, kpx, t, seg["pose"], seg["kexpr"])
+            if kpx < 40 and kx > 20:
+                arrow_label(ctx, kx, GY - kpx, "BEN" if ep["lang"] == "tr" else "ME")
+    elif hero == "breath":
+        kx = cam.X(ep.get("komur_x", -0.5))
+        r = hf * s
+        cy = GY - max(r, kpx * 0.85)
+        draw_breath(ctx, HX, cy, r, t)
+        if kpx >= 3:
+            L.figure3(ctx, kx, GY, kpx, t, seg["pose"], seg["kexpr"])
+            if kpx < 40:
+                arrow_label(ctx, kx, GY - kpx, "BEN" if ep["lang"] == "tr" else "ME")
+    elif hero == "crowd":
+        kx = cam.X(ep.get("komur_x", 0.8))
+        body = 1.75 * s
+        draw_smart_person(ctx, HX, GY, body, max(0, hf - 1.75) * s, t, seg["expr"])
+        if kpx >= 3:
+            L.figure3(ctx, kx, GY, kpx, t, seg["pose"], seg["kexpr"])
+            if kpx < 40:
+                arrow_label(ctx, kx, GY - kpx, "BEN" if ep["lang"] == "tr" else "ME")
+    elif hero == "fly":
+        alt = max(0.0, hf - 1.75)
+        fy = cam.Y(alt)
+        if alt > 0.05 and kpx > 6:      # uçuş izi
+            ctx.move_to(HX, GY); ctx.line_to(HX, fy)
+            ctx.set_dash([10, 12]); ctx.set_source_rgba(1, 1, 1, 0.7); ctx.set_line_width(4); ctx.stroke(); ctx.set_dash([])
+        if kpx >= 3:
+            L.figure3(ctx, HX, fy, kpx, t, seg["pose"], seg["kexpr"])
+        if kpx < 40:
+            arrow_label(ctx, HX, fy - max(kpx, 2), "BEN" if ep["lang"] == "tr" else "ME")
+    elif hero == "evo":
+        head = L.figure3(ctx, HX, GY, kpx, t, seg["pose"], seg["kexpr"])
+        draw_evo(ctx, head, seg.get("evo", 0), t)
     elif hero == "sun":
         draw_heat(ctx, heat, t)
         kx = cam.X(ep.get("komur_x", 1.6))

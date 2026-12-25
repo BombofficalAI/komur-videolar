@@ -1,0 +1,170 @@
+{
+ "id": "lag_en",
+ "lang": "en",
+ "title": "WHAT IF EVERYONE ELSE LAGGED 1 MORE SECOND EVERY DAY?",
+ "music": "music/holizna_tension_in_the_air.mp3",
+ "hero": "komur",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "START",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 0,
+  "say": "Starting today, everyone else lags one more second behind every day. I'm the only one in real time!",
+  "cap": "Everyone lags 1 more second daily!"
+ },
+ "stages": [
+  {
+   "value": 1.75,
+   "amount": 1,
+   "label": "DAY 1",
+   "short": "1",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Day one: I see every goal one second before everyone else. I cheered too early and everyone stared.",
+   "cap": "Day 1: 1 second ahead!"
+  },
+  {
+   "value": 1.75,
+   "amount": 5,
+   "label": "DAY 5",
+   "short": "5",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "Day five: I'm always first in the lunch line. Everyone shows up five seconds later.",
+   "cap": "Day 5: 5 seconds!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "emma.y",
+       "how is inky always first"
+      ],
+      [
+       "noah_",
+       "bro is he hacking"
+      ],
+      [
+       "aunt.linda",
+       "that boy is so fast"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 20,
+   "label": "DAY 20",
+   "short": "20",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Day twenty: when I ask a question, the answer comes twenty seconds later. Conversations are so weird.",
+   "cap": "Day 20: 20 seconds of lag!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Messages",
+     "text": "Mom: typing... typing... typing..."
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 60,
+   "label": "DAY 60",
+   "short": "60",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Day sixty: a full minute. Cars in traffic look like they're barely moving.",
+   "cap": "Day 60: 1 minute!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "text": "People say one kid always laughs at jokes before they're even told.",
+     "likes": 17000,
+     "y": 330,
+     "user": "Local News",
+     "handle": "@localnews"
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 180,
+   "label": "DAY 180",
+   "short": "180",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Day one hundred eighty: three minutes. The whole city feels like a slow motion movie.",
+   "cap": "Day 180: 3 minutes!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#InkyIsAhead",
+      "#EveryoneLags",
+      "Slow Motion",
+      "Lag Record"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 365,
+   "label": "1 YEAR",
+   "short": "1y",
+   "pose": "point",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "One year: over six minutes. When I talk, nobody answers in time. It feels like I'm alone on the street.",
+   "cap": "1 year: 365 seconds!"
+  }
+ ],
+ "end": {
+  "big": "AND IN 10 YEARS?",
+  "sub": "Will I be alone in the world?",
+  "next_label": "PREVIOUS SHORT:",
+  "next": "What if every \"thank you\" made me float 2x higher?",
+  "cta": "SUBSCRIBE",
+  "say": "So in ten years, will I be all alone in the world? Tell me in the comments, and subscribe!",
+  "cap": "Will I be alone? Comment below!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 4.5,
+   "w": 6,
+   "h": 8,
+   "label": "Our house"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  }
+ ],
+ "hx": 540,
+ "base_value": 1.75,
+ "cam_min": 2.6,
+ "cam_k": 1.0,
+ "unit": {
+  "suf": " SEC"
+ }
+}

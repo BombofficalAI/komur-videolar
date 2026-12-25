@@ -1,0 +1,171 @@
+{
+ "id": "dahi_tr",
+ "lang": "tr",
+ "title": "BENİM DIŞIMDA HERKES HER GÜN 2 KAT ZEKİLEŞSEYDİ?",
+ "music": "music/holizna_tension_in_the_air.mp3",
+ "hero": "crowd",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 100,
+  "say": "Bugünden itibaren benim dışımda herkesin zekâsı her gün iki katına çıkıyor. Ben olduğum gibi kalıyorum.",
+  "cap": "Herkes her gün 2 kat zeki. Ben hariç!"
+ },
+ "stages": [
+  {
+   "value": 1.8900000000000001,
+   "amount": 200,
+   "label": "1. GÜN",
+   "short": "1",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Birinci gün: sınıf matematik sınavını beş dakikada bitirdi. Ben daha adımı yazıyorum.",
+   "cap": "1. gün: sınav 5 dakikada bitti!"
+  },
+  {
+   "value": 2.17,
+   "amount": 800,
+   "label": "3. GÜN",
+   "short": "3",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Üçüncü gün: simitçi tezgâhına formül çiziyor. Bana para üstünü ışık hızıyla hesaplıyor.",
+   "cap": "3. gün: simitçi formül çiziyor!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "kuantum çok basit aslında"
+      ],
+      [
+       "burak_",
+       "kömür neden anlamıyor"
+      ],
+      [
+       "teyze_58",
+       "örgüyle robot yaptım"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 2.73,
+   "amount": 12800,
+   "label": "7. GÜN",
+   "short": "7",
+   "pose": "hands_head",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Yedinci gün: anneannem örgü şişleriyle robot yaptı. Robot bile benden zeki.",
+   "cap": "7. gün: anneannem robot yaptı!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Aile Grubu",
+     "text": "Anneanne: Robotumuz bulaşıkları yıkadı ve bir roman yazdı"
+    }
+   ]
+  },
+  {
+   "value": 3.43,
+   "amount": 409600,
+   "label": "12. GÜN",
+   "short": "12",
+   "pose": "point",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "On ikinci gün: apartman yöneticisi Boğaz'a uçan bir köprü kurdu. Ben hâlâ asansörün düğmesini arıyorum.",
+   "cap": "12. gün: uçan köprü kuruldu!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber",
+     "text": "Şehirde trafik bitti. Herkes ışınlanmayı öğrendi.",
+     "likes": 23000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 4.550000000000001,
+   "amount": 104857600,
+   "label": "20. GÜN",
+   "short": "20",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Yirminci gün: kimse benim dilimi anlamıyor. Herkes sayılarla konuşuyor. Dünyada normal kalan tek kişi benim.",
+   "cap": "20. gün: tek normal kişi benim!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#SonNormalİnsan",
+      "#KömürüKoruyalım",
+      "Işınlanma",
+      "IQ Bir Milyon"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 5.25,
+   "amount": 3355443200,
+   "label": "25. GÜN",
+   "short": "25",
+   "pose": "point",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Yirmi beşinci gün: kapıma dahiler geldi. Benimle ne yapacaklarını tartışıyorlar.",
+   "cap": "25. gün: dahiler kapıda!"
+  }
+ ],
+ "end": {
+  "big": "PEKİ 30. GÜN?",
+  "sub": "Dünya bana ne yapacak?",
+  "next_label": "ÖNCEKİ VİDEO:",
+  "next": "Her laf sokulduğunda 100 TL kazansaydım?",
+  "cta": "ABONE OL",
+  "say": "Peki otuzuncu gün dünya bana ne yapacak? Tahminini yorumlara yaz, abone ol!",
+  "cap": "Dünya bana ne yapacak? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 4.5,
+   "w": 6,
+   "h": 8,
+   "label": "Evimiz"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  }
+ ],
+ "hx": 430,
+ "base_value": 1.75,
+ "cam_min": 2.6,
+ "cam_k": 1.15,
+ "komur_x": 1.1,
+ "unit": {
+  "pre": "IQ "
+ }
+}

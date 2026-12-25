@@ -1,0 +1,171 @@
+{
+ "id": "dahi_en",
+ "lang": "en",
+ "title": "WHAT IF EVERYONE GOT 2X SMARTER EVERY DAY EXCEPT ME?",
+ "music": "music/holizna_tension_in_the_air.mp3",
+ "hero": "crowd",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "START",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 100,
+  "say": "Starting today, everyone's intelligence doubles every day. Everyone except me.",
+  "cap": "Everyone doubles every day. Except me!"
+ },
+ "stages": [
+  {
+   "value": 1.8900000000000001,
+   "amount": 200,
+   "label": "DAY 1",
+   "short": "1",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Day one: my whole class finished the math test in five minutes. I'm still writing my name.",
+   "cap": "Day 1: test done in 5 minutes!"
+  },
+  {
+   "value": 2.17,
+   "amount": 800,
+   "label": "DAY 3",
+   "short": "3",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Day three: the hot dog guy is writing equations on his cart. He calculates my change faster than I can blink.",
+   "cap": "Day 3: the hot dog guy does physics!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "emma.y",
+       "quantum physics is actually easy"
+      ],
+      [
+       "noah_",
+       "why doesn't inky get it"
+      ],
+      [
+       "aunt.linda",
+       "i knitted a robot"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 2.73,
+   "amount": 12800,
+   "label": "DAY 7",
+   "short": "7",
+   "pose": "hands_head",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Day seven: my grandma built a robot out of knitting needles. Even the robot is smarter than me.",
+   "cap": "Day 7: grandma built a robot!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Family Chat",
+     "text": "Grandma: our robot did the dishes and wrote a novel"
+    }
+   ]
+  },
+  {
+   "value": 3.43,
+   "amount": 409600,
+   "label": "DAY 12",
+   "short": "12",
+   "pose": "point",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Day twelve: our building manager built a flying bridge across town. I'm still looking for the elevator button.",
+   "cap": "Day 12: a flying bridge!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Local News",
+     "handle": "@localnews",
+     "text": "Traffic is over. Everyone in town learned how to teleport.",
+     "likes": 23000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 4.550000000000001,
+   "amount": 104857600,
+   "label": "DAY 20",
+   "short": "20",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Day twenty: nobody understands me anymore. Everyone talks in numbers. I'm the only normal person left on Earth.",
+   "cap": "Day 20: I'm the only normal one left!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#LastNormalHuman",
+      "#ProtectInky",
+      "Teleporting",
+      "IQ 100 Million"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 5.25,
+   "amount": 3355443200,
+   "label": "DAY 25",
+   "short": "25",
+   "pose": "point",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Day twenty five: a group of geniuses showed up at my door. They're arguing about what to do with me.",
+   "cap": "Day 25: the geniuses are at my door!"
+  }
+ ],
+ "end": {
+  "big": "AND DAY 30?",
+  "sub": "What will the world do with me?",
+  "next_label": "PREVIOUS SHORT:",
+  "next": "What if I got $100 every time someone insulted me?",
+  "cta": "SUBSCRIBE",
+  "say": "So on day thirty, what will the world do with me? Tell me in the comments, and subscribe!",
+  "cap": "What will the world do with me? Comment below!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 4.5,
+   "w": 6,
+   "h": 8,
+   "label": "Our house"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  }
+ ],
+ "hx": 430,
+ "base_value": 1.75,
+ "cam_min": 2.6,
+ "cam_k": 1.15,
+ "komur_x": 1.1,
+ "unit": {
+  "pre": "IQ "
+ }
+}

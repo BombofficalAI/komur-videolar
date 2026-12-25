@@ -1,0 +1,176 @@
+{
+ "id": "evrim_tr",
+ "lang": "tr",
+ "title": "HER UYUDUĞUMDA 10.000 YIL EVRİMLEŞSEYDİM?",
+ "music": "music/komiku_tension.mp3",
+ "hero": "evo",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 0,
+  "say": "Her uyuduğumda vücudum on bin yıl evrimleşiyor. Kısa bir şekerleme bile sayılıyor!",
+  "cap": "Her uyku = 10.000 yıl evrim!"
+ },
+ "stages": [
+  {
+   "value": 1.75,
+   "amount": 10000.0,
+   "label": "1. UYKU",
+   "short": "1",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Dolmuşta uyuyakaldım. Uyandığımda kulaklarım sivrilmişti. Göbekli Tepe yapılalı da aşağı yukarı bu kadar zaman geçti!",
+   "cap": "1. uyku: 10.000 yıl. Kulaklarım sivrildi!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "kulakların ne oldu"
+      ],
+      [
+       "burak_",
+       "elf mi oldun"
+      ],
+      [
+       "teyze_58",
+       "oğlum şapka tak"
+      ]
+     ]
+    }
+   ],
+   "evo": 1
+  },
+  {
+   "value": 1.75,
+   "amount": 30000.0,
+   "label": "3. UYKU",
+   "short": "3",
+   "pose": "point",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Öğle uykusundan sonra karanlıkta kedi gibi görebiliyorum. Elektrik kesildi, bir tek ben rahatım.",
+   "cap": "3. uyku: 30.000 yıl. Gece görüşü!",
+   "evo": 2
+  },
+  {
+   "value": 1.75,
+   "amount": 50000.0,
+   "label": "5. UYKU",
+   "short": "5",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Derste kestirdim. Boynumda solungaç çıktı! Artık havuzda dakikalarca su altında kalabiliyorum.",
+   "cap": "5. uyku: 50.000 yıl. Solungaç çıktı!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Okul",
+     "text": "Öğretmeniniz velinizle acilen görüşmek istiyor"
+    }
+   ],
+   "evo": 3
+  },
+  {
+   "value": 1.75,
+   "amount": 100000.0,
+   "label": "10. UYKU",
+   "short": "10",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Akşam dizi izlerken uyuyakaldım. Alnımda üçüncü bir göz açıldı. Anneannem beni tanıyamadı.",
+   "cap": "10. uyku: 100.000 yıl. Üçüncü göz!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber",
+     "text": "Mahallemizde üç gözlü, solungaçlı bir çocuk görüldü. Bilim insanları yolda.",
+     "likes": 19000,
+     "y": 330
+    }
+   ],
+   "evo": 4
+  },
+  {
+   "value": 1.75,
+   "amount": 200000.0,
+   "label": "20. UYKU",
+   "short": "20",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Yirminci uyku: iki yüz bin yıl. Bilim insanları beni uyutmamak için bütün gece kahve içiriyor.",
+   "cap": "20. uyku: 200.000 yıl. Uyumam yasak!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#KömürUyumasın",
+      "#EvrimÇocuk",
+      "Üçüncü Göz",
+      "Kahve Stoku"
+     ]
+    }
+   ],
+   "evo": 4
+  },
+  {
+   "value": 1.75,
+   "amount": 300000.0,
+   "label": "30. UYKU",
+   "short": "30",
+   "pose": "arms_up",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Otuzuncu uyku: üç yüz bin yıl. Bu, insan türünün bilinen bütün geçmişi kadar! Antenlerim bile çıktı.",
+   "cap": "30. uyku: 300.000 yıl. İnsanlığın bütün tarihi kadar!",
+   "evo": 5
+  }
+ ],
+ "end": {
+  "big": "PEKİ BU GECE UYURSAM?",
+  "sub": "Sabah ne olarak uyanırım?",
+  "next_label": "ÖNCEKİ VİDEO:",
+  "next": "Her saniye %1 daha radyoaktif olsaydım?",
+  "cta": "ABONE OL",
+  "say": "Peki bu gece yatağa girersem sabah ne olarak uyanırım? Tahminini yorumlara yaz, abone ol!",
+  "cap": "Sabah ne olarak uyanırım? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 4.5,
+   "w": 6,
+   "h": 8,
+   "label": "Evimiz"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  }
+ ],
+ "hx": 540,
+ "base_value": 1.75,
+ "cam_min": 2.6,
+ "cam_k": 1.0,
+ "unit": {
+  "suf": " YIL"
+ }
+}

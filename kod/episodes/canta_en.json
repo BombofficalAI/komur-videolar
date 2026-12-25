@@ -1,0 +1,192 @@
+{
+ "id": "canta_en",
+ "lang": "en",
+ "title": "WHAT IF MY BACKPACK GOT 2X HEAVIER EVERY DAY?",
+ "music": "music/bartmann_tick_tick_boom.mp3",
+ "hero": "bag",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "DAY 1",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 6.613859999999999,
+  "say": "My backpack weighs about seven pounds. But it gets twice as heavy every day, and I still have to carry it!",
+  "cap": "My backpack: 7 lb. Doubling every day!"
+ },
+ "stages": [
+  {
+   "value": 0.9,
+   "amount": 52.91087999999999,
+   "label": "DAY 4",
+   "short": "4",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Day four: fifty three pounds. The bus driver groans every time he sees me.",
+   "cap": "Day 4: 53 lb!"
+  },
+  {
+   "value": 1.7999999999999998,
+   "amount": 423.28703999999993,
+   "label": "DAY 7",
+   "short": "7",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Day seven: four hundred twenty pounds. The stairs creak with every step.",
+   "cap": "Day 7: 423 lb. The stairs are creaking!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "emma.y",
+       "what is in there"
+      ],
+      [
+       "noah_",
+       "bro are you carrying bricks"
+      ],
+      [
+       "aunt.linda",
+       "sweetie your back"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 3.5999999999999996,
+   "amount": 3386.2963199999995,
+   "label": "DAY 10",
+   "short": "10",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Day ten: over three thousand pounds. As heavy as a car! I'm leaving deep tracks across the schoolyard.",
+   "cap": "Day 10: 3,386 lb. As heavy as a car!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "School",
+     "text": "New holes have appeared in the schoolyard. Students, please be careful."
+    }
+   ]
+  },
+  {
+   "value": 7.199999999999999,
+   "amount": 27090.370559999996,
+   "label": "DAY 13",
+   "short": "13",
+   "pose": "point",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Day thirteen: twelve tons. Like two elephants! When I got on the city bus, the whole bus tipped over.",
+   "cap": "Day 13: 12 tons. Like two elephants!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Local News",
+     "handle": "@localnews",
+     "text": "City buses stopped running because of one student's backpack.",
+     "likes": 20000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 18.142863118486172,
+   "amount": 433445.92895999993,
+   "label": "DAY 17",
+   "short": "17",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Day seventeen: almost two hundred tons. Like a giant blue whale! They won't let me cross the bridge.",
+   "cap": "Day 17: 216 tons. Like a blue whale!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#BackpackBan",
+      "#InkyCantCross",
+      "Bridge Closed",
+      "Too Much Homework"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 72.57145247394467,
+   "amount": 27740539.453439996,
+   "label": "DAY 23",
+   "short": "23",
+   "pose": "point",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Day twenty three: almost fourteen thousand tons. Heavier than the whole Eiffel Tower! And I still haven't opened the zipper.",
+   "cap": "Day 23: heavier than the Eiffel Tower!"
+  }
+ ],
+ "end": {
+  "big": "AND DAY 30?",
+  "sub": "What's inside the backpack?",
+  "next_label": "PREVIOUS SHORT:",
+  "next": "What if everyone got 2x smarter except me?",
+  "cta": "SUBSCRIBE",
+  "say": "So what happens on day thirty? And what do you think is inside? Tell me in the comments, and subscribe!",
+  "cap": "What's inside? Comment below!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 9,
+   "w": 6,
+   "h": 8,
+   "label": "House"
+  },
+  {
+   "kind": "building",
+   "x": 20,
+   "w": 12,
+   "h": 42,
+   "label": "Apartment building"
+  },
+  {
+   "kind": "skyscraper",
+   "x": 60,
+   "w": 40,
+   "h": 150,
+   "label": "Office tower"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1500,
+   "alt": 2100,
+   "w": 1700,
+   "minpx": 80
+  }
+ ],
+ "hx": 600,
+ "base_value": 0.45,
+ "cam_min": 2.6,
+ "cam_k": 1.6,
+ "komur_x": -0.6,
+ "unit": {
+  "suf": " LB"
+ }
+}

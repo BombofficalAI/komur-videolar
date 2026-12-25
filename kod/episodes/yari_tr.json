@@ -1,0 +1,177 @@
+{
+ "id": "yari_tr",
+ "lang": "tr",
+ "title": "BENİM DIŞIMDA HERKESİN PARASI HER GÜN YARIYA İNSEYDİ?",
+ "music": "music/holizna_make_funk.mp3",
+ "hero": "money",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 100,
+  "say": "Harçlığım yüz lira ve hep öyle kalıyor. Ama benim dışımda herkesin parası her gün yarıya iniyor!",
+  "cap": "Harçlığım sabit, herkesinki her gün yarıya!"
+ },
+ "stages": [
+  {
+   "value": 0.0001,
+   "amount": 200,
+   "label": "1. GÜN",
+   "short": "1",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "Birinci gün: yüz liram iki yüz lira gibi. Bakkal bana veresiye defterini açtı.",
+   "cap": "1. gün: harçlığım 2 kat değerli!"
+  },
+  {
+   "value": 0.0016,
+   "amount": 3200,
+   "label": "5. GÜN",
+   "short": "5",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Beşinci gün: harçlığım üç bin iki yüz lira değerinde. Komşu teyze benden borç istedi.",
+   "cap": "5. gün: 32 kat değerli!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "teyze_58",
+       "evladım 5 lira versene"
+      ],
+      [
+       "selin.k",
+       "kömür bize simit al"
+      ],
+      [
+       "burak_",
+       "kanka bankacı mı oldun"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 0.0512,
+   "amount": 102400,
+   "label": "10. GÜN",
+   "short": "10",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Onuncu gün: yüz bin lira değerinde. Simitçi bütün tezgâhı bana sattı.",
+   "cap": "10. gün: 1.024 kat değerli!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Banka",
+     "text": "Müdürümüz sizinle tanışmak için sabırsızlanıyor"
+    }
+   ]
+  },
+  {
+   "value": 1.6384,
+   "amount": 3276800,
+   "label": "15. GÜN",
+   "short": "15",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "On beşinci gün: üç milyon lira değerinde. Bütün apartmanı satın aldım. Yönetici benim artık.",
+   "cap": "15. gün: apartmanı aldım!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "text": "Mahallenin en zengini artık harçlıkla geçinen bir çocuk.",
+     "likes": 22000,
+     "y": 330,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber"
+    }
+   ]
+  },
+  {
+   "value": 52.4288,
+   "amount": 104857600,
+   "label": "20. GÜN",
+   "short": "20",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Yirminci gün: yüz milyon lira değerinde. Ama dükkânlar kapanıyor. Kimse bir şey satamıyor.",
+   "cap": "20. gün: dükkânlar kapanıyor!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#TersEnflasyon",
+      "#KömürHerYeriAldı",
+      "Dükkânlar Kapalı",
+      "Veresiye Defteri"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1677.7216,
+   "amount": 3355443200,
+   "label": "25. GÜN",
+   "short": "25",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Yirmi beşinci gün: üç milyar lira değerinde. Ama elimde hâlâ aynı yüz liralık banknot var.",
+   "cap": "25. gün: 33 milyon kat değerli!"
+  }
+ ],
+ "end": {
+  "big": "PEKİ 30. GÜN?",
+  "sub": "En zengin mi olurum, yoksa...?",
+  "next_label": "ÖNCEKİ VİDEO:",
+  "next": "Her güldüğümde 1 yaş yaşlansaydım?",
+  "cta": "ABONE OL",
+  "say": "Peki otuzuncu gün dünyanın en zengini mi olurum, yoksa kimse bana bir şey satamaz mı? Yorumlara yaz, abone ol!",
+  "cap": "Sence ne olur? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 4.5,
+   "w": 6,
+   "h": 8,
+   "label": "Evimiz"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  }
+ ],
+ "hx": 470,
+ "base_value": 5e-05,
+ "cam_min": 2.2,
+ "cam_k": 1.15,
+ "komur_x": 0.55,
+ "unit": {
+  "suf": " TL"
+ },
+ "note_col": [
+  0.74,
+  0.5,
+  0.8
+ ],
+ "sym": "₺"
+}

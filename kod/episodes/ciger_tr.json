@@ -1,0 +1,192 @@
+{
+ "id": "ciger_tr",
+ "lang": "tr",
+ "title": "CİĞERLERİM HER GÜN 2 KAT BÜYÜSEYDİ?",
+ "music": "music/komiku_action_epic.mp3",
+ "hero": "breath",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "1. GÜN",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 6,
+  "say": "Bir yetişkinin ciğerleri yaklaşık altı litre hava alır. Benimkiler her gün iki katına çıkıyor!",
+  "cap": "Ciğerlerim: 6 litre. Her gün 2 katı!"
+ },
+ "stages": [
+  {
+   "value": 0.28404961692299774,
+   "amount": 96,
+   "label": "5. GÜN",
+   "short": "5",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Beşinci gün: doksan altı litre. Doğum günündeki bütün balonları tek nefeste şişirdim.",
+   "cap": "5. gün: 96 litre. Balonlar tek nefeste!"
+  },
+  {
+   "value": 0.9018013214294613,
+   "amount": 3072,
+   "label": "10. GÜN",
+   "short": "10",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Onuncu gün: üç bin litre. Derin nefes alınca sınıftaki kağıtlar bana doğru uçuyor.",
+   "cap": "10. gün: 3.072 litre!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "defterim nereye gitti"
+      ],
+      [
+       "burak_",
+       "kanka nefes alma"
+      ],
+      [
+       "teyze_58",
+       "perdeler uçtu"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 2.8630407326068785,
+   "amount": 98304,
+   "label": "15. GÜN",
+   "short": "15",
+   "pose": "arms_up",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "On beşinci gün: doksan sekiz bin litre. Tek nefesle bir saat su altında kalıyorum.",
+   "cap": "15. gün: 98.304 litre!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Dalış Kulübü",
+     "text": "Sizi takımımıza almak istiyoruz!"
+    }
+   ]
+  },
+  {
+   "value": 9.089587741535926,
+   "amount": 3145728,
+   "label": "20. GÜN",
+   "short": "20",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Yirminci gün: üç milyon litre. Tek nefesim bir olimpik yüzme havuzundan büyük!",
+   "cap": "20. gün: Olimpik havuzdan büyük!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber",
+     "text": "Bir çocuk her nefes aldığında sokaktaki ağaçlar eğiliyor.",
+     "likes": 17000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 18.17917548307185,
+   "amount": 25165824,
+   "label": "23. GÜN",
+   "short": "23",
+   "pose": "point",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Yirmi üçüncü gün: on olimpik havuz dolusu hava. Ben nefes alınca bütün mahallede rüzgâr çıkıyor.",
+   "cap": "23. gün: 10 olimpik havuz!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#NefesimiTut",
+      "#KömürRüzgarı",
+      "Uçan Şemsiyeler",
+      "Ciğer Rekoru"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 36.3583509661437,
+   "amount": 201326592,
+   "label": "26. GÜN",
+   "short": "26",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Yirmi altıncı gün: iki yüz bin metreküp. Dev Hindenburg zeplininin içindeki bütün gaz kadar!",
+   "cap": "26. gün: Hindenburg zeplini kadar!"
+  }
+ ],
+ "end": {
+  "big": "PEKİ 30. GÜN?",
+  "sub": "Sence ne olur?",
+  "next_label": "ÖNCEKİ VİDEO:",
+  "next": "Sınavdaki her yanlışım gerçek olsaydı?",
+  "cta": "ABONE OL",
+  "say": "Peki otuzuncu gün ne olur? Tahminini yorumlara yaz, abone ol!",
+  "cap": "30. gün ne olur? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 9,
+   "w": 6,
+   "h": 8,
+   "label": "Ev (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 20,
+   "w": 12,
+   "h": 42,
+   "label": "14 katlı apartman"
+  },
+  {
+   "kind": "tower",
+   "x": 45,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1500,
+   "alt": 2100,
+   "w": 1700,
+   "minpx": 80
+  }
+ ],
+ "hx": 560,
+ "base_value": 0.11272516517868268,
+ "cam_min": 2.6,
+ "cam_k": 2.4,
+ "komur_x": -0.6,
+ "unit": {
+  "suf": " LİTRE"
+ }
+}

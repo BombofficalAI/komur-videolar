@@ -1,0 +1,192 @@
+{
+ "id": "canta_tr",
+ "lang": "tr",
+ "title": "OKUL ÇANTAM HER GÜN 2 KAT AĞIRLAŞSAYDI?",
+ "music": "music/bartmann_tick_tick_boom.mp3",
+ "hero": "bag",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "1. GÜN",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 3,
+  "say": "Okul çantam üç kilo. Ama her gün iki kat ağırlaşıyor, ve onu taşımak zorundayım!",
+  "cap": "Çantam 3 kg. Her gün 2 katı!"
+ },
+ "stages": [
+  {
+   "value": 0.9,
+   "amount": 24,
+   "label": "4. GÜN",
+   "short": "4",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Dördüncü gün: yirmi dört kilo. Servis şoförü çantayı görünce homurdanmaya başladı.",
+   "cap": "4. gün: 24 kg!"
+  },
+  {
+   "value": 1.7999999999999998,
+   "amount": 192,
+   "label": "7. GÜN",
+   "short": "7",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Yedinci gün: yüz doksan iki kilo. Merdivenler her adımda gıcırdıyor.",
+   "cap": "7. gün: 192 kg. Merdivenler gıcırdıyor!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "içinde ne var"
+      ],
+      [
+       "burak_",
+       "kanka tuğla mı taşıyorsun"
+      ],
+      [
+       "teyze_58",
+       "oğlum belin"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 3.5999999999999996,
+   "amount": 1536,
+   "label": "10. GÜN",
+   "short": "10",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Onuncu gün: bin beş yüz kilo. Bir otomobil kadar! Okul bahçesinde derin izler bırakıyorum.",
+   "cap": "10. gün: 1.536 kg. Bir araba kadar!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Okul",
+     "text": "Okul bahçesinde yeni çukurlar oluştu. Öğrenciler dikkatli olsun."
+    }
+   ]
+  },
+  {
+   "value": 7.199999999999999,
+   "amount": 12288,
+   "label": "13. GÜN",
+   "short": "13",
+   "pose": "point",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "On üçüncü gün: on iki ton. İki fil kadar! Metrobüse binince bütün araç eğildi.",
+   "cap": "13. gün: 12 ton. İki fil kadar!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber",
+     "text": "Bir öğrenci yüzünden metrobüs seferleri durdu.",
+     "likes": 20000,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "value": 18.142863118486172,
+   "amount": 196608,
+   "label": "17. GÜN",
+   "short": "17",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "On yedinci gün: yüz doksan altı ton. Dev bir mavi balina kadar! Köprüden geçmeme izin vermiyorlar.",
+   "cap": "17. gün: 197 ton. Mavi balina kadar!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#ÇantaYasağı",
+      "#KömürGeçemez",
+      "Köprü Kapandı",
+      "Ödev Ağırlığı"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 72.57145247394467,
+   "amount": 12582912,
+   "label": "23. GÜN",
+   "short": "23",
+   "pose": "point",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Yirmi üçüncü gün: on iki bin ton. Eyfel Kulesi'nden bile ağır! Ve hâlâ fermuarı açmadım.",
+   "cap": "23. gün: Eyfel Kulesi'nden ağır!"
+  }
+ ],
+ "end": {
+  "big": "PEKİ 30. GÜN?",
+  "sub": "Çantanın içinde ne var?",
+  "next_label": "ÖNCEKİ VİDEO:",
+  "next": "Benim dışımda herkes 2 kat zekileşseydi?",
+  "cta": "ABONE OL",
+  "say": "Peki otuzuncu gün ne olacak? Ve sence çantanın içinde ne var? Yorumlara yaz, abone ol!",
+  "cap": "Çantanın içinde ne var? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 9,
+   "w": 6,
+   "h": 8,
+   "label": "Ev (8 m)"
+  },
+  {
+   "kind": "building",
+   "x": 20,
+   "w": 12,
+   "h": 42,
+   "label": "14 katlı apartman"
+  },
+  {
+   "kind": "tower",
+   "x": 45,
+   "w": 17,
+   "h": 67,
+   "label": "Galata Kulesi (67 m)"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  },
+  {
+   "kind": "cloud",
+   "x": 1500,
+   "alt": 2100,
+   "w": 1700,
+   "minpx": 80
+  }
+ ],
+ "hx": 600,
+ "base_value": 0.45,
+ "cam_min": 2.6,
+ "cam_k": 1.6,
+ "komur_x": -0.6,
+ "unit": {
+  "suf": " KG"
+ }
+}

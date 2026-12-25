@@ -1,0 +1,159 @@
+{
+ "id": "kisal_tr",
+ "lang": "tr",
+ "title": "TELEFONUMA HER BAKTIĞIMDA 1 CM KISALSAYDIM?",
+ "music": "music/holizna_tension_in_the_air.mp3",
+ "hero": "komur",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "SABAH",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 175,
+  "say": "Boyum bir metre yetmiş beş. Ama telefonuma her baktığımda bir santim kısalıyorum!",
+  "cap": "Her bakış = 1 cm kısalma!"
+ },
+ "stages": [
+  {
+   "value": 1.74,
+   "amount": 174,
+   "label": "ALARM",
+   "short": "1",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Alarm çaldı, telefona baktım. Bir santim gitti bile.",
+   "cap": "1. bakış: -1 cm"
+  },
+  {
+   "value": 1.55,
+   "amount": 155,
+   "label": "OKUL YOLU",
+   "short": "20",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Okul yoluna kadar yirmi kez baktım. Metroda tutunma demirine yetişemiyorum.",
+   "cap": "20 bakış: -20 cm",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Bildirim",
+     "text": "Yeni bir hikâyeniz var! Yeni bir mesajınız var! Yeni bir..."
+    }
+   ]
+  },
+  {
+   "value": 1.15,
+   "amount": 115,
+   "label": "ÖĞLE ARASI",
+   "short": "60",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Öğleye kadar altmış bakış. Sınıfta beni sıranın arkasında göremiyorlar.",
+   "cap": "60 bakış: boyum 115 cm",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "kömür nerede"
+      ],
+      [
+       "burak_",
+       "sıranın altında kanka"
+      ],
+      [
+       "teyze_58",
+       "oğlum bırak o telefonu"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 0.75,
+   "amount": 75,
+   "label": "İKİNDİ",
+   "short": "100",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Yüz bakış. Mutfak tezgâhına artık yetişemiyorum.",
+   "cap": "100 bakış: tezgâha yetişemiyorum!"
+  },
+  {
+   "value": 0.34999999999999987,
+   "amount": 35,
+   "label": "AKŞAM",
+   "short": "140",
+   "pose": "point",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Akşam yemeğinde bile baktım. Sandalyeye çıkmak için tırmanmam gerekiyor.",
+   "cap": "Boyum 35 cm!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "text": "Bir çocuk sokakta telefonuyla birlikte küçülüyor. Görenler şaşkın.",
+     "likes": 18000,
+     "y": 330,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber"
+    }
+   ]
+  },
+  {
+   "value": 0.1499999999999999,
+   "amount": 15,
+   "label": "YATMADAN",
+   "short": "160",
+   "pose": "hands_head",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Yatağa girdim. Telefonum titredi. Bir bildirim daha geldi.",
+   "cap": "Kalan boyum: 15 cm"
+  }
+ ],
+ "end": {
+  "big": "BAKAYIM MI?",
+  "sub": "Sen günde kaç kez bakıyorsun?",
+  "next_label": "ÖNCEKİ VİDEO:",
+  "next": "Güneş her saniye 5 km yaklaşsaydı?",
+  "cta": "ABONE OL",
+  "say": "Bakayım mı? Peki sen telefonuna günde kaç kez bakıyorsun? Yorumlara yaz, abone ol!",
+  "cap": "Sen günde kaç kez bakıyorsun? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 4.5,
+   "w": 6,
+   "h": 8,
+   "label": "Evimiz"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  }
+ ],
+ "hx": 540,
+ "base_value": 1.75,
+ "cam_min": 2.6,
+ "cam_k": 1.0,
+ "unit": {
+  "suf": " CM"
+ },
+ "amount_lin": true
+}

@@ -311,7 +311,8 @@ def build_audio(ep, segs, dur, voices, path, root):
     # müziği seslendirme altında kıs (ducking)
     env = np.abs(vo)
     k = int(0.25 * SR)
-    env = np.convolve(env, np.ones(k) / k, mode="same")
+    c = np.concatenate([[0.0], np.cumsum(np.pad(env, (k // 2, k - 1 - k // 2)))])
+    env = (c[k:] - c[:-k]) / k          # = np.convolve(env, ones(k)/k, "same"), hızlı
     duck = 1 - 0.65 * clamp_arr(env / 0.04)
     music_gain = 0.36 * duck
     out = mus * music_gain[:, None] + sfx + (vo * 1.0)[:, None]

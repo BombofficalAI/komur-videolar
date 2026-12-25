@@ -1,0 +1,170 @@
+{
+ "id": "lag_tr",
+ "lang": "tr",
+ "title": "BENİM DIŞIMDA HERKES HER GÜN 1 SANİYE GERİDEN GELSEYDİ?",
+ "music": "music/holizna_tension_in_the_air.mp3",
+ "hero": "komur",
+ "voice": 0,
+ "speed": 1.3,
+ "fmt": "amount",
+ "hook": {
+  "label": "BAŞLANGIÇ",
+  "pose": "wave",
+  "expr": "happy",
+  "amount": 0,
+  "say": "Bugünden itibaren benim dışımda herkes her gün bir saniye daha geriden geliyor. Ben gerçek zamandayım!",
+  "cap": "Herkes her gün 1 sn daha geride!"
+ },
+ "stages": [
+  {
+   "value": 1.75,
+   "amount": 1,
+   "label": "1. GÜN",
+   "short": "1",
+   "pose": "arms_up",
+   "expr": "laugh",
+   "kexpr": "laugh",
+   "say": "Birinci gün: maçta golü herkesten bir saniye önce görüyorum. Erken sevindim, herkes bana bakıyor.",
+   "cap": "1. gün: 1 saniye önden!"
+  },
+  {
+   "value": 1.75,
+   "amount": 5,
+   "label": "5. GÜN",
+   "short": "5",
+   "pose": "point",
+   "expr": "happy",
+   "kexpr": "happy",
+   "say": "Beşinci gün: kantinde sıra hep benim. Herkes beş saniye sonra yetişiyor.",
+   "cap": "5. gün: 5 saniye!",
+   "social": [
+    {
+     "type": "comment",
+     "t0": 0.2,
+     "gap": 0.8,
+     "msgs": [
+      [
+       "selin.k",
+       "kömür nasıl hep önde"
+      ],
+      [
+       "burak_",
+       "kanka hile mi"
+      ],
+      [
+       "teyze_58",
+       "bu çocuk çok hızlı"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 20,
+   "label": "20. GÜN",
+   "short": "20",
+   "pose": "hands_head",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Yirminci gün: bir soru sorunca cevap yirmi saniye sonra geliyor. Sohbetler çok tuhaf.",
+   "cap": "20. gün: 20 saniye gecikme!",
+   "social": [
+    {
+     "type": "notif",
+     "t0": 0.4,
+     "app": "Mesajlar",
+     "text": "Annem: yazıyor... yazıyor... yazıyor..."
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 60,
+   "label": "60. GÜN",
+   "short": "60",
+   "pose": "point",
+   "expr": "surprised",
+   "kexpr": "surprised",
+   "say": "Altmışıncı gün: tam bir dakika. Trafikte arabalar neredeyse kımıldamıyor gibi.",
+   "cap": "60. gün: 1 dakika!",
+   "social": [
+    {
+     "type": "tweet",
+     "t0": 0.4,
+     "text": "Herkes bir çocuğun kendilerinden önce güldüğünü söylüyor.",
+     "likes": 17000,
+     "y": 330,
+     "user": "Mahalle Haberleri",
+     "handle": "@mahallehaber"
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 180,
+   "label": "180. GÜN",
+   "short": "180",
+   "pose": "hands_head",
+   "expr": "worried",
+   "kexpr": "worried",
+   "say": "Yüz sekseninci gün: üç dakika. Şehir bana yavaş çekim bir film gibi geliyor.",
+   "cap": "180. gün: 3 dakika!",
+   "social": [
+    {
+     "type": "trend",
+     "t0": 0.3,
+     "items": [
+      "#KömürÖnde",
+      "#HerkesLag",
+      "Yavaş Çekim",
+      "Gecikme Rekoru"
+     ]
+    }
+   ]
+  },
+  {
+   "value": 1.75,
+   "amount": 365,
+   "label": "1 YIL",
+   "short": "1yıl",
+   "pose": "point",
+   "expr": "scared",
+   "kexpr": "scared",
+   "say": "Bir yıl: altı dakikayı geçti. Konuşunca kimse cevap vermiyor. Sokakta sanki tek başımayım.",
+   "cap": "1 yıl: 365 saniye!"
+  }
+ ],
+ "end": {
+  "big": "PEKİ 10 YIL SONRA?",
+  "sub": "Dünyada yalnız mı kalırım?",
+  "next_label": "ÖNCEKİ VİDEO:",
+  "next": "Her \"kolay gelsin\"de 2 kat yükseğe uçsaydım?",
+  "cta": "ABONE OL",
+  "say": "Peki on yıl sonra dünyada yalnız mı kalırım? Yorumlara yaz, abone ol!",
+  "cap": "Yalnız mı kalırım? Yorumlara yaz!"
+ },
+ "objects": [
+  {
+   "kind": "house",
+   "x": 4.5,
+   "w": 6,
+   "h": 8,
+   "label": "Evimiz"
+  },
+  {
+   "kind": "cloud",
+   "x": -900,
+   "alt": 1500,
+   "w": 1300,
+   "minpx": 70
+  }
+ ],
+ "hx": 540,
+ "base_value": 1.75,
+ "cam_min": 2.6,
+ "cam_k": 1.0,
+ "unit": {
+  "suf": " SN"
+ }
+}
