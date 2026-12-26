@@ -82,7 +82,8 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | 22 Ara 08:50 / 16:50 | TR+EN | Her Saniye %1 Daha Radyoaktif Olsaydım? / What If I Got 1% More Radioactive Every Second? (v/radyo_*.mp4; TR D3VzCJ4Gg-8, EN 9Z2bZRQNTUE) | planlı (19 Ara) |
 | 23 Ara → 1 Oca | TR+EN | Güneş Her Saniye 5 KM Yaklaşsaydı? / What If the Sun Got 3 Miles Closer Every Second? (v/gunes_*.mp4, açıklamalar YUKLEME_PLANI.md) | 1 Oca'ya planlandı (kullanıcı 25 Ara onayı; TR aL2rM42faQY, EN kTd_m41EECs) |
 | 26 Ara–4 Oca 08:50 / 16:50 | TR+EN | evrim 3D, sınav, ciğer, laf, dahi, çanta, güneş, kısalma, gülme, yarı (ID'ler YUKLEME_PLANI.md) | planlı (25 Ara 17-18 UTC zamanlanmış görev) |
-| 5–6 Oca | TR+EN | kolay gelsin (#10), lag (#11) | onaylı, HAZIR; günlük yükleme sınırı yüzünden yüklenmedi → sonraki çalışma |
+| 5–6 Oca 08:50 / 16:50 | TR+EN | kolay gelsin (#10: TR lOqwykLTHvE, EN noObfPD_wxk), lag (#11: TR Y1MJ5Swu0r0, EN U8tdj042EFk) | planlı (26 Ara 19:20–19:40 UTC zamanlanmış görev) |
+| 7 Oca | TR+EN | - | BOŞ: onaylı fikir yok (#13 onay bekliyor) |
 
 ### Kontrol notu 11 Ara 2026 (14:00 UTC)
 - Kuyruk: TR 19 Ara'ya, EN 19 Ara'ya kadar dolu. Uyarı/telif sorunu yok.
@@ -122,6 +123,13 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 - 5 Oca kolay (TR) yüklemesi denendi: "Günlük yükleme sınırına ulaşıldı" (önceki 10 yükleme ~2 saat önceydi, sınır 24 saatte açılıyor). Yarım yükleme listede kalmadı. EN'de de aynı saatte 10 yükleme yapıldığı için denenmedi. kolay + lag (5-6 Oca) iki kanalda 26 Ara 18 UTC sonrası ilk çalışmada yüklenecek.
 - 7 günlük pencere (25 Ara–1 Oca) dolu; yeni bölüm gerekmedi. Onaylı ama yüklenmemiş: #10, #11. Onay bekleyen: #13.
 - İstatistik değişmedi (veri 24 Ara'ya kadar): TR 15,1 B izlenme, 100,6 saat, +21 abone (toplam 21); radyo Shorts'u 1,2 B, ort. izleme %70. EN 6,4 B izlenme, 33,2 saat, +8 abone (toplam 8); radyo EN 124 izlenme, %44. TO Shorts ağırlıklı olduğu için gösterilmiyor.
+
+### Kontrol notu 26 Ara 2026 (19:20 UTC, zamanlanmış görev)
+- kolay (#10, 5 Oca) ve lag (#11, 6 Oca) iki kanala yüklendi ve planlandı (TR 08:50, EN 16:50, GMT+0300). Günlük sınır sorun çıkarmadı. İki kanalda 26 Ara–6 Oca hepsi "Planlandı"; uyarı/telif yok. TR'de eski bir kedi taslağı duruyor (dokunulmadı).
+- Kuyruk 6 Oca'ya kadar dolu (7 günlük pencere 2 Oca'ya kadar). 7 Oca boş: onaylı fikir kalmadı.
+- 3D evrim (26 Ara): TR ilk 13,5 saatte 1,2 B izlenme, ort. izleme %43 (2D Shorts'lar gibi ~1,2 B'ye çıkıyor); EN ilk 5,5 saatte 10 izlenme, %16. 3D/2D kararı için 28 Ara'da karşılaştır.
+- İstatistik (28 gün, 28 Kas–25 Ara): TR 15,5 B izlenme, 102,0 saat, +22 abone (toplam 22), %56 önerilen; en iyi: Çay (1,4 B), Günaydın (1,3 B), Apartman (1,2 B); 48 saatte 1.273. EN 6,4 B izlenme, 33,2 saat, +8 abone (toplam 8), %60 önerilen, %26 arama; en iyi: Günaydın, Ağaç, Beğeni (1,2 B'er); 48 saatte 18. TO Shorts ağırlıklı olduğu için gösterilmiyor.
+- Yükleme ipucu: başlık/açıklama execCommand('insertText') + satırlar için insertLineBreak; "çocuklara özel değil" = tp-yt-paper-radio-button[name=VIDEO_MADE_FOR_KIDS_NOT_MFK]; İleri = ytcp-uploads-dialog #next-button (hepsi shadow DOM taramasıyla). EN'de hashtag öneri listesi açık kalırsa Planlayın kutusu ~20 px aşağı kayar; tarih/saat kutusunun yerini ekran görüntüsüyle kontrol et. Planlanan videonun ID'si: dialog içindeki a[href*="youtube.com/shorts"].
 
 ## Fikirler
 Fikirler artık FIKIRLER.md dosyasında. Saatlik araştırma görevi oraya ONAY BEKLİYOR olarak ekler; kullanıcı sohbette onaylar; günlük görev SADECE ONAYLANDI olanları üretir ve yayınlar.
