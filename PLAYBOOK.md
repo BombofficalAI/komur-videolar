@@ -131,6 +131,11 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 - İstatistik (28 gün, 28 Kas–25 Ara): TR 15,5 B izlenme, 102,0 saat, +22 abone (toplam 22), %56 önerilen; en iyi: Çay (1,4 B), Günaydın (1,3 B), Apartman (1,2 B); 48 saatte 1.273. EN 6,4 B izlenme, 33,2 saat, +8 abone (toplam 8), %60 önerilen, %26 arama; en iyi: Günaydın, Ağaç, Beğeni (1,2 B'er); 48 saatte 18. TO Shorts ağırlıklı olduğu için gösterilmiyor.
 - Yükleme ipucu: başlık/açıklama execCommand('insertText') + satırlar için insertLineBreak; "çocuklara özel değil" = tp-yt-paper-radio-button[name=VIDEO_MADE_FOR_KIDS_NOT_MFK]; İleri = ytcp-uploads-dialog #next-button (hepsi shadow DOM taramasıyla). EN'de hashtag öneri listesi açık kalırsa Planlayın kutusu ~20 px aşağı kayar; tarih/saat kutusunun yerini ekran görüntüsüyle kontrol et. Planlanan videonun ID'si: dialog içindeki a[href*="youtube.com/shorts"].
 
+### Kontrol notu 30 Ara 2026 (17:30 UTC, zamanlanmış görev)
+- Studio: iki kanalda 31 Ara–6 Oca 7'şer Shorts "Planlandı", doğru tarihte; 26-30 Ara yayında. Uyarı/kısıtlama yok. TR'de eski kedi taslağı duruyor (dokunulmadı).
+- 7 günlük pencere (30 Ara–6 Oca) dolu; yeni bölüm üretilmedi. ONAYLANDI fikir yok: #19-#32 "SEÇİLDİ, yayın onayı alınmadı" (videoları repoda yok). 7 Oca ve sonrası boş, kullanıcı onayı gerekiyor.
+- İstatistik (28 gün, 2-29 Ara): TR 20,2 B izlenme, 120,5 saat, +27 abone (toplam 27), 48 saatte 2.348, %55 önerilen; en iyi: Çay (1,4 B), Günaydın (1,3 B), Alkış (1,2 B). Yeni Shorts'lar da ~1,1-1,3 B'de duruyor (evrim 1.273, sınav 1.143, ciğer 1.277, laf 1.101, dahi ilk 11,5 sa 1.103, ort. izleme %51). EN 6,9 B izlenme, 34,4 saat, +8 abone (toplam 8), 48 saatte 370, %56 önerilen, %30 arama; laf EN 259, dahi EN ilk 3,5 sa 87 (%56), ciğer 104, sınav 55, evrim 3D 29. TO Shorts ağırlıklı olduğu için gösterilmiyor.
+
 ## Fikirler
 Fikirler artık FIKIRLER.md dosyasında. Saatlik araştırma görevi oraya ONAY BEKLİYOR olarak ekler; kullanıcı sohbette onaylar; günlük görev SADECE ONAYLANDI olanları üretir ve yayınlar.
 
