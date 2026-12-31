@@ -14,7 +14,7 @@ def _yukle():
         m = s.OfflineTtsSupertonicModelConfig(duration_predictor=D + "duration_predictor.int8.onnx", text_encoder=D + "text_encoder.int8.onnx",
             vector_estimator=D + "vector_estimator.int8.onnx", vocoder=D + "vocoder.int8.onnx", tts_json=D + "tts.json",
             unicode_indexer=D + "unicode_indexer.bin", voice_style=D + "voice.bin")
-        _t = s.OfflineTts(s.OfflineTtsConfig(model=s.OfflineTtsModelConfig(supertonic=m, num_threads=4, provider="cpu")))
+        _t = s.OfflineTts(s.OfflineTtsConfig(model=s.OfflineTtsModelConfig(supertonic=m, num_threads=int(os.environ.get("TH", 4)), provider="cpu")))
     return _t
 
 def speak(text, sid=None, hiz=None, adim=24):

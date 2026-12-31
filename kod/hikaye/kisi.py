@@ -60,9 +60,9 @@ def poz_al(ad, t, yon=1):
     elif ad == "kavus": g(L=(.07, .585), R=(-.07, .56), dl=1, dr=-1)
     elif ad == "cek": u = SIN(t * 5) * .04; g(L=(.17 + u, .58), R=(.23 + u, .62), e=-.2 - u, a=(-.16, 0), b=(.13, 0), k=.39)
     elif ad == "it": g(L=(.22, .64), R=(.25, .7), e=.2, a=(-.18, 0), b=(.08, 0), k=.4)
-    elif ad == "otur": g(k=.24, bl=.66, a=(-.12, 0), b=(.12, 0), L=(-.115, .3), R=(.115, .3))
-    elif ad == "yatak": g(k=.2, a=(.36, .13), b=(.4, .13), L=(-.12, .3), R=(.14, .3))
-    elif ad == "comel": g(k=.22, bl=.62, a=(-.13, 0), b=(.12, 0), L=(-.02, .22), R=(.18, .18), e=.2)
+    elif ad == "otur": g(alcak=1, k=.24, bl=.66, a=(-.12, 0), b=(.12, 0), L=(-.115, .3), R=(.115, .3))
+    elif ad == "yatak": g(alcak=1, k=.2, a=(.34, .15), b=(.38, .15), L=(-.13, .24), R=(.15, .25))
+    elif ad == "comel": g(alcak=1, k=.24, bl=.86, a=(-.13, 0), b=(.12, 0), L=(.02, .2), R=(.24, .16), e=.22)
     elif ad == "zipla": u = abs(SIN(t * 5.5)); g(a=(-.1, u * .14), b=(.1, u * .14), k=.42 + u * .15, L=(-.22, .95 + u * .13), R=(.22, .95 + u * .13), dl=-1, dr=1)
     elif ad == "uc": g(L=(-.26, .8 + .03 * SIN(t * 5)), R=(.26, .8 - .03 * SIN(t * 5)), a=(-.14, .03 + .03 * SIN(t * 6)), b=(.14, .03 - .03 * SIN(t * 6)), dl=-1, dr=1)
     elif ad == "dus": g(L=(-.24, 1.0 + .03 * SIN(t * 15)), R=(.24, 1.0 - .03 * SIN(t * 15)), a=(-.16, .1 + .03 * SIN(t * 13)), b=(.16, .1 - .03 * SIN(t * 13)), dl=-1, dr=1)
@@ -75,7 +75,7 @@ def poz_al(ad, t, yon=1):
 
 def karistir(p, q, u):
     m = lambda a, b: tuple(i + (j - i) * u for i, j in zip(a, b)) if isinstance(a, tuple) else a + (b - a) * u
-    return {k: (q[k] if k in ("dl", "dr") else m(p[k], q[k])) for k in p}
+    return {k: (q[k] if k in ("dl", "dr", "alcak") or k not in p else m(p[k], q[k])) for k in q}
 
 def _uzuv(c, pts, w, col, ol, hale):
     c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
@@ -94,7 +94,7 @@ def kisi(c, x, gy, h, t, poz="dur", yuz="normal", tip="komur", yon=1, bak=(0, 0)
     if don: c.translate(0, -.5 * h); c.rotate(don); c.translate(0, .5 * h)
     if ayna: c.scale(-1, 1)
     kx, ky = 0, P["k"]; e = P["e"]; up = lambda px, py: (px * COS(e) + (py - ky) * SIN(e), ky + (py - ky) * COS(e) - px * SIN(e))
-    X = lambda p: (p[0] * h, -p[1] * h); omuz_y = .72
+    X = lambda p: (p[0] * h, -p[1] * h); dk = (ky - .43) if P.get("alcak") else 0; omuz_y = .72 + dk
     # bacaklar
     for s_, ay in ((-1, P["a"]), (1, P["b"])):
         kal = (s_ * .036, ky); diz, ay2 = _ik(kal, (ay[0], ay[1] + .045), .197 * bl, .197 * bl, s_ if poz not in ("yuru", "kos") else yon)
@@ -128,7 +128,7 @@ def kisi(c, x, gy, h, t, poz="dur", yuz="normal", tip="komur", yon=1, bak=(0, 0)
         c.move_to(*X(up(-.01, .73))); c.line_to(*X(up(.01, .73))); c.line_to(*X(up(.017, .56))); c.line_to(*X(up(0, .53))); c.line_to(*X(up(-.017, .56))); c.close_path(); c.set_source_rgb(*T["kravat"]); c.fill()
     c.restore()
     # baş
-    r = .125 * h / (1 if K else 1.06); bx, by = X(up(P["bas"][0], .875 + P["bas"][1])); by += SIN(t * 2.2) * .002 * h; bak_ = (yon * .1 + bak[0] * .16, -bak[1] * .16)
+    r = .125 * h / (1 if K else 1.06); bx, by = X(up(P["bas"][0], .875 + dk + P["bas"][1])); by += SIN(t * 2.2) * .002 * h; bak_ = (yon * .1 + bak[0] * .16, -bak[1] * .16)
     c.save(); c.translate(bx, by); c.rotate(e * .5)
     if not K:
         c.rectangle(-.032 * h, r * .6, .064 * h, r * .7); c.set_source_rgb(*T["ten"]); c.fill()
