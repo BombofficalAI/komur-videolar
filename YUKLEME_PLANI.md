@@ -86,6 +86,7 @@ Açıklamalar (her birinde "Önceki video" linki: 26 Ara için radyo videosu, so
 ## 7-20 Ocak 2027 partisi (yeni çizgi: 3D mekân + 2D karakter, 14 özgün hikâye)
 **DURUM: HAZIR, YAYIN ONAYI BEKLİYOR.** Kullanıcı listeye evet demeden hiçbiri yüklenmez. Hepsi dikey Shorts, günde bir: TR 08:50, EN 16:50 (GMT+3). Başlıklarda hashtag yok (40 karakterin altında tutuldu), hashtagler açıklamada. Galata Kulesi hiçbir yerde yok. Türkçe ses Ses 2.
 7 Oca'nın "önceki video" linki 6 Oca lag videosu (TR Y1MJ5Swu0r0 / EN U8tdj042EFk), sonrakiler bir önceki günün videosu.
+**Yükleme sırası (kanal başına günde en çok 10):** 1. gün TR kolay (5 Oca takası) + 7-15 Oca, EN 7-16 Oca. 2. gün TR 16-20 Oca, EN 17-20 Oca. Yalnız kullanıcı onayından sonra.
 
 | Tarih | Dosya (v/) | TR başlık | EN başlık | Süre TR/EN (sn) | Durum |
 |---|---|---|---|---|---|

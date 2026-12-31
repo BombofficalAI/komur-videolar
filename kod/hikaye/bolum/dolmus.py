@@ -19,7 +19,9 @@ def s4b(g):
     for i in range(4):
         X = x - 390 + i * 260; c.save(); E.yuvar(c, X - 105, y - 500, 210, 210, 20); c.set_source_rgb(.72, .88, .95); c.fill_preserve(); c.clip(); g.k(px=(X, y + 30, 470), tip=tp[i], poz="tek", yuz="normal"); c.restore(); E.yuvar(c, X - 105, y - 500, 210, 210, 20); c.set_source_rgb(*E.KOYU); c.set_line_width(9); c.stroke()
     u = min(3, g.t / g.T * 3.4); pr(g, x - 390 + u * 260, y - 330 - 50 * abs(SIN(u * PI)), 150, SIN(g.t * 8) * .2)
-SEH = lambda g: g.L([("ANKARA", 250, 1130), ("TAHRAN", 520, 1010), ("PEKİN", 850, 800)], [("CHICAGO", 230, 820), ("LONDON", 540, 730), ("BEIJING", 860, 900)])
+# (ad, x, y, etiket yönü) kıta çizimindeki gerçek yerler; TR haritası Avrasya'ya yakın
+SEH = lambda g: g.L([("ANKARA", 636, 868, -1), ("TAHRAN", 726, 925, 1), ("PEKİN", 930, 832, -1)], [("CHICAGO", 250, 830, -1), ("LONDON", 500, 748, -1), ("BEIJING", 895, 832, -1)])
+YAKIN = lambda g: (1.8, 770, 870, 540, 960) if g.d == "tr" else (1, 0, 0, 0, 0)
 def harita(g):
     c = g.c; r = random.Random(7)
     for (x, y, rx, ry) in [(230, 860, 210, 170), (300, 1200, 130, 190), (560, 800, 150, 120), (600, 1130, 150, 210), (820, 850, 230, 190), (900, 1240, 110, 80)]:
@@ -27,11 +29,14 @@ def harita(g):
         for i in range(n + 1): a = i / n * 2 * PI; k = 1 + .16 * SIN(a * 3 + x) + .08 * SIN(a * 5 + y); (c.move_to if i == 0 else c.line_to)(x + COS(a) * rx * k, y + SIN(a) * ry * k)
         E.dol(c, (.45, .68, .4), 6, (.2, .35, .3))
 def s5(g):
-    harita(g); c = g.c; P = SEH(g); n = min(2.0, g.t / (g.T * .28)); pts = [(p[1], p[2]) for p in P]
-    for i, (ad, x, y) in enumerate(P):
-        if n >= i - .15: z = geri((n - i + .15) / .3); E.dai(c, x, y, 20 * z, (.9, .15, .15), 6); E.rozet(c, x, y - 80, 44 * max(.1, z), ad, (.15, .2, .35))
-        if i and n > i - 1: u = min(1, n - i + 1); [E.dai(c, pts[i - 1][0] + (x - pts[i - 1][0]) * q / 14, pts[i - 1][1] + (y - pts[i - 1][1]) * q / 14 - 70 * SIN(q / 14 * PI), 7, (1, 1, 1), 0) for q in range(int(14 * u) + 1)]
-    i = min(1, int(n)); u = min(1, n - i); a, b = pts[i], pts[i + 1]; pr(g, a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - 70 * SIN(u * PI), 190, SIN(g.t * 9) * .2)
+    c = g.c; z0, a0, b0, a1, b1 = YAKIN(g); T = lambda x, y: ((x - a0) * z0 + a1, (y - b0) * z0 + b1)
+    c.save(); c.translate(a1, b1); c.scale(z0, z0); c.translate(-a0, -b0); harita(g); c.restore()
+    P = SEH(g); n = min(2.0, g.t / (g.T * .28)); pts = [T(p[1], p[2]) for p in P]; ray = lambda a, b, u: (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - 80 * SIN(u * PI))
+    for i in (1, 2):
+        if n > i - 1: u = min(1, n - i + 1); [E.dai(c, *ray(pts[i - 1], pts[i], q / 14), 7, (1, 1, 1), 0) for q in range(int(14 * u) + 1)]
+    i = min(1, int(n)); u = min(1, n - i); X, Y = ray(pts[i], pts[i + 1], u); pr(g, X + g.L(140, 0), Y + g.L(75, 95), 180, SIN(g.t * 9) * .15)
+    for i, p in enumerate(P):
+        if n >= i - .15: x, y = pts[i]; z = geri((n - i + .15) / .3); E.dai(c, x, y, 20 * z, (.9, .15, .15), 6); E.rozet(c, x, y + 80 * p[3], 44 * max(.1, z), p[0], (.15, .2, .35))
 def s6(g):
     g.k(-.62, .3, tip="takim", poz="omuz", yuz="supheli"); g.k(.62, .3, tip="teyze", poz="omuz", yuz="saskin"); q = g.k(0, 0, tip="pazarci", poz="omuz", yuz="saskin"); pr(g, q["sag"][0] + 20, q["sag"][1] - 50, 170, SIN(g.t * 6) * .15)
 def s7(g):
