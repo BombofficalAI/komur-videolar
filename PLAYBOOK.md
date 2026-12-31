@@ -27,8 +27,8 @@ Kural: önce YENİ dosyayı yükle ve aynı gün/saate planla, "Planlandı" gör
 
 | Gün | Yeni dosya | Eski TR video | Durum |
 |---|---|---|---|
-| 31 Ara 08:50 | v/canta_tr.mp4 | Xf3pKNGCog8 | BEKLİYOR (bulut tarayıcısından deneniyor, 31 Ara 07:45) |
-| 5 Oca 08:50 | v/kolay_tr.mp4 | lOqwykLTHvE | HAZIRLANIYOR (dosya henüz eski) |
+| 31 Ara 08:50 | v/canta_tr.mp4 | Xf3pKNGCog8 | ESKİSİ YAYINDA (31 Ara 08:50; 13:30da 397 izlenme). Dokunma, yükleme; kullanıcıya soruldu |
+| 5 Oca 08:50 | v/kolay_tr.mp4 | lOqwykLTHvE | BEKLİYOR (dosya hazır, Ses 2, kulesiz; bulut tarayıcısından deneniyor) |
 
 Açıklamalarına "Seslendirme yapay zekâ ile yapılmıştır." satırı eklenir (ses modelinin lisansı istiyor).
 **Türkçe ses artık Ses 2:** `kod/super_ses.py` (Supertonic 3, sid 5). Piper kullanılmaz. Render öncesi her satır konuşma tanımayla kontrol edilir, yanlış çıkan satır yeniden üretilir.
