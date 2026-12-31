@@ -160,13 +160,6 @@
    "label": "14 katlı apartman"
   },
   {
-   "kind": "tower",
-   "x": 45,
-   "w": 17,
-   "h": 67,
-   "label": "Galata Kulesi (67 m)"
-  },
-  {
    "kind": "cloud",
    "x": -900,
    "alt": 1500,

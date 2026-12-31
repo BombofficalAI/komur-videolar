@@ -22,6 +22,22 @@
 - **Animasyon stili (11 Ara):** "Çubuk Adam" kanalı (@cubukadam.anlatiyor) gibi: 3D dünya + 2D karakter, sık kamera açısı, ortada kelime kelime altyazı. Ayrıntı ve bulut hattı: ZOMBI_SERISI.md "ANİMASYON STİLİ".
 - 23-29 Ara Shorts slotları: kullanıcı 21 Ara'da onayladı (23 güneş, 24 çanta, 25 dahi, 26 evrim, 27 sınav, 28 ciğer, 29 laf; TR 08.50 / EN 16:50). 23-25 Ara bilgisayar kapalı olduğu için geçti: güneş, çanta, dahi YENİ GÜN ONAYI BEKLİYOR, kullanıcı evet demeden başka günde yüklenmez. 26-29 Ara onaylı günlerinde geçerli.
 
+## TAKAS (31 Ara 2026, kullanıcı: "Onları da değiştir", ses: "Ses 2 olacak")
+Kural: önce YENİ dosyayı yükle ve aynı gün/saate planla, "Planlandı" göründüğünü kontrol et, ANCAK SONRA eskisini **Gizli**ye al. Silme yok. Yenisi yüklenemezse eskisi kalır. Yüklemeden önce bu tabloya ve Studio'ya bak, iki kez yükleme. Eskisi zaten yayındaysa hiçbir şey yapma, kullanıcıya sor.
+
+| Gün | Yeni dosya | Eski TR video | Durum |
+|---|---|---|---|
+| 31 Ara 08:50 | v/canta_tr.mp4 | Xf3pKNGCog8 | BEKLİYOR (bulut tarayıcısından deneniyor, 31 Ara 07:45) |
+| 5 Oca 08:50 | v/kolay_tr.mp4 | lOqwykLTHvE | HAZIRLANIYOR (dosya henüz eski) |
+
+Açıklamalarına "Seslendirme yapay zekâ ile yapılmıştır." satırı eklenir (ses modelinin lisansı istiyor).
+**Türkçe ses artık Ses 2:** `kod/super_ses.py` (Supertonic 3, sid 5). Piper kullanılmaz. Render öncesi her satır konuşma tanımayla kontrol edilir, yanlış çıkan satır yeniden üretilir.
+
+## YENİ KURAL (kullanıcı, 28 Ara 2026)
+- **"Galata kulesi figürü ve benzetmesi kullanma."** Galata Kulesi hiçbir videoda yok: ne çizim (arka plan, silüet, nesne, kapak), ne konuşmada, ekrandaki yazıda, başlıkta ya da açıklamada benzetme. TR ve EN, sonraki partiler dahil. Eski şablonlarda (`gen_ocak.py`, `gen_hafta3.py`, `render_scale.py` "tower") var; yeni videoda o nesneyi ve metni kullanma.
+- **"Hepsini shorts olarak yap."** 7-20 Oca partisi yalnız dikey Shorts.
+- Yeni üretim hattı: `kod/hikaye/` (3D mekân plakası + 2D karakter). Kanal rehberi: REHBER.md.
+
 ## Üretim (bulut çalışma alanında)
 ```
 git clone https://github.com/BombofficalAI/komur-videolar   # (add_repo push ile ekle)

@@ -82,14 +82,19 @@ def _post(a, sr, pitch, formant="preserved"):
     return (x / pk * 0.6).astype(np.float32)
 
 def speak(text, who, lang):
-    c = cast(lang)[who]
+    c = dict(cast(lang)[who])
+    if lang == "tr" and who in ("komur", "anlatici") and os.environ.get("ESKI_SES") != "1":     # 30 Ara: kullanıcı "Almancı gibi konuşmasın ses" dedi
+        import super_ses
+        c = dict(model="super", sid=super_ses.SID, speed=super_ses.HIZ, pitch=1.0)
     key = hashlib.md5(repr((text, lang, sorted(c.items()))).encode()).hexdigest()
     os.makedirs(CACHE, exist_ok=True)
     p = os.path.join(CACHE, key + ".npy")
     if os.path.exists(p):
         return np.load(p)
     global _kokoro
-    if lang == "tr":
+    if c.get("model") == "super":
+        a, sr = super_ses.speak(text)
+    elif lang == "tr":
         from piper import PiperVoice
         from piper.config import SynthesisConfig
         m = c["model"]

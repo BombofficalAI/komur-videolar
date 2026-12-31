@@ -19,7 +19,9 @@ def make_voices(ep, cache):
     out = []
     for i, ln in enumerate([ep["hook"]] + ep["stages"] + [ep["end"]]):
         p = os.path.join(cache, f"{i:02d}.npy")
-        key = "v2|" + ln["say"]          # v2 = yeni doğal ses (TR: fahrettin, EN: am_michael)
+        key = "v2|" + ln["say"]          # v2 = EN: am_michael; TR v3 = Supertonic (super_ses.py)
+        if ep["lang"] == "tr":
+            import super_ses; key = f"v3-{super_ses.SID}-{super_ses.HIZ}|" + ln["say"]
         if os.path.exists(p) and open(p + ".txt", encoding="utf-8").read() == key:
             out.append(np.load(p)); continue
         import story_voice

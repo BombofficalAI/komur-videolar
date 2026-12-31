@@ -43,7 +43,8 @@ Ortak yan: **sayaç yok, hikâye var.** Kömür'de tersi vardı: her videoda ayn
 7. Eşya konuşmaz, eşyanın yüzü olmaz (kullanıcı kuralı).
 8. Ortada kelime kelime büyük yazı; önemli şey alt %20'ye ve sağ kenara konmaz (YouTube düğmeleri kapatır).
 9. Renk dengeli, neon değil.
-10. **İki video birbirinin şablonu olmasın:** mekân, sorun ve çözüm yolu her videoda farklı.
+10. Galata Kulesi yok: ne çizim ne benzetme (kullanıcı, 28 Ara).
+11. **İki video birbirinin şablonu olmasın:** mekân, sorun ve çözüm yolu her videoda farklı.
 
 ## 4. Para kazanma: YouTube kuralları
 - "Özgün olmayan içerik" kuralı (support.google.com/youtube/answer/1311392): şablondan çıkmış, birkaç videosu arka arkaya izlenince aynı hissi veren kanal para kazanamaz. Açık örnek: aynı karakter tekrar tekrar aynı duruma giriyor, sonuç aynı. Aynı karakterle **her videoda farklı hikâye** serbest.
