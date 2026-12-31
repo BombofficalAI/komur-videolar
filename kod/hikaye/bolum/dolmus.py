@@ -34,7 +34,7 @@ def s5(g):
     P = SEH(g); n = min(2.0, g.t / (g.T * .28)); pts = [T(p[1], p[2]) for p in P]; ray = lambda a, b, u: (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - 80 * SIN(u * PI))
     for i in (1, 2):
         if n > i - 1: u = min(1, n - i + 1); [E.dai(c, *ray(pts[i - 1], pts[i], q / 14), 7, (1, 1, 1), 0) for q in range(int(14 * u) + 1)]
-    i = min(1, int(n)); u = min(1, n - i); X, Y = ray(pts[i], pts[i + 1], u); pr(g, X + g.L(140, 0), Y + g.L(75, 95), 180, SIN(g.t * 9) * .15)
+    i = min(1, int(n)); u = min(1, n - i); X, Y = ray(pts[i], pts[i + 1], u); pr(g, X + g.L(170 - 150 * max(0, n - 1), 0), Y + g.L(75, 95), 180, SIN(g.t * 9) * .15)
     for i, p in enumerate(P):
         if n >= i - .15: x, y = pts[i]; z = geri((n - i + .15) / .3); E.dai(c, x, y, 20 * z, (.9, .15, .15), 6); E.rozet(c, x, y + 80 * p[3], 44 * max(.1, z), p[0], (.15, .2, .35))
 def s6(g):
