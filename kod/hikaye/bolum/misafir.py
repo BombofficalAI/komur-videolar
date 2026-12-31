@@ -21,7 +21,7 @@ SAHNELER = [
     S("koridor_gece", "Bir gece anahtarı buldum.", "One night, I found the key.", s4, (.45, .55, 1.1, 1.3), "ding*.7@.3 gicir*.7@1.0"),
     S("misafir", "İçerisi pırıl pırıldı.", "Everything was spotless.", s5, (.5, .55, 1.0, 1.12), "parla", mn=1.7),
     S("misafir_yakin", "Masada bir kart vardı: Hoş geldin. Çay hâlâ sıcaktı!", "There was a card: Welcome. And the tea was still warm!", s6, [(0, .38, .55, 1.2, 1.25), (.55, .56, .55, 1.12, 1.2)], "kagit dram*.7@1.6"),
-    S("misafir", [("komur", "Anneannem arkamdaydı."), ("teyze", "İyi ki geldin. Birazdan burada olur.")], [("komur", "Grandma was behind me."), ("teyze", "Good, you're here. Any minute now.")], s7, [(0, .5, .55, 1.1, 1.15), (.45, .35, .5, 1.45, 1.6)], "bum*.8"),
+    S("misafir", [("komur", "Arkamı döndüm, anneannem!"), ("teyze", "İyi ki geldin. Birazdan burada olur.")], [("komur", "Grandma was behind me."), ("teyze", "Good, you're here. Any minute now.")], s7, [(0, .5, .55, 1.1, 1.15), (.45, .35, .5, 1.45, 1.6)], "bum*.8"),
     S("koridor", "Otuz yıldır ilk kez kapı çaldı.", "For the first time in thirty years, the doorbell rang.", s8, (.5, .5, 1.0, 1.15), "zil"),
-    S("koridor_gece", "Sence kim geldi?", "Who's at the door?", s9, (.5, .62, 1.3, 1.05), "kapi@.1 kalp@.8", son=True, ek=1.6),
+    S("koridor_gece", "Sence kapıdaki kim?", "Who's at the door?", s9, (.5, .62, 1.3, 1.05), "kapi@.1 kalp@.8", son=True, ek=1.6),
 ]

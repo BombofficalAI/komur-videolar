@@ -12,7 +12,7 @@ def tuzak(g, iz=False):
     a, b = g.P(-.8, .4, .45), g.P(.85, .4, .45); c.new_path(); c.move_to(*a); c.curve_to(400, a[1] + 40 + 8 * SIN(g.t * 5), 700, a[1] + 40, *b); c.set_source_rgb(.9, .2, .2); c.set_line_width(7); c.stroke()
     for i in range(4): x = a[0] + (b[0] - a[0]) * (.2 + i * .2); y = a[1] + 34; E.yol(c, [(x - 22, y + 40), (x - 14, y + 6), (x + 14, y + 6), (x + 22, y + 40)], (.95, .75, .2), 5); E.dai(c, x, y + 46, 8, (.4, .3, .1), 0)
 def s4(g): tuzak(g); q = g.k(-.6, -.15, poz="silk", yuz="mutlu", bak=(.7, -.3)); E.kum(g.c, q["sag"][0] + 60, q["sag"][1], 130, 420, g.t, 30)
-def s5(g): g.t > g.T * .52 and kapida(g, -.08); tuzak(g); g.k(.55, -.2, poz="bas", yuz="korku", ayna=True, bak=(.5, .3))
+def s5(g): g.t > g.T * .56 and kapida(g, -.08); tuzak(g); g.k(.55, -.2, poz="bas", yuz="korku", ayna=True, bak=(.5, .3))
 def s6(g):
     c = g.c; E.kutu(c, 130, 560, 820, 700, 40, (.1, .1, .13), 10); E.kutu(c, 170, 600, 740, 600, 14, (.16, .24, .22), 0); c.save(); E.yuvar(c, 170, 600, 740, 600, 14); c.clip(); E.kutu(c, 400, 660, 280, 540, 8, (.28, .4, .36), 6); E.dai(c, 640, 940, 14, (.6, .8, .7), 0); u = yum((g.t - 1.1) / .5); notu(g, 540, 800, 170, 0)
     X = 170 + 200 * u; g.el(X + 60, 830, 62, .1, (.55, .72, .64), (.12, .2, .17)); [E.cizgi(c, [(170, 600 + i * 20 + (g.t * 40) % 20), (910, 600 + i * 20 + (g.t * 40) % 20)], 3, (0, 0, 0, .25)) for i in range(30)]; c.restore(); (g.t % 1) < .6 and E.dai(c, 215, 645, 14, (1, .15, .1), 0); E.yazi(c, 330, 660, 34, g.L("KAMERA 1", "CAM 1"), (.8, 1, .9)); E.kutu(c, 440, 1260, 200, 60, 10, (.1, .1, .13), 6)
@@ -36,5 +36,5 @@ SAHNELER = [
     S("dolap", "Dolapta dört yıllık kargolarım duruyordu.", "In the closet were four years of my packages.", s8, (.5, .5, 1.0, 1.15), "gicir*.6 bum*.5@.6"),
     S("dolap", "En üsttekinin tarihi bugündü. Hâlâ sıcaktı.", "The top one was dated today. It was still warm.", s9, (.5, .55, 1.05, 1.25), "tak*.6"),
     S("dolap", "Sonra arkamda bir kalem tıkladı.", "Then a pen clicked behind me.", s10, (.5, .55, 1.05, 1.2), "klik@.55 dram@.7", ek=.25),
-    S("dolap", "Sence kim?", "Who is it?", s11, (.55, .52, 1.2, 1.08), "kalp klik@1.2", son=True, ek=1.5),
+    S("dolap", "Peki bu kim?", "Who is it?", s11, (.55, .52, 1.2, 1.08), "kalp klik@1.2", son=True, ek=1.5),
 ]

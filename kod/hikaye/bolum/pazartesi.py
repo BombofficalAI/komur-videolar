@@ -12,7 +12,7 @@ def s2(g):
 def s3(g): g.kal([(-1.0, 3), (-.3, 3.2), (.4, 3), (1.1, 3), (-.85, 1.6), (.9, 1.6), (-.55, .6), (.65, .6)], ["zipla", "kollar"], "guler", 4); g.k(0, 0, poz="zipla", yuz="guler"); E.konfeti(g.c, g.t)
 def s4(g):
     for i, (tp, x, y) in enumerate([("adam", -.8, .7), ("ogretmen", .85, .7), ("takim", -.4, .35), ("anne", .42, .35)]): g.k(x, y, tip=tp, poz=["yukari", "goster", "kollar", "bel"][i], yuz="kizgin", faz=i)
-    q = g.k(0, -.15, poz="tasi", yuz="korku"); x, y = (q["sol"][0] + q["sag"][0]) / 2, q["sol"][1] - 175; tak(g, x, y, 280, 1, SIN(g.t * 10) * .05, "12"); E.cizgi(g.c, [(x - 110, y - 90), (x + 110, y + 120)], 26, (.1, .1, .12))
+    q = g.k(0, -.15, poz="tasi", yuz="korku"); x, y = (q["sol"][0] + q["sag"][0]) / 2, q["sol"][1] - 205; tak(g, x, y, 280, 1, SIN(g.t * 10) * .05, "12"); E.cizgi(g.c, [(x - 110, y - 90), (x + 110, y + 120)], 26, (.1, .1, .12))
 def s5(g):
     q = g.k(-.35, 0, poz="kos", yuz="kizgin"); n = 3
     for i in range(n):
@@ -33,7 +33,7 @@ def bos(g, x, y, w, rot=0):
     with E.yer(c, x, y, rot): E.kutu(c, -w / 2, -w * .55, w, w * 1.1, w * .05, (.95, 1, 1), w * .02); E.yuvar(c, -w / 2, -w * .55, w, w * .33, w * .05); E.dol(c, (.35, .2, .75), w * .02); E.yazi(c, 0, -w * .33, w * .2, "? ? ?", (1, 1, 1)); E.yazi(c, 0, w * .36, w * .6, "8", (.35, .2, .75))
 def s9(g):
     u = yum(g.t / 1.0); dag(g, 900, 1560, 700, 420, 24); dag(g, 160, 1560, 700, 420, 24); q = g.k(-.25, -.1, poz="kaz" if g.t < .9 else "tasi", yuz="saskin", ); 
-    if g.t > .9: bos(g, (q["sol"][0] + q["sag"][0]) / 2, q["sol"][1] - 185, 260, SIN(g.t * 3) * .05)
+    if g.t > .9: bos(g, (q["sol"][0] + q["sag"][0]) / 2, q["sol"][1] - 205, 260, SIN(g.t * 3) * .05)
 def s10(g):
     X, Y = g.P(.42, .3, 1.35); bos(g, X, Y, 300, SIN(g.t * 2) * .04); g.k(-.4, 0, poz="dusun", yuz="supheli", bak=(.8, .3)); 
 SAHNELER = [
@@ -41,10 +41,10 @@ SAHNELER = [
     S("yatak_gun", "Ertesi sabah uyandım. Salı!", "The next morning, it was Tuesday!", s2, (.55, .55, 1.05, 1.2), "parla@.5"),
     S("sokak", "Bütün dünya sokağa döküldü.", "The whole world ran outside to celebrate.", s3, (.5, .65, 1.05, 1.25), "tezahurat alkis*.7"),
     S("sokak", "Ama bir hafta sonra herkes salıdan nefret etti.", "But a week later, everybody hated Tuesday.", s4, (.5, .58, 1.05, 1.15), "dram*.6@.8"),
-    S("mutfak", "Salıyı attım. Çarşambayı attım. Perşembeyi de!", "I tossed Tuesday. I tossed Wednesday. Thursday too!", s5, (.55, .6, 1.05, 1.2), "yirt yirt@.8 yirt@1.7 tak@2.3"),
+    S("mutfak", "Salıyı da attım, çarşambayı da! Perşembeyi de!", "I tossed Tuesday. I tossed Wednesday. Thursday too!", s5, (.55, .6, 1.05, 1.2), "yirt yirt@.8 yirt@1.7 tak@2.3"),
     S("market", "Haftada üç gün kaldı. Maaşım da üç günlük geldi!", "Now the week is three days long. So is my paycheck!", s6, [(0, .5, .5, 1.0, 1.03), (.5, .5, .55, 1.12, 1.18)], alt=.205, fx="pop pop@.2 pop@.4 asagi*.7@1.6"),
     S("copluk", "Pazartesiyi geri almak için çöplüğe gittim.", "So I went to the dump to get Monday back.", s7, (.5, .6, 1.0, 1.12), "ruzgar*.7"),
     S("copluk", "Dağ gibi pazartesi vardı. Meğer herkes atmış!", "There was a mountain of Mondays. Everybody had thrown theirs away!", s8, (.5, .55, 1.25, 1.0), "bum*.7 kagit@.5"),
     S("copluk", "En altta, hiç görmediğim bir gün buldum.", "At the very bottom, I found a day I'd never seen.", s9, [(0, .4, .65, 1.2, 1.3), (.55, .42, .55, 1.15, 1.2)], alt=.2, fx="kagit kagit@.4 parla@.95"),
-    S("mutfak", "Takvime assam mı?", "Should I hang it up?", s10, (.55, .55, 1.15, 1.02), "parla*.5", son=True, ek=1.4),
+    S("mutfak", "Bunu takvime asayım mı?", "Should I hang it up?", s10, (.55, .55, 1.15, 1.02), "parla*.5", son=True, ek=1.4),
 ]

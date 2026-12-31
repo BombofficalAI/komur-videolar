@@ -32,10 +32,10 @@ SAHNELER = [
     S("bahce", "Bahçeye gömdüm. Köpek çıkardı!", "I buried it in the yard. The dog dug it up!", s2, (.5, .6, 1.05, 1.18), "kurek kagit@1.2"),
     S("kutup", "Kutba kargoladım. Geri geldi, üstelik imzalanmış!", "I mailed it to the North Pole. It came back, signed!", s3, [(0, .5, .62, 1.1, 1.18), (.55, .5, .56, 1.15, 1.25)], "ruzgar*.7 pop@1.6"),
     S("bahce", "Ben de roket yaptım.", "So I built a rocket.", s4, (.52, .55, 1.0, 1.0), "tak roket@.7", sars=lambda u: 12 if u > .8 else 0, ek=.6),
-    S("uzay", "Kimse karneyi Ay'da aramaz!", "Nobody looks for a report card on the moon!", s5, (.5, .5, 1.0, 1.12), "roket*.6"),
+    S("uzay", "Ay'a saklarsam babam bulamaz!", "Nobody looks for a report card on the moon!", s5, (.5, .5, 1.0, 1.12), "roket*.6"),
     S("ay", "Çukur kazdım. Kürek bir şeye çarptı.", "I dug a hole. My shovel hit something.", s6, (.5, .65, 1.1, 1.25), "kurek*.6 kurek*.6@.7 kurek@1.3"),
     S("ay", "Eski bir kutu. İçinde başka bir karne vardı!", "An old box. With another report card inside!", s7, (.52, .62, 1.05, 1.2), "gicir@.8 parla*.7@1.1"),
     S("#2b2a3a-#0d0c14", "Bin dokuz yüz seksen dokuz. Matematik iki, beden beş.", "Nineteen eighty-nine. Math, D. Gym, A.", s8, [(0, .5, .42, 1.15, 1.2), (.5, .5, .53, 1.15, 1.25)], "kagit", alt=.16),
     S("#2b2a3a-#0d0c14", "Soyadı, benim soyadımdı!", "And the last name was mine!", s9, (.55, .62, 1.2, 1.3), "dram", alt=.78),
-    S("ay", "Sonra biri omzuma dokundu. Sence kimin karnesi?", "Then someone tapped my shoulder. Whose is it?", s10, [(0, .5, .6, 1.1, 1.2), (.55, .5, .58, 1.3, 1.1)], "tak*.8@.7 kalp@1.2", son=True, ek=1.3),
+    S("ay", "Sonra biri omzuma dokundu. Peki bu, kimin karnesi?", "Then someone tapped my shoulder. Whose is it?", s10, [(0, .5, .6, 1.1, 1.2), (.55, .5, .58, 1.3, 1.1)], "tak*.8@.7 kalp@1.2", son=True, ek=1.3),
 ]

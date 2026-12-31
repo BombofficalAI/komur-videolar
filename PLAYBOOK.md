@@ -36,7 +36,7 @@ Açıklamalarına "Seslendirme yapay zekâ ile yapılmıştır." satırı ekleni
 ## YENİ KURAL (kullanıcı, 28 Ara 2026)
 - **"Galata kulesi figürü ve benzetmesi kullanma."** Galata Kulesi hiçbir videoda yok: ne çizim (arka plan, silüet, nesne, kapak), ne konuşmada, ekrandaki yazıda, başlıkta ya da açıklamada benzetme. TR ve EN, sonraki partiler dahil. Eski şablonlarda (`gen_ocak.py`, `gen_hafta3.py`, `render_scale.py` "tower") var; yeni videoda o nesneyi ve metni kullanma.
 - **"Hepsini shorts olarak yap."** 7-20 Oca partisi yalnız dikey Shorts.
-- Yeni üretim hattı: `kod/hikaye/` (3D mekân plakası + 2D karakter). Kanal rehberi: REHBER.md.
+- Yeni üretim hattı: `kod/hikaye/` (3D mekân plakası + 2D karakter), adımlar `kod/hikaye/README.md`. Kanal rehberi: REHBER.md.
 
 ## Üretim (bulut çalışma alanında)
 ```
@@ -99,7 +99,7 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | 23 Ara → 1 Oca | TR+EN | Güneş Her Saniye 5 KM Yaklaşsaydı? / What If the Sun Got 3 Miles Closer Every Second? (v/gunes_*.mp4, açıklamalar YUKLEME_PLANI.md) | 1 Oca'ya planlandı (kullanıcı 25 Ara onayı; TR aL2rM42faQY, EN kTd_m41EECs) |
 | 26 Ara–4 Oca 08:50 / 16:50 | TR+EN | evrim 3D, sınav, ciğer, laf, dahi, çanta, güneş, kısalma, gülme, yarı (ID'ler YUKLEME_PLANI.md) | planlı (25 Ara 17-18 UTC zamanlanmış görev) |
 | 5–6 Oca 08:50 / 16:50 | TR+EN | kolay gelsin (#10: TR lOqwykLTHvE, EN noObfPD_wxk), lag (#11: TR Y1MJ5Swu0r0, EN U8tdj042EFk) | planlı (26 Ara 19:20–19:40 UTC zamanlanmış görev) |
-| 7 Oca | TR+EN | - | BOŞ: onaylı fikir yok (#13 onay bekliyor) |
+| 7–20 Oca 08:50 / 16:50 | TR+EN | misket, sıra, dolmuş, pazartesi, asansör, kablo, bulut, pazarlık, kargo, sepet, misafir, poşet, halı, karne (başlık/açıklama YUKLEME_PLANI.md) | HAZIR, YAYIN ONAYI BEKLİYOR: kullanıcı listeye evet demeden yükleme |
 
 ### Kontrol notu 11 Ara 2026 (14:00 UTC)
 - Kuyruk: TR 19 Ara'ya, EN 19 Ara'ya kadar dolu. Uyarı/telif sorunu yok.

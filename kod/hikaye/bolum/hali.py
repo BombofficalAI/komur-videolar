@@ -23,10 +23,10 @@ SAHNELER = [
     S("balkon", "Balkondan halıyı silkeledim. Biraz kum döküldü.", "I shook a rug off my balcony. A little sand fell out.", s1, (.5, .58, 1.0, 1.12), "silk silk@.6 kum@1.0"),
     S("sokak_kum", "Biraz daha silkeledim. Arabalar kuma gömüldü!", "I shook it some more. The cars got buried!", s2, (.5, .6, 1.0, 1.15), "silk kum@.4 kum@1.2"),
     S("col", "Sabah mahalle çöl olmuştu.", "By morning, our street was a desert.", s3, (.5, .6, 1.2, 1.0), "ruzgar"),
-    S("col", "Bakkala deveyle gittim.", "I took a camel to the store.", s4, (.5, .65, 1.05, 1.2), "tiktik*.6 tiktik*.6@.5 tiktik*.6@1.0"),
+    S("col", "Artık bakkala deveyle gidiyorum.", "I took a camel to the store.", s4, (.5, .65, 1.05, 1.2), "tiktik*.6 tiktik*.6@.5 tiktik*.6@1.0"),
     S("cephe", "Eve üçüncü kattan girdim.", "I came home through the third floor.", s5, (.5, .55, 1.05, 1.25), "kum ding*.6@1.6"),
     S("balkon", [("anne", "Köşeleri de silkele!")], [("anne", "Get the corners too!")], s6, (.52, .55, 1.12, 1.25), "silk"),
     S("col", "Köşeden bir piramit düştü!", "A pyramid fell out of the corner!", s7, (.5, .6, 1.0, 1.1), "asagi*.6 bum@.55 kum@.7", sars=lambda u: 26 * math.exp(-(u - .55) * 5) if u > .55 else 0, ek=.15),
     S("col", "Kapısı vardı. İçeriden elektrikli süpürge sesi geliyordu.", "It had a door. And inside, somebody was vacuuming.", s8, [(0, .5, .62, 1.0, 1.08), (.45, .4, .75, 1.45, 1.6)], "supurge*.5@.8"),
-    S("col", "Sence içeride kim var?", "Who's in there?", s9, (.45, .66, 1.25, 1.05), "supurge*.4", son=True, ek=1.4),
+    S("col", "Sence içeride kim var?", "Who's in there?", s9, (.4, .74, 1.5, 1.32), "supurge*.4", dgm=300, son=True, ek=1.4),
 ]

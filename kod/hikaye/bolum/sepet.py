@@ -38,5 +38,5 @@ SAHNELER = [
     S("mutfak", "Kocaman bir yumurta çıktı. Annem, omlet yapalım dedi!", "Up came a giant egg. Mom said, let's make an omelet!", s9, (.5, .62, 1.05, 1.2), "pop yaylan*.6@1.3"),
     S("mutfak", "Sonra yumurta çatladı.", "Then the egg cracked.", s10, (.5, .62, 1.05, 1.2), "catla@.3 catla@.8 dram*.6@1.0"),
     S("balkon", "Aşağıdan ip üç kere çekildi.", "And someone down there tugged the rope. Three times.", s11, (.5, .58, 1.05, 1.15), "tak@.3 tak@.85 tak@1.4", ek=.2),
-    S("balkon", "Sence ne istiyor?", "What does it want?", s12, (.5, .55, 1.15, 1.0), "kalp", son=True, ek=1.3),
+    S("balkon", "Peki, bizden ne istiyor?", "What does it want?", s12, (.5, .55, 1.15, 1.0), "kalp", son=True, ek=1.3),
 ]

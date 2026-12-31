@@ -24,7 +24,7 @@ def arka(c, x, y, w, col, ic=None):      # arabanın arkadan görünüşü
     E.kutu(c, x - w * .5, y - w * .44, w, w * .32, w * .06, col, w * .02); [E.kutu(c, x + d * w * .4 - w * .06, y - w * .38, w * .12, w * .09, w * .02, (1, .25, .15), 2) for d in (-1, 1)]; E.kutu(c, x - w * .13, y - w * .26, w * .26, w * .08, w * .01, (1, 1, 1), 2)
 def s4(g): g.k(.5, 0, poz="dusun", yuz="supheli", ayna=True); g.k(-.4, .1, tip="patron", poz="uzat" if g.t > 1 else "salla", yuz="mutlu")
 def s5(g):
-    x = min(1, g.t / 1.1); y = g.sh.yer; Y = g.P(0, 0)[1]; c = g.c
+    x = min(1, g.t / .8 + .12); y = g.sh.yer; Y = g.P(0, 0)[1]; c = g.c
     on = 1920 * (.60 + .0) if x >= 1 else 0
     c.save(); X = -900 + 1150 * yum(x); c.translate(X - 200, 0); c.new_path(); c.move_to(-900, 2000); c.line_to(-900, 900); c.curve_to(-300, 760, 150, 820, 330, 1010); c.curve_to(430, 1120, 360, 1200, 290, 1180); c.curve_to(330, 1330, 280, 1600, 420, 2000); c.close_path(); c.set_source_rgb(.16, .5, .76); c.fill_preserve(); c.set_source_rgb(.92, .97, 1); c.set_line_width(22); c.stroke()
     for i in range(4): E.cizgi(c, [(-300 + i * 60, 1050 + i * 180), (60 + i * 60, 1010 + i * 180), (240 + i * 20, 1090 + i * 180)], 12, (.6, .82, .95))
@@ -50,7 +50,7 @@ SAHNELER = [
     S("market", "Yan kasaya geçtim. Bu durdu, öbürü uçtu!", "I switched lines. Mine froze. The other one flew!", s2, (.5, .6, 1.0, 1.1), "whoosh@.6 whoosh@1.0 whoosh@1.5"),
     S("sokak", "Arabaya bindim. Bütün şehrin trafiği durdu.", "I got in my car. The whole city stopped.", s3, [(0, .5, .75, 1.3, 1.4), (.55, .5, .55, 1.0, 1.0)], "kornalar@.9 kornalar*.6@1.9"),
     S("sokak", [("komur", "Sonra belediye başkanı aradı."), ("patron", "Senin gücün var evlat!")], [("komur", "Then the mayor called."), ("patron", "Kid, you have a gift!")], s4, [(0, .5, .6, 1.1, 1.14), (.55, .33, .58, 1.35, 1.4)], "zil*.5"),
-    S("sokak", "Sel geldi, önünde sıraya girdim. Sel durdu!", "A flood came. I got in line behind it. It stopped!", s5, (.55, .65, 1.05, 1.15), "su gurul", sars=lambda u: 6 if u < 1.1 else 0),
+    S("sokak", "Sel geldi, önünde sıraya girdim. Sel durdu!", "A flood came. I got in line. It stopped!", s5, (.55, .65, 1.05, 1.15), "su gurul", sars=lambda u: 6 if u < 1.1 else 0),
     S("orman", "Yanardağ patladı. Lav bile sırasını bekledi.", "A volcano blew up. Even the lava waited its turn.", s6, (.5, .6, 1.0, 1.15), "bum gurul*.7", sars=lambda u: 10 * math.exp(-u * 2)),
     S("sokak", "Şehrin kahramanı oldum.", "I was the hero of the city.", s7, (.5, .65, 1.1, 1.25), "tezahurat alkis*.6"),
     S("sokak_gece", "Derken yılbaşı geldi. Herkesle geri sayıma girdim.", "Then came New Year's Eve. I joined the countdown.", s8, (.5, .55, 1.0, 1.1), alt=.2, fx="tezahurat*.8"),

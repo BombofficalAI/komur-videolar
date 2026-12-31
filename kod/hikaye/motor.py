@@ -18,7 +18,8 @@ TON = {"yatak_gece": GECE, "bosdaire": (.05, .08, .25, .38), "cati_gece": (.04, 
        "copluk": (.4, .22, .15, .16), "poset1": (.4, .6, .9, .14), "poset2": (.8, .35, .1, .18), "poset3": (.35, .22, .1, .28), "dolap": (.12, .07, .04, .22), "orman": (.5, .25, .1, .16), "osmanli": (.6, .4, .15, .10), "kutup": (.5, .55, .8, .12), "asansor": (.3, .3, .2, .08)}
 
 class S:
-    def __init__(s, yer, tr, en, ciz, cam=(.5, .55, 1.0, 1.08), fx="", ek=0., alt=.25, sars=0, bas=0., son=False, konus=True, ton=0, gec="", mn=1.5):
+    def __init__(s, yer, tr, en, ciz, cam=(.5, .55, 1.0, 1.08), fx="", ek=0., alt=.25, sars=0, bas=0., son=False, konus=True, ton=0, gec="", mn=1.5, dgm=1520):
+        s.dgm = dgm
         s.yer, s.tr, s.en, s.ciz, s.fx, s.ek, s.alt, s.sars, s.bas, s.son, s.ton, s.gec, s.mn = yer, tr, en, ciz, fx, ek, alt, sars, bas, son, ton, gec, mn
         s.cam = cam if isinstance(cam, list) else [(0, *cam)]
 
@@ -125,11 +126,11 @@ def kare(surf, cz, ob, t, d, toplam):
     rg = cairo.RadialGradient(W / 2, H * .52, H * .36, W / 2, H * .52, H * .66); rg.add_color_stop_rgba(0, 0, 0, 0, 0); rg.add_color_stop_rgba(1, 0, 0, 0, .34); c.set_source(rg); c.paint()
     if sh.gec == "beyaz" and u < .25: c.set_source_rgba(1, 1, 1, .8 * (1 - u / .25)); c.paint()
     altyazi(c, ob, t)
-    if sh.son: son(c, u - ko[-1][1] + .5, d)
+    if sh.son: son(c, u - ko[-1][1] + .5, d, sh.dgm)
 
-def son(c, u, d):
+def son(c, u, d, y=1520):
     if u < 0: return
-    z = geri(u / .3); c.save(); c.translate(W / 2, 1520); c.scale(z, z); E.yuvar(c, -215, -56, 430, 112, 56); c.set_source_rgb(.9, .1, .12); c.fill_preserve(); c.set_source_rgb(1, 1, 1); c.set_line_width(6); c.stroke(); E.yazi(c, 0, 19, 54, "ABONE OL" if d == "tr" else "SUBSCRIBE", (1, 1, 1)); c.restore()
+    z = geri(u / .3); c.save(); c.translate(W / 2, y); c.scale(z, z); E.yuvar(c, -215, -56, 430, 112, 56); c.set_source_rgb(.9, .1, .12); c.fill_preserve(); c.set_source_rgb(1, 1, 1); c.set_line_width(6); c.stroke(); E.yazi(c, 0, 19, 54, "ABONE OL" if d == "tr" else "SUBSCRIBE", (1, 1, 1)); c.restore()
 
 def ses_yaz(mod, cz, sesl, sure, yol):
     N = int((sure + .3) * SR); vo = np.zeros(N, np.float32); fx = np.zeros(N, np.float32)
@@ -160,7 +161,7 @@ def main():
     if out == "--an":
         kare(surf, cz, ob, float(sys.argv[5]), d, sure); surf.write_to_png(sys.argv[4]); return
     wv = out + ".wav"; ses_yaz(mod, cz, sesl, sure, wv)
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wv, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-threads", "2", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wv, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "2300k", "-bufsize", "4600k", "-threads", "2", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for f in range(int(sure * FPS)): kare(surf, cz, ob, f / FPS, d, sure); p.stdin.write(bytes(surf.get_data()))
     p.stdin.close(); p.wait(); os.remove(wv); print(ep, d, f"{sure:.1f} sn", os.path.getsize(out) // 1000, "KB")
 if __name__ == "__main__": main()

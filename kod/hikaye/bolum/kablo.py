@@ -38,7 +38,7 @@ SAHNELER = [
     S("salon", [("baba", "Sakın atma! Lazım olur!")], [("baba", "Don't throw that out! We might need it!")], s2, (.45, .56, 1.1, 1.25), "pop"),
     S("salon", "Telefona olmadı. Televizyona olmadı. Süpürgeye de olmadı!", "Didn't fit the phone. Didn't fit the TV. Didn't fit the vacuum!", s3, [(0, .5, .58, 1.1, 1.15), (.333, .52, .58, 1.18, 1.22), (.667, .54, .6, 1.12, 1.18)], "elek*.5@.5 elek*.5@1.5 elek*.5@2.6"),
     S("park", "Sonra parktaki yaşlı ağaçta bir priz gördüm.", "Then I found an outlet. On an old tree in the park.", s4, [(0, .5, .62, 1.05, 1.1), (.55, .6, .67, 1.45, 1.6)], "ruzgar*.5 parla*.6@1.4"),
-    S("priz", "Tam uydu!", "It fit!", s5, (.55, .55, 1.0, 1.2), "fis@.45 elek@.55", ek=.35),
+    S("priz", "Ve tam oturdu!", "It fit!", s5, (.55, .55, 1.0, 1.2), "fis@.45 elek@.55", ek=.35),
     S("gok_yildiz", "Bütün yıldızlar yandı!", "Every star in the sky turned on!", s6, (.5, .4, 1.0, 1.12), "parla parla@.4 parla@.8", gec="beyaz"),
     S("cati_gece", "Demek şehirde bu yüzden yıldız yokmuş. Biri fişi çekmiş!", "So that's why cities have no stars. Somebody unplugged them!", s7, [(0, .45, .55, 1.0, 1.08), (.6, .4, .66, 1.4, 1.5)], "pop@.1"),
     S("sokak_gece", "O gece herkes sokağa çıktı, gökyüzüne baktı.", "That night, everyone came out and just looked up.", s8, (.5, .6, 1.15, 1.0), "alkis*.4 parla*.4@.8"),

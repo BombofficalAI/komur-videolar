@@ -55,9 +55,9 @@ SAHNELER = [
     S("gok_gun", "Oradan vapura geçti.", "Then a ferry.", s4, (.5, .55, 1.0, 1.1), "su ruzgar*.5", mn=1.5),
     S("#3a78b0-#1d4a78", "Ankara, Tahran, Pekin. Herkes yanındakine uzattı.", "Chicago, London, Beijing. Everybody just passed it along.", s5, (.5, .52, 1.0, 1.08), "pop pop@.9 pop@1.6 whoosh@.5"),
     S("pazar", "Kimse neden uzattığını bilmiyordu.", "Nobody knew why.", s6, (.5, .6, 1.15, 1.25), "yaylan@.4"),
-    S("uzay", "En son bir astronot, boşluğa uzattı.", "The last one was an astronaut. He passed it into space.", s7, (.5, .55, 1.0, 1.15), "telsiz ruzgar*.4@.8"),
-    S(Y_, "Ben hâlâ para üstümü bekliyorum. Kırk yıl geçti.", "I'm still waiting for my change. It's been forty years.", s8, (.5, .55, 1.0, 1.15), "tik@.5 tik@.9 tik@1.3 tik@1.7 tik@2.1"),
+    S("uzay", "En son bir astronot, boşluğa uzattı.", "The last one was an astronaut. He passed it into space.", s7, (.5, .55, 1.0, 1.15), "telsiz ruzgar*.4@.8", alt=.19),
+    S(Y_, "Ben hâlâ para üstümü bekliyorum. Kırk yıl geçti.", "I'm still waiting for my change. It's been forty years.", s8, (.5, .55, 1.0, 1.15), "tik@.5 tik@.9 tik@1.3 tik@1.7 tik@2.1", alt=.19),
     S(Y_, [("komur", "Dün omzuma biri dokundu."), ("eski", "Para üstünüz.")], [("komur", "Yesterday, someone tapped my shoulder."), ("eski", "Your change.")], s9, [(0, .5, .6, 1.1, 1.15), (.6, .5, .5, 1.5, 1.6)], "tak@.6 dram*.7@1.7"),
     S("#2a1c3a-#0c0814", "Avucunu açtı. Parlıyordu.", "He opened his hand. It was glowing.", s10, (.5, .6, 1.0, 1.15), "parla@.8"),
-    S(Y_, "Sence avucunda ne vardı?", "What do you think was in it?", s11, (.5, .58, 1.1, 1.0), "parla*.5", son=True, ek=1.3),
+    S(Y_, "Peki o avuçta ne vardı?", "What do you think was in it?", s11, (.5, .58, 1.1, 1.0), "parla*.5", son=True, ek=1.3),
 ]

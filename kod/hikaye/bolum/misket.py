@@ -27,7 +27,7 @@ def ayli(g, k=1.):
 def s10(g): ayli(g); g.grup(lambda: g.k(-.15, 0, poz="dur" if g.t < .7 else "yukari", yuz="saskin", bak=(.6, 1)))
 def s11(g): ayli(g, 1.35); g.grup(lambda: g.k(-.35, 0, poz="kollar" if g.t > 1.6 else "dur", yuz="korku" if g.t > 1.2 else "saskin", bak=(.8, 1)))
 SAHNELER = [
-    S("yatak_gece", "Üst kattan geceleri misket sesi geliyor.", "Every night, I hear marbles rolling upstairs.", s1, [(0, .45, .45, 1.0, 1.06), (.55, .42, .5, 1.45, 1.6)], "misket misket@1.5"),
+    S("yatak_gece", "Üst kattan hep misket sesi geliyor.", "Every night, I hear marbles rolling upstairs.", s1, [(0, .45, .45, 1.0, 1.06), (.55, .42, .5, 1.45, 1.6)], "misket misket@1.5"),
     S("yatak_gece", "Bu gece dayanamadım, yukarı çıktım.", "Tonight I'd had enough. I went up.", s2, (.5, .6, 1.12, 1.2), "gicir@.9"),
     S("merdiven", [("komur", "Komşu, bu ses sizden mi?"), ("komsu", "Yok, bize de yukarıdan geliyor.")], [("komur", "Is that noise you?"), ("komsu", "Nope. It comes from above us too.")], s3, [(0, .5, .6, 1.1, 1.14), (.42, .42, .5, 1.3, 1.36)], "kapi*.7"),
     S("merdiven2", [("komur", "Bir üst kat."), ("teyze", "Biz değiliz, bize de yukarıdan geliyor!")], [("komur", "Next floor."), ("teyze", "Not us! It comes from above us too!")], s4, [(0, .5, .6, 1.05, 1.08), (.32, .32, .5, 1.3, 1.36)], "kapi*.7"),

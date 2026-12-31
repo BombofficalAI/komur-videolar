@@ -14,7 +14,7 @@ def s5(g): q = g.k(-.3, 0, poz="bel" if g.t < 1.6 else "goster", yuz="supheli", 
 def s6(g):
     for i, (tp, x, y) in enumerate([("anne", -.95, 1.8), ("takim", .95, 1.7), ("dede", -.4, 2.6), ("kiz", .45, 2.6), ("teyze", .75, .5)]): g.k(x, y, abs(SIN(g.t * 2.6 + i)) * 1.3, tip=tp, poz="uc", yuz="guler", faz=i)
     g.k(-.35, 0, abs(SIN(g.t * 2.6 + .5)) * .7, poz="zipla", yuz="guler"); E.rozet(g.c, 540, 640, 80, "7.0", (.1, .55, .25), geri(g.t / .25))
-def s7(g): g.k(0, -.2, poz="goster" if g.t > .5 else "dusun", yuz="supheli"); E.rozet(g.c, 540, 640 if 0 else 720, 84, g.L("SON FİYAT?", "BEST PRICE?"), (.75, .12, .14), geri((g.t - .3) / .25))
+def s7(g): g.k(0, -.2, poz="goster" if g.t > .5 else "dusun", yuz="supheli"); E.rozet(g.c, 540, 740, 84, g.L("SON FİYAT?", "BEST PRICE?"), (.75, .12, .14), geri((g.t - .3) / .25))
 def s8(g):
     c = g.c; v = g.t ** 1.5; r = random.Random(4)
     for i, (x, y, w, k) in enumerate([(200, 1300, 330, (.9, .7, .2)), (880, 1200, 380, (.3, .6, .85)), (540, 1000, 240, (.4, .7, .45))]):
@@ -33,7 +33,7 @@ SAHNELER = [
     S("yatak_gun", "Uykumu sekiz saatten üçe indirdim.", "I got sleep down from eight hours to three.", s4, (.5, .57, 1.1, 1.22), "kasa@1.1", alt=.2),
     S("sokak", "Sonra yer çekimine baktım. Bu çok pahalı!", "Then I looked at gravity. Way too expensive!", s5, (.52, .62, 1.12, 1.28), "tak@.4 tak@1.2"),
     S("sokak", "Biraz indirdi. Herkes zıplamaya başladı!", "It gave me a discount. Everybody started bouncing!", s6, (.5, .6, 1.0, 1.12), "kasa yaylan@.6 yaylan@1.3 yaylan@2.0", alt=.17),
-    S("sokak", "Son fiyatın ne, dedim.", "Then I asked: what's your best price?", s7, (.5, .62, 1.2, 1.4), "pop@.3 dram*.6@.6", alt=.17),
+    S("sokak", "Son fiyatın ne, dedim.", "Then I asked: what's your best price?", s7, (.5, .55, 1.05, 1.15), "pop@.3 dram*.6@.6", alt=.17),
     S("sokak", "Bir anda her şey havalandı!", "And everything just lifted off!", s8, (.5, .55, 1.05, 1.0), "asagi*.3 yukari ruzgar", alt=.17, sars=lambda u: 8 * math.exp(-u)),
     S("uzay", [("komur", "Evren geri aradı."), ("evren", "Karşılığında ne veriyorsun?")], [("komur", "Then the universe called back."), ("evren", "And what will you give me?")], s9, (.5, .55, 1.15, 1.0), "telsiz dram@1.2"),
     S("uzay", "Sen olsan ne verirdin?", "What would you give?", s10, (.5, .55, 1.15, 1.02), "ruzgar*.5", son=True, ek=1.3),
