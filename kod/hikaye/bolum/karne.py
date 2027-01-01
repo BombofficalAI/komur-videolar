@@ -27,6 +27,19 @@ def s8(g): buyuk(g, False)
 def s9(g): buyuk(g, True)
 def s10(g):
     q = [g.k(.1, 0, poz="dur", yuz="saskin" if g.t < .9 else "korku", bak=(-1, 0) if g.t > .9 else (0, -.6))]; x, y = q[0]["sag"]; eski(g, x + 10, y - 50, 150, .1); u = yum((g.t - .35) / .4); X, Y = g.P(.1, 0, 1.0); g.el(X - 175 - (1 - u) * 600, Y, 80, .1, (.95, .96, .98), (.93, .94, .97))
+def s10(g):
+    u = yum((g.t - .5) / .4); q = g.k(.1, 0, poz="dur", yuz="saskin" if g.t < .9 else "korku", bak=(-1, 0) if g.t > .9 else (0, -.6)); eski(g, q["sag"][0] + 10, q["sag"][1] - 50, 150, .1); X, Y = g.P(.1, 0, 1.0); g.el(X - 175 - (1 - u) * 600, Y, 80, .1, (.95, .96, .98), (.93, .94, .97))
+def s11(g): q = g.k(-.38, .1, tip="babaay", poz="goster" if g.t < 1.1 else "omuz", yuz="saskin" if g.t < 1.1 else "mutlu", konus=g.kn == "baba", bak=(.6, 0)); z = g.k(.5, 0, poz="tek", yuz="saskin", ayna=True, bak=(.7, 0)); eski(g, z["sag"][0], z["sag"][1] - 60, 170, -.1)
+def s12(g):
+    X, Y = g.P(.02, -.15); cukur(g, X, Y); u = yum(g.t / 1.6); krn(g, X - 85, Y - 420 + 380 * u, 130, -.1); eski(g, X + 85, Y - 420 + 380 * u, 130, .1); g.k(-.68, 0, tip="babaay", poz="bel", yuz="supheli", bak=(.7, -.6)); g.k(.68, 0, poz="bel", yuz="supheli", bak=(-.7, -.6))
+def s13(g):
+    X, Y = g.P(.3, -.1); cukur(g, X, Y); u = g.t > 1.5
+    if not u: q = g.k(-.25, 0, poz="kaz", yuz="supheli"); E.kurek(g.c, q["sag"][0] + 30, q["sag"][1] + 30, 420, -.5); g.t > .8 and E.yazi(g.c, X, Y - 210, 100, g.L("TAK!", "CLANK!"), (1, .9, .3), ol=18, rot=.1)
+    else: z = geri((g.t - 1.5) / .35); E.kutu(g.c, X - 130, Y - 150, 260, 150, 10, (.36, .24, .15), 8); g.isik(X, Y - 250, 380, (1, .9, .6), .5); E.karne(g.c, X, Y - 130 - 190 * z, 190, g.d, [("?", "")], "1958", .05, (.76, .64, .42)); g.k(-.45, 0, poz="kollar", yuz="saskin", bak=(.8, 0))
+    g.k(-.85, .5, tip="babaay", poz="omuz" if u else "dur", yuz="saskin" if u else "normal", bak=(.7, 0))
+def s14(g):
+    for i, (tp, x) in enumerate([("babaay", -.55), ("komur", 0), ("dedeay", .58)]):
+        q = g.k(x, .15 if i != 1 else -.05, tip=tp, poz="tut", yuz="guler" if g.t > .9 else ["supheli", "saskin", "mutlu"][i]); X = (q["sol"][0] + q["sag"][0]) / 2; E.karne(g.c, X, q["sag"][1] + 20, 200, g.d, g.L([("Mat", "2")], [("Math", "D")]), ["1989", "2027", "1958"][i], [-.06, .03, .07][i], [(.86, .76, .55), (.98, .96, .86), (.76, .64, .42)][i])
 SAHNELER = [
     S("salon", "Karnemi halının altına sakladım. Babam buldu!", "I hid my report card under the rug. Dad found it!", s1, [(0, .5, .68, 1.2, 1.25), (.55, .52, .55, 1.1, 1.2)], "kagit bum*.6@1.6"),
     S("bahce", "Bahçeye gömdüm. Köpek çıkardı!", "I buried it in the yard. The dog dug it up!", s2, (.5, .6, 1.05, 1.18), "kurek kagit@1.2"),
@@ -37,5 +50,9 @@ SAHNELER = [
     S("ay", "Eski bir kutu. İçinde başka bir karne vardı!", "An old box. With another report card inside!", s7, (.52, .62, 1.05, 1.2), "gicir@.8 parla*.7@1.1"),
     S("#2b2a3a-#0d0c14", "Bin dokuz yüz seksen dokuz. Matematik iki, beden beş.", "Nineteen eighty-nine. Math, D. Gym, A.", s8, [(0, .5, .42, 1.15, 1.2), (.5, .5, .53, 1.15, 1.25)], "kagit", alt=.16),
     S("#2b2a3a-#0d0c14", "Soyadı, benim soyadımdı!", "And the last name was mine!", s9, (.55, .62, 1.2, 1.3), "dram", alt=.78),
-    S("ay", "Sonra biri omzuma dokundu. Peki bu, kimin karnesi?", "Then someone tapped my shoulder. Whose is it?", s10, [(0, .5, .6, 1.1, 1.2), (.55, .5, .58, 1.3, 1.1)], "tak*.8@.7 kalp@1.2", son=True, ek=1.3),
+    S("ay", "Sonra biri omzuma dokundu.", "Then someone tapped my shoulder.", s10, (.5, .58, 1.1, 1.45), "tak*.8@.85 dram@.95", ek=.3),
+    S("ay", [("baba", "O benim! Ben de babamdan saklamıştım.")], [("baba", "That's mine! I hid it from my dad too.")], s11, (.45, .55, 1.3, 1.15), "bum*.5"),
+    S("ay", "Hiç konuşmadık. İki karneyi yan yana gömdük.", "We didn't say a word. We buried them side by side.", s12, (.5, .65, 1.1, 1.2), "kurek*.5 kurek*.5@.9"),
+    S("ay", "Kürek yine bir şeye çarptı. Bir kutu daha!", "The shovel hit something again. Another box!", s13, (.52, .62, 1.1, 1.22), "kurek*.6 kurek@.8 parla*.6@1.5"),
+    S("ay", "Dedeminki! Onun da matematiği ikiymiş.", "Grandpa's! He got a D in math too.", s14, (.5, .58, 1.2, 1.02), "pop tezahurat*.5@1.0", son=True, ek=1.1),
 ]

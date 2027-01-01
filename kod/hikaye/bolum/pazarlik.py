@@ -1,40 +1,52 @@
 from motor import *
-MUZIK = "holizna_make_funk"
-def etk(g, x, y, s, a, b=None, t0=9, col=(.95, .8, .2)):      # fiyat etiketi: a üstü çizilir, b gelir
+from bolum_ortak import golge_kisi
+MUZIK = "holizna_tension_in_the_air"
+def corap(c, x, y, s, rot=0, a=(.9, .2, .25), b=(1, 1, 1)):
+    with E.yer(c, x, y, rot):
+        P = lambda: (c.new_path(), c.move_to(-s * .22, -s * .6), c.line_to(s * .22, -s * .6), c.line_to(s * .2, s * .1), c.curve_to(s * .3, s * .2, s * .6, s * .2, s * .62, s * .42), c.curve_to(s * .6, s * .62, s * .2, s * .6, -s * .05, s * .56), c.curve_to(-s * .25, s * .5, -s * .22, s * .2, -s * .22, -s * .6), c.close_path())
+        P(); c.set_source_rgb(*E.KOYU); c.set_line_width(s * .1); c.stroke_preserve(); c.set_source_rgb(*a); c.fill(); c.save(); P(); c.clip(); [E.cizgi(c, [(-s, -s * .48 + i * s * .2), (s, -s * .48 + i * s * .2)], s * .075, b, False) for i in range(6)]; c.restore()
+def top(c, x, y, r): E.dai(c, x, y, r, (.9, .2, .2), 7); E.elp(c, x, y, r * .35, r * .96, (1, 1, 1), 4); E.dai(c, x - r * .35, y - r * .35, r * .14, (1, 1, 1, .8), 0)
+def dis(c, x, y, s): E.yol(c, [(x - s * .5, y - s * .4), (x - s * .2, y - s * .5), (x, y - s * .4), (x + s * .2, y - s * .5), (x + s * .5, y - s * .4), (x + s * .36, y + s * .5), (x + s * .14, y + s * .5), (x, y + s * .1), (x - s * .14, y + s * .5), (x - s * .36, y + s * .5)], (1, 1, .97), 6)
+def kumanda(c, x, y, s, rot=0):
+    with E.yer(c, x, y, rot): E.kutu(c, -s * .18, -s * .5, s * .36, s, s * .08, (.14, .14, .17), 6); E.dai(c, 0, -s * .36, s * .06, (.9, .15, .15), 0); [E.dai(c, (i % 3 - 1) * s * .1, -s * .18 + (i // 3) * s * .13, s * .035, (.75, .75, .8), 0) for i in range(12)]
+def tezgah(g, Y=1330, ust=False):
     c = g.c
-    if g.t < t0 or b is None: E.rozet(c, x, y, s, a, (.15, .17, .22))
-    else: E.rozet(c, x, y - s * 1.7, s * .8, a, (.35, .36, .4)); E.cizgi(c, [(x - s * 1.3, y - s * 1.35), (x + s * 1.3, y - s * 2.05)], 12, (.95, .15, .12)); E.rozet(c, x, y, s, b, (.1, .55, .25), geri((g.t - t0) / .22))
-def s1(g):
-    g.k(.5, .3, tip="pazarci", poz="omuz" if g.t < 1.4 else "salla", yuz="guler" if g.t > 2 else "normal", ayna=False, bak=(-.6, 0)); q = g.k(-.4, 0, poz="tek", yuz="supheli" if g.t < 2 else "mutlu"); x, y = q["sag"]; E.domates(g.c, x + 20, y - 40, 52); etk(g, 540, 800, 74, g.L("40 TL", "$4"), g.L("30 TL", "$3"), 2.0)
-def s2(g): g.k(.45, .1, tip="ogretmen", poz="tut", yuz="supheli" if g.t < 1.7 else "mutlu", bak=(-.6, 0)); g.k(-.45, 0, poz="goster", yuz="mutlu"); etk(g, 540, 830, 84, g.L("45", "D"), g.L("70", "B"), 1.7)
-def gunes(g, x, y, r): g.isik(x, y, r * 3.4, (1, .6, .2), .7); [E.cizgi(g.c, [(x + COS(a) * r * 1.2, y + SIN(a) * r * 1.2), (x + COS(a) * r * 1.5, y + SIN(a) * r * 1.5)], 16, (1, .8, .3)) for a in [i * PI / 6 + g.t * .4 for i in range(12)]]; E.dai(g.c, x, y, r, (1, .8, .25), 0)
-def s3(g): u = yum((g.t - .9) / .8); gunes(g, 540, 1010 - 190 * u, 130); g.grup(lambda: g.k(-.35, 0, poz="yukari", yuz="supheli" if u < .5 else "guler", bak=(.6, .8))); etk(g, 820, 1240, 58, g.L("18:00", "6 PM"), g.L("19:00", "7 PM"), 1.2)
-def s4(g): g.k(-.35, 0, poz="zipla" if g.t > 1.1 else "dur", yuz="guler" if g.t > 1.1 else "uyku"); etk(g, 740, 900, 74, g.L("8 saat", "8 hours"), g.L("3 saat", "3 hours"), 1.1)
-def s5(g): q = g.k(-.3, 0, poz="bel" if g.t < 1.6 else "goster", yuz="supheli", bak=(.2, -1) if g.t < 1.4 else (0, 0)); E.pano(g.c, 760, 1050, 430, 250, [g.L("YER ÇEKİMİ", "GRAVITY"), "9.8"], s=None); E.domates(g.c, 330 if 0 else 760, 1330 + abs(SIN(g.t * 4)) * -90, 40)
-def s6(g):
-    for i, (tp, x, y) in enumerate([("anne", -.95, 1.8), ("takim", .95, 1.7), ("dede", -.4, 2.6), ("kiz", .45, 2.6), ("teyze", .75, .5)]): g.k(x, y, abs(SIN(g.t * 2.6 + i)) * 1.3, tip=tp, poz="uc", yuz="guler", faz=i)
-    g.k(-.35, 0, abs(SIN(g.t * 2.6 + .5)) * .7, poz="zipla", yuz="guler"); E.rozet(g.c, 540, 640, 80, "7.0", (.1, .55, .25), geri(g.t / .25))
-def s7(g): g.k(0, -.2, poz="goster" if g.t > .5 else "dusun", yuz="supheli"); E.rozet(g.c, 540, 740, 84, g.L("SON FİYAT?", "BEST PRICE?"), (.75, .12, .14), geri((g.t - .3) / .25))
+    if ust: [E.cizgi(c, [(x, 700), (x, Y)], 22, (.45, .3, .2)) for x in (190, 990)]; [E.yol(c, [(150 + i * 110, 640), (260 + i * 110, 640), (260 + i * 110, 790), (205 + i * 110, 830), (150 + i * 110, 790)], [(.45, .2, .5), (.96, .93, .86)][i % 2], 6) for i in range(8)]
+    E.kutu(c, 120, Y, 940, 60, 8, (.55, .36, .22), 8); E.kutu(c, 150, Y + 60, 880, 330, 6, (.45, .2, .5), 8)
+def mal(g, Y=1330): c = g.c; corap(c, 300, Y - 92, 130, .05); top(c, 520, Y - 74, 72); E.anahtar(c, 720, Y - 50, 170, .3); dis(c, 900, Y - 48, 80)
+def etiket(g, x, y, t, z=1): E.rozet(g.c, x, y, 46, t, (.15, .17, .22), z)
+def s1(g): g.k(px=(650, 1560, 900), tip="pazarci", poz="omuz", yuz="guler", bak=(-.4, 0)); tezgah(g); mal(g); g.t > g.T * .5 and g.isik(300, 1240, 230, (1, .9, .4), .6); g.k(px=(160, 1880, 800), poz="dur" if g.t < g.T * .5 else "kollar", yuz="saskin", bak=(.7, .2))
+def s2(g):
+    c = g.c; n = min(2, int(g.p * 3)); u = (g.p * 3) % 1; z = geri(u / .25); g.isik(540, 1000, 700, (1, .85, .4), .5); top(c, 540, 1000, 230 * z) if n == 0 else E.anahtar(c, 540, 1000, 560 * z, -.3) if n == 1 else dis(c, 540, 1000, 380 * z)
+    etiket(g, 760, 1290, g.L(["İLK TOPUM", "ESKİ ANAHTARIM", "SÜT DİŞİM"], ["MY FIRST BALL", "MY OLD KEY", "MY BABY TOOTH"])[n], geri((u - .15) / .2) if u > .15 else .01)
+def s3(g): k = g.kn == "pazarci"; g.k(px=(690, 1560, 900), tip="pazarci", poz="yukari" if k and g.t < 1 else "omuz", yuz="guler" if k else "supheli", bak=(-.4, 0)); tezgah(g); mal(g); g.k(px=(200, 1880, 820), poz="omuz" if k else "goster", yuz="kizgin", bak=(.7, .3))
+def s4(g): X = g.P(.45, 1.2); g.k(.1 + g.t * .12, 1.9, tip="pazarci", poz="yuru", yuz="normal"); x, y = g.P(.1 + g.t * .12, 1.9, 1.1); E.torba(g.c, x - 60, y + 30, 130, (.6, .48, .33)); g.grup(lambda: g.k(-.6 + g.t * .1, -.1, poz="yuru", yuz="supheli", bak=(.8, .2)))
+def delik(g, X, Y, r=230): E.elp(g.c, X, Y, r, r * .26, (.03, .02, .04), 8)
+def s5(g):
+    X, Y = g.P(.25, .5); delik(g, X, Y); u = min(1, g.t / 1.1); c = g.c; c.save(); c.rectangle(0, 0, 1080, Y + 6); c.clip(); golge_kisi(g, lambda: g.k(px=(X, Y + 30 + 520 * u, 480), tip="pazarci", poz="yukari"), .9, (.05, .04, .08)) if u < 1 else 0; c.restore(); g.grup(lambda: g.k(-.6, -.15, poz="dur" if g.t < 1.2 else "kollar", yuz="saskin", bak=(.8, -.2)))
+def tunel(g, n=26):
+    c = g.c; r = random.Random(11); R = [(.9, .2, .25), (.2, .45, .85), (.95, .7, .2), (.3, .65, .4), (.55, .35, .7), (.9, .5, .6)]
+    for i in range(n): a = i / n * 2 * PI + .1; d = r.uniform(.86, 1.12); x, y = 540 + COS(a) * 560 * d, 960 + SIN(a) * 860 * d; corap(c, x, y, r.uniform(80, 135), r.uniform(-1, 1), R[i % 6], (1, 1, 1))
+def s6(g): g.isik(540, 900, 620, (1, .8, .45), .35); tunel(g, 34); g.grup(lambda: g.k(-.05, .2, poz="yuru" if g.t < 1 else "kollar", yuz="saskin", bak=(SIN(g.t * 3), .4)), (.5, .25, .05, .2))
+def s7(g):
+    tunel(g, 20); c = g.c; c.new_path(); c.move_to(440, 0); c.line_to(640, 0); c.line_to(860, 1700); c.line_to(240, 1700); c.close_path(); c.set_source_rgba(1, .93, .7, .35); c.fill(); g.isik(540, 120, 520, (1, .93, .7), .8); g.k(0, .2, poz="tirman" if g.t > .9 else "yukari", yuz="saskin", bak=(0, 1))
 def s8(g):
-    c = g.c; v = g.t ** 1.5; r = random.Random(4)
-    for i, (x, y, w, k) in enumerate([(200, 1300, 330, (.9, .7, .2)), (880, 1200, 380, (.3, .6, .85)), (540, 1000, 240, (.4, .7, .45))]):
-        with E.yer(c, x, y - v * (260 + i * 60), SIN(g.t * .9 + i) * .35): E.araba(c, 0, 0, w, k)
-    for i, (tp, x) in enumerate([("dede", 180), ("anne", 860), ("takim", 640)]): g.k(px=(x, 1560 - v * (180 + 70 * i), 430), tip=tp, poz="dus", yuz="korku", don=SIN(g.t * 1.5 + i * 2) * .8, faz=i)
-    g.k(px=(430, 1740 - v * 150, 780), poz="dus", yuz="korku", don=SIN(g.t * 1.3) * .3); [E.domates(c, r.uniform(80, 1000), r.uniform(1000, 1900) - v * r.uniform(200, 500), 34) for i in range(8)]; E.rozet(c, 540, 640, 80, "0.0", (.75, .12, .14), geri(g.t / .25))
+    X, Y = g.P(.1, .9, .62); u = geri(g.t / .5); c = g.c; c.save(); c.rectangle(0, 0, 1080, Y); c.clip(); g.k(px=(X, Y + 560 - 260 * u, 760), poz="bas" if g.t > 1 else "kollar", yuz="saskin", bak=(SIN(g.t * 4), 0)); c.restore()
+    E.kutu(c, X - 250, Y - 16, 230, 70, 30, (.9, .6, .2), 8) or 0; E.kutu(c, X + 20, Y - 16, 230, 70, 30, (.8, .25, .2), 8); g.k(.72, .1, tip="anne", poz="kollar", yuz="saskin", bak=(-.8, 0))
 def s9(g):
-    c = g.c; k = .5 + .5 * abs(SIN(g.t * 6)) if g.kn == "evren" else .3; g.isik(540, 760, 700, (.6, .5, 1), .5 * k); [E.yildiz(c, 540 + COS(i * .7 + g.t * .3) * (260 + i * 16), 760 + SIN(i * .7 + g.t * .3) * (170 + i * 12), 16 + 8 * SIN(g.t * 4 + i), (1, .95, .8)) for i in range(18)]
-    g.k(px=(540, 1650 + 20 * SIN(g.t * 1.4), 560), poz="uc", yuz="korku", bak=(0, 1), don=SIN(g.t) * .12)
-def s10(g):
-    q = g.k(px=(500, 1500 + 20 * SIN(g.t * 1.4), 760), poz="omuz", yuz="korku", don=SIN(g.t) * .1); a, b = q["sol"], q["sag"]; E.domates(g.c, a[0] - 10, a[1] - 60, 48); E.para(g.c, b[0] + 30, b[1] - 60, 150, g.L("30", "$3"), .2)
+    X, Y = g.P(.3, .9, .62); c = g.c; u = geri(g.t / .4); c.save(); c.rectangle(0, 0, 1080, Y); c.clip(); g.k(px=(X, Y + 620 - 300 * u, 860), tip="pazarci", poz="yukari" if g.t > 1.2 else "omuz", yuz="guler", bak=(-.5, 0)); c.restore(); E.kutu(c, X - 270, Y - 16, 250, 70, 30, (.9, .6, .2), 8); E.kutu(c, X + 20, Y - 16, 250, 70, 30, (.8, .25, .2), 8); g.k(-.6, -.15, poz="omuz", yuz="saskin", bak=(.8, .1))
+def s10(g): a = g.k(.42, .1, tip="pazarci", poz="uzat", yuz="guler", ayna=True, bak=(.5, 0)); b = g.k(-.42, 0, poz="uzat", yuz="supheli" if g.t < .8 else "mutlu", bak=(.6, 0)); corap(g.c, 540, 760, 170, .1 * SIN(g.t * 4)); etiket(g, 540, 930, g.L("HAFTADA 1", "1 A WEEK"), geri((g.t - .5) / .25) if g.t > .5 else .01)
+def s11(g): a = g.k(.45, .1, tip="pazarci", poz="goster", yuz="guler", ayna=True, bak=(.5, 0)); kumanda(g.c, a["sag"][0] - 20, a["sag"][1] - 60, 200, -.2); g.isik(a["sag"][0] - 20, a["sag"][1] - 60, 300, (1, .9, .5), .5); g.k(-.42, 0, poz="kollar", yuz="guler", bak=(.6, 0))
 SAHNELER = [
-    S("pazar", [("pazarci", "Kırk lira!"), ("komur", "Otuz olsun?"), ("pazarci", "Tamam, otuz!")], [("pazarci", "Four bucks!"), ("komur", "How about three?"), ("pazarci", "Okay, three!")], s1, [(0, .55, .55, 1.1, 1.14), (.68, .5, .5, 1.25, 1.35)], "pop kasa@2.0", alt=.17),
-    S("sinif", "Öğretmenle de pazarlık yaptım. Kırk beş, yetmiş oldu!", "So I haggled with my teacher. My D became a B!", s2, (.5, .55, 1.05, 1.2), "kasa@1.7", alt=.17),
-    S("sokak_aksam", "Güneşe bir saat daha kal, dedim. Kaldı!", "I asked the sun for one more hour. It stayed!", s3, (.5, .58, 1.05, 1.2), "yukari@1.0 ding@1.2"),
-    S("yatak_gun", "Uykumu sekiz saatten üçe indirdim.", "I got sleep down from eight hours to three.", s4, (.5, .57, 1.1, 1.22), "kasa@1.1", alt=.2),
-    S("sokak", "Sonra yer çekimine baktım. Bu çok pahalı!", "Then I looked at gravity. Way too expensive!", s5, (.52, .62, 1.12, 1.28), "tak@.4 tak@1.2"),
-    S("sokak", "Biraz indirdi. Herkes zıplamaya başladı!", "It gave me a discount. Everybody started bouncing!", s6, (.5, .6, 1.0, 1.12), "kasa yaylan@.6 yaylan@1.3 yaylan@2.0", alt=.17),
-    S("sokak", "Son fiyatın ne, dedim.", "Then I asked: what's your best price?", s7, (.5, .55, 1.05, 1.15), "pop@.3 dram*.6@.6", alt=.17),
-    S("sokak", "Bir anda her şey havalandı!", "And everything just lifted off!", s8, (.5, .55, 1.05, 1.0), "asagi*.3 yukari ruzgar", alt=.17, sars=lambda u: 8 * math.exp(-u)),
-    S("uzay", [("komur", "Evren geri aradı."), ("evren", "Karşılığında ne veriyorsun?")], [("komur", "Then the universe called back."), ("evren", "And what will you give me?")], s9, (.5, .55, 1.15, 1.0), "telsiz dram@1.2"),
-    S("uzay", "Sen olsan ne verirdin?", "What would you give?", s10, (.5, .55, 1.15, 1.02), "ruzgar*.5", son=True, ek=1.3),
+    S("pazar", "Pazarda bir tezgâh gördüm. Kaybolan çorabımı satıyordu!", "I found a stall at the market. It was selling my lost sock!", s1, [(0, .5, .6, 1.0, 1.06), (.5, .32, .66, 1.5, 1.7)], "pop dram*.8@1.7", alt=.2),
+    S("#6b4a7a-#2a1c3a", "Yanında ilk topum, eski anahtarım, hatta süt dişim!", "And my first ball, my old key, even my baby tooth!", s2, [(0, .5, .53, 1.0, 1.05), (.333, .5, .53, 1.0, 1.05), (.667, .5, .53, 1.0, 1.1)], "pop pop@1.1 pop@2.2", alt=.2),
+    S("pazar", [("pazarci", "Kırk lira!"), ("komur", "Onlar zaten benim!"), ("pazarci", "Otuz olsun?")], [("pazarci", "Four bucks!"), ("komur", "But that's mine!"), ("pazarci", "Okay, three!")], s3, [(0, .6, .5, 1.2, 1.25), (.35, .3, .62, 1.3, 1.35), (.72, .62, .5, 1.35, 1.4)], "kasa*.6", alt=.2),
+    S("sokak_gece", "Akşam gizlice peşine düştüm.", "That night, I followed him.", s4, (.5, .6, 1.05, 1.2), "tiktik*.5 tiktik*.5@.7"),
+    S("sokak_gece", "Bir sokakta, yerdeki delikten aşağı indi.", "He climbed down a hole in the street.", s5, (.5, .65, 1.1, 1.3), "asagi*.6@.3 kalp@1.3"),
+    S("yeralti", "Tünelin duvarları çorap doluydu. Hep tek tek!", "The tunnel was lined with socks. Not one matching pair!", s6, (.5, .5, 1.3, 1.0), "gicir*.6 ruzgar*.5"),
+    S("yeralti", "Yukarıdan bir ışık sızıyordu. Ve annemin sesi!", "Light was coming from above. And so was my mom's voice!", s7, (.5, .42, 1.0, 1.25), "parla*.5 kalp@1.2"),
+    S("salon", "Başımı çıkardım. Bizim koltuğun içindeydim!", "I popped out. I was inside our own couch!", s8, (.55, .52, 1.3, 1.15), "pop bum*.6@.9"),
+    S("salon", [("pazarci", "Koltuğun arasına düşen bizimdir!")], [("pazarci", "What falls in the couch is ours!")], s9, (.6, .5, 1.2, 1.35), "pop tak*.5@.9"),
+    S("salon", "Sıkı bir pazarlık yaptık. Haftada bir çorap!", "So we haggled. One sock a week!", s10, (.5, .55, 1.15, 1.05), "kasa@.5", alt=.2),
+    S("salon", "Karşılığında, kaybolan kumandayı hep o buluyor!", "And whenever we lose the remote, he brings it back!", s11, (.52, .54, 1.2, 1.05), "parla*.7 alkis*.5@1.0", son=True, ek=1.2),
 ]

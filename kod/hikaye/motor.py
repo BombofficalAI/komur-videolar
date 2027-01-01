@@ -58,7 +58,7 @@ class G:
         return KS.kisi(g.c, X, Y, h, g.t, poz, yuz, tip, **kw)
     def kal(g, yer, poz="dur", yuz="mutlu", tohum=1, **kw):
         """Kalabalık: yer = [(x, y), ...] arkadan öne çizilir. poz/yuz tek ya da liste."""
-        tp = [k for k in KS.TIP if k not in ("komur", "astronot", "esnaf", "eski", "bakkal75", "kurye")]; r = random.Random(tohum); r.shuffle(tp); po = [poz] if isinstance(poz, str) else poz; yu = [yuz] if isinstance(yuz, str) else yuz
+        tp = [k for k in KS.TIP if k not in ("komur", "astronot", "esnaf", "eski", "bakkal75", "kurye", "mumya", "babaay", "dedeay")]; r = random.Random(tohum); r.shuffle(tp); po = [poz] if isinstance(poz, str) else poz; yu = [yuz] if isinstance(yuz, str) else yuz
         for i, (x, y) in sorted(enumerate(yer), key=lambda q: -q[1][1]): g.k(x, y, tip=tp[i % len(tp)], poz=po[i % len(po)], yuz=yu[i % len(yu)], faz=i * .37, **kw)
     def el(g, x, y, s, rot=0, ten=(.88, .68, .52), kol=(.3, .32, .4), avuc=False, uz=9):
         """Ekrana kenardan giren el (kol ucu x, y; rot yönünde uzar)."""

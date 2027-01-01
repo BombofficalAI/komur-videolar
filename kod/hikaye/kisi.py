@@ -26,6 +26,9 @@ TIP = {
     "bakkal75": dict(k=1.12, ten=TEN[1], ust=(.82, .62, .35), alt=(.4, .3, .25), sac="kisa", sc=(.15, .1, .08), biyik=1, onluk=(.9, .9, .85)),
     "esnaf": dict(k=1.12, ten=TEN[1], ust=(.45, .2, .3), alt=(.3, .3, .2), sac="yok", sc=(.1, .08, .07), biyik=1, fes=1),
     "astronot": dict(k=1.12, ten=TEN[0], ust=(.93, .94, .97), alt=(.93, .94, .97), sac="kisa", sc=(.2, .15, .1), kask=1),
+    "mumya": dict(k=1.1, ten=(.92, .88, .76), ust=(.9, .86, .74), alt=(.86, .81, .68), sac="yok", sc=(.7, .65, .5), cizgi=1, sargi=1),
+    "babaay": dict(k=1.15, ten=TEN[1], ust=(.93, .94, .97), alt=(.93, .94, .97), sac="kisa", sc=(.2, .15, .12), biyik=1, kask=1),
+    "dedeay": dict(k=1.0, ten=TEN[3], ust=(.9, .88, .8), alt=(.9, .88, .8), sac="kel", sc=(.88, .88, .88), biyik=1, gozluk=1, kask=1),
     "eski": dict(k=1.1, ten=TEN[1], ust=(.5, .45, .7), alt=(.35, .33, .3), sac="uzun", sc=(.45, .4, .36), sakal=1),
 }
 
@@ -169,6 +172,10 @@ def _sac(c, T, r, ol, arka):
         for d in (-1, 1): _elips(c, d * .95 * r, -.02 * r, .16 * r, .34 * r); c.set_source_rgb(*k); c.fill()
     if T.get("biyik"): c.new_path(); c.move_to(.06 * r, .24 * r); c.curve_to(.3 * r, .16 * r, .5 * r, .3 * r, .56 * r, .46 * r); c.curve_to(.3 * r, .42 * r, .2 * r, .42 * r, .06 * r, .36 * r); c.curve_to(-.08 * r, .42 * r, -.2 * r, .42 * r, -.44 * r, .46 * r); c.curve_to(-.38 * r, .3 * r, -.18 * r, .16 * r, .06 * r, .24 * r); c.set_source_rgb(*(k if T["sac"] != "yok" else (.1, .08, .07))); c.fill()
     if T.get("sakal"): c.new_path(); c.arc(0, 0, 1.0 * r, PI * .05, PI * .95); c.curve_to(-.6 * r, 1.9 * r, .6 * r, 1.9 * r, .99 * r, .16 * r); c.close_path(); c.set_source_rgb(*k); c.fill(); _elips(c, .05 * r, .5 * r, .2 * r, .08 * r); c.set_source_rgb(.4, .12, .12); c.fill()
+    if T.get("sargi"):
+        c.set_source_rgb(.62, .57, .44); c.set_line_width(.05 * r)
+        for q in (-.82, -.6, -.42, .3, .72): w_ = math.sqrt(max(0, 1 - q * q)) * r; c.move_to(-w_, q * r); c.line_to(w_, (q - .1) * r)
+        c.stroke()
     if T.get("gozluk"):
         c.set_source_rgb(.12, .1, .1); c.set_line_width(.055 * r)
         for d in (-1, 1): c.new_sub_path(); c.arc(d * .37 * r + .08 * r, -.05 * r, .31 * r, 0, 2 * PI)

@@ -7,9 +7,9 @@ import super_ses as S, story_voice as V
 SR = 44100; C = os.path.join(K, "cache", "h"); os.makedirs(C, exist_ok=True)
 ASRD = "/home/claude/dl_tts/asr/sherpa-onnx-whisper-turbo/turbo-"
 TR = {"komur": (5, 1.2, 1), "anne": (1, 1.15, 1), "teyze": (3, 1.12, 1), "kiz": (0, 1.25, 1), "ogretmen": (2, 1.2, 1), "komsu": (6, 1.2, 1), "baba": (7, 1.2, 1), "adam": (8, 1.2, 1),
-      "sofor": (9, 1.2, 1), "dede": (7, 1.05, .93), "patron": (6, 1.15, .93), "kurye": (8, 1.3, 1.04), "pazarci": (9, 1.25, 1), "esnaf": (6, 1.12, .96), "takim": (7, 1.2, 1), "eski": (9, 1.08, .92), "evren": (6, .98, .8), "kalabalik": (8, 1.2, 1)}
+      "sofor": (9, 1.2, 1), "dede": (7, 1.05, .93), "patron": (6, 1.15, .93), "kurye": (8, 1.3, 1.04), "pazarci": (9, 1.25, 1), "esnaf": (6, 1.12, .96), "takim": (7, 1.2, 1), "eski": (9, 1.08, .92), "evren": (6, .98, .8), "kalabalik": (8, 1.2, 1), "mumya": (9, 1.1, .9), "astronot": (8, 1.2, 1)}
 EN = {"komur": ("am_michael", 1.2, 1), "anne": ("af_heart", 1.12, 1), "teyze": ("bf_emma", 1.05, .97), "kiz": ("af_bella", 1.12, 1), "ogretmen": ("af_sarah", 1.12, 1), "komsu": ("am_onyx", 1.12, 1), "baba": ("am_fenrir", 1.12, 1), "adam": ("am_adam", 1.12, 1),
-      "sofor": ("am_puck", 1.12, 1), "dede": ("bm_george", 1.05, .97), "patron": ("bm_lewis", 1.1, 1), "kurye": ("am_liam", 1.15, 1), "pazarci": ("am_puck", 1.15, 1), "esnaf": ("bm_george", 1.05, 1), "takim": ("bm_lewis", 1.12, 1), "eski": ("am_onyx", 1.0, .93), "evren": ("am_onyx", .95, .8), "kalabalik": ("am_adam", 1.12, 1)}
+      "sofor": ("am_puck", 1.12, 1), "dede": ("bm_george", 1.05, .97), "patron": ("bm_lewis", 1.1, 1), "kurye": ("am_liam", 1.15, 1), "pazarci": ("am_puck", 1.15, 1), "esnaf": ("bm_george", 1.05, 1), "takim": ("bm_lewis", 1.12, 1), "eski": ("am_onyx", 1.0, .93), "evren": ("am_onyx", .95, .8), "kalabalik": ("am_adam", 1.12, 1), "mumya": ("am_onyx", 1.08, .95), "astronot": ("am_adam", 1.12, 1)}
 _rec = None
 def dinle(x):
     global _rec

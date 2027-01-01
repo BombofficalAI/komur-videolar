@@ -30,6 +30,14 @@ def katli(g, x, y, s, rot=0):
 def s9(g): X, Y = g.P(.35, -.1, .55); g.isik(X, Y, 520, (1, .9, .6), .7); katli(g, X, Y + 12 * SIN(g.t * 3), 300, .05 * SIN(g.t * 2)); g.grup(lambda: g.k(-.5, 0, poz="kollar", yuz="saskin", bak=(.8, -.2)))
 def s10(g):
     q = [0]; g.isik(540, 1130, 520, (1, .9, .6), .5); g.grup(lambda: q.__setitem__(0, g.k(-.0, 0, poz="tut", yuz="korku", bak=(0, -.8)))); x, y = (q[0]["sol"][0] + q[0]["sag"][0]) / 2, q[0]["sag"][1]; katli(g, x, y - 10 + SIN(g.t * 22) * 5 * (g.t > .9), 260, SIN(g.t * 25) * .04 * (g.t > .9))
+def buyukPoset(g, X, Y): E.torba(g.c, X, Y, 560, (.92, .92, .95), g.L("POŞET", "BAGS"), SIN(g.t * 9) * .02, (.8, .1, .1), 580)
+def s10(g):
+    X, Y = 540, 1400; u = geri(g.t / .5); g.isik(X, Y - 300, 520, (1, .9, .6), .4); g.c.save(); g.c.rectangle(0, 0, 1080, Y - 270); g.c.clip(); q = g.k(px=(X, Y + 360 - 470 * u, 720), poz="yukari", yuz="guler"); g.c.restore(); E.makas(g.c, q["sag"][0], q["sag"][1] - 60, 170, .3); buyukPoset(g, X, Y)
+def s11(g): q = g.k(-.45, 0, poz="tek", yuz="guler", bak=(.7, 0)); E.makas(g.c, q["sag"][0] + 20, q["sag"][1] - 60, 190, .3); g.k(.45, .1, tip="anne", poz="kollar", yuz="saskin", bak=(-.6, 0))
+def s12(g):
+    X, Y = 330, 1480; u = geri((g.t - .2) / .5); g.c.save(); g.c.rectangle(0, 0, 1080, Y - 270); g.c.clip(); g.k(px=(X, Y + 380 - 470 * u, 760), tip="eski", poz="kollar", yuz="saskin", bak=(.7, 0)) if g.t > .2 else 0; g.c.restore(); buyukPoset(g, X, Y); g.k(.62, .1, tip="anne", poz="bas" if g.t > .9 else "tek", yuz="saskin", bak=(-.8, 0))
+def s13(g): k = g.kn == "anne"; g.k(.48, .1, tip="anne", poz="tut" if k else "kollar", yuz="saskin" if k else "guler", bak=(-.7, 0)); q = g.k(-.42, .1, tip="eski", poz="tek" if k else "yukari", yuz="mutlu" if k else "guler", bak=(.6, 0)); E.torba(g.c, q["sag"][0] + 10, q["sag"][1] + 70 if k else q["sag"][1] - 60, 150, (.15, .15, .18))
+def s14(g): g.k(-.42, .35, tip="eski", poz="kollar", yuz="guler"); g.k(.45, .35, tip="anne", poz="kollar", yuz="guler"); g.k(0, -.15, poz="omuz" if g.t < 1.6 else "zipla", yuz="saskin" if g.t < 1.6 else "guler"); E.konfeti(g.c, g.t, 40)
 SAHNELER = [
     S("mutfak", "Poşet dolu poşetin içine düştüm!", "I fell into the bag full of bags!", s1, (.55, .55, 1.1, 1.3), "kagit*.7 asagi@.4"),
     S("poset1", "Önce market poşetleri vardı.", "First, there were grocery bags.", s2, (.5, .55, 1.0, 1.15), "ruzgar kagit@.4"),
@@ -40,5 +48,9 @@ SAHNELER = [
     S("poset3", [("eski", "Ben çöp poşeti almaya girmiştim. Hangi yıldayız?")], [("eski", "I just came in for a trash bag. What year is it?")], s7, (.5, .55, 1.12, 1.25), "kagit*.5"),
     S("poset3", "Çıkış aşağıda, dedi.", "The way out is down, he said.", s8, (.5, .62, 1.0, 1.12), "gurul*.6"),
     S("poset1", "En sonda tek bir poşet vardı. Üstünde benim adım yazıyordu!", "At the very end was one single bag. It had my name on it!", s9, [(0, .5, .58, 1.0, 1.08), (.5, .62, .66, 1.4, 1.6)], "parla*.7 dram*.7@1.9"),
-    S("poset1", "Sence içinde ne var?", "What's inside?", s10, (.5, .6, 1.2, 1.05), "kagit@.9 kagit@1.2 kalp", son=True, ek=1.4),
+    S("mutfak", "Açtım. Bizim mutfağa çıktım!", "I opened it, and climbed out into our own kitchen!", s10, (.5, .6, 1.08, 1.02), "kagit pop@.2 parla*.5@.5", alt=.15),
+    S("mutfak", [("anne", "Aa! Benim makasım!")], [("anne", "Hey! My scissors!")], s11, (.5, .55, 1.15, 1.25), "ding*.5"),
+    S("mutfak", "Arkamdan o adam da çıktı. Annem donup kaldı.", "Then the man climbed out after me. Mom froze.", s12, [(0, .4, .6, 1.2, 1.25), (.55, .72, .52, 1.5, 1.62)], "kagit@.2 dram*.8@1.5"),
+    S("mutfak", [("anne", "Baba?"), ("eski", "Çöp poşetini buldum kızım!")], [("anne", "Dad?"), ("eski", "I found the trash bag, sweetheart!")], s13, [(0, .62, .52, 1.4, 1.45), (.34, .4, .55, 1.25, 1.35)], "parla*.5@.8"),
+    S("mutfak", "Kırk yıl önce çöp poşeti almaya giden dedemmiş!", "It was my grandpa. He went to get a trash bag forty years ago!", s14, (.5, .58, 1.15, 1.0), "tezahurat*.6@1.4", son=True, ek=1.1),
 ]

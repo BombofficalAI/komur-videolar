@@ -1,41 +1,42 @@
 from motor import *
+from bolum_ortak import golge_kisi
 MUZIK = "komiku_tension"
 def kat(g, t, col=(1, .35, .15)): E.pano(g.c, 540, 640, 300, 170, [t], (.05, .05, .07), col, 22, 120)
 def iki(g, p1="dur", y1="normal", p2="dur", y2="normal", b1=(0, 0), b2=(0, 0), **k): g.k(-.42, 0, poz=p1, yuz=y1, bak=b1, **k); g.k(.45, .05, tip="komsu", poz=p2, yuz=y2, bak=b2)
-def s1(g): kat(g, "0"); iki(g, "dur", "supheli", "kavus", "yorgun", (SIN(g.t * 2.2), .5), (-SIN(g.t * 2.2), .5))
-def s2(g): n = [0, -1, -2, -3][min(3, int(max(0, g.t - 1.2) / .55))]; kat(g, str(n).replace("-", "−")); iki(g, "bas" if g.t > 2 else "dur", "korku" if g.t > 1.2 else "supheli", "kollar" if g.t > 1.6 else "dur", "saskin" if g.t > 1.2 else "yorgun", (0, 1), (0, 1))
-def s3(g): kat(g, "−3"); iki(g, "goster", "korku", "omuz", "korku", (.3, 1), (0, 1)); g.isik(540, 640, 400, (1, .2, .1), .25 + .15 * SIN(g.t * 9))
-def s4(g): kat(g, "−3" if g.t < 1.1 else "−2", (1, .35, .15) if g.t < 1.1 else (.4, 1, .5)); iki(g, "kavus" if g.t < 1.1 else "kollar", "supheli" if g.t < 1.1 else "saskin", "dur", "yorgun" if g.t < 1.1 else "saskin", (.7, .3), (-.5, .4)); g.t < 1.1 and E.balon(g.c, 380, 830, 0, 0, (0, 0)) if 0 else None
-def s5(g): n = -2 + int(yum((g.t - .5) / .9) * 4); kat(g, str(n).replace("-", "−"), (.4, 1, .5)); iki(g, "zipla" if g.t > .9 else "dur", "guler", "goster", "guler", ayna=False)
-def s6(g): n = 2 + int((g.t / g.T) ** 1.3 * 37); kat(g, str(n), (.4, 1, .5)); iki(g, ["goster", "omuz", "yukari"][int(g.t * 2.2) % 3], "guler", ["yukari", "goster", "omuz"][int(g.t * 2.2) % 3], "guler", konus=1)
-def kabin(g, x, y, h, p1, y1, p2, y2, don=0, no="40", alev=False):
-    c = g.c; w = h * .74
-    with E.yer(c, x, y, don):
-        E.cizgi(c, [(0, -h * .5), (0, -2400)], 14, (.2, .2, .24)); E.kutu(c, -w / 2, -h / 2, w, h, 20, (.55, .57, .62), 12); E.kutu(c, -w * .43, -h * .4, w * .86, h * .86, 8, (.82, .78, .66), 8); E.kutu(c, -w * .16, -h * .485, w * .32, h * .07, 6, (.05, .05, .07), 3); E.yazi(c, 0, -h * .432, h * .055, no, (1, .5, .2))
-        g.k(px=(-w * .2, h * .44, h * .6), poz=p1, yuz=y1); g.k(px=(w * .21, h * .44, h * .6), tip="komsu", poz=p2, yuz=y2); E.cizgi(c, [(-w * .43, h * .46), (w * .43, h * .46)], 14, (.4, .42, .46))
+def s1(g): kat(g, str(3 - min(3, int(g.t * 1.4)))); iki(g, "dur", "supheli", "kavus", "yorgun", (.8, .1), (0, .5))
+def s2(g):
+    u = g.t > g.T * .5; kat(g, "0" if not u else "5"); u and g.karart(.45, (.03, .04, .18)); g.grup(lambda: iki(g, "salla" if not u else "omuz", "mutlu" if not u else "saskin", "kavus", "yorgun", (.8, .1), (0, .5)), (.03, .04, .18, .4 if u else 0.001)); E.rozet(g.c, 540, 810, 52, g.L("SABAH", "MORNING") if not u else g.L("AKŞAM", "NIGHT"), (.95, .65, .15) if not u else (.2, .22, .5))
+def s3(g): kat(g, "2"); iki(g, "goster", "supheli", "mirilda" if g.t > 1.5 else "kavus", "korku" if g.t > 1.5 else "yorgun", (.8, .1), (-.7, 0))
+def s4(g):
+    c = g.c; E.kutu(c, 230, 560, 620, 1060, 40, (.7, .72, .76), 12); b = ["5", "4", "3", "2", "1", "0"]; u = g.t > g.T * .74
+    for i, n in enumerate(b): x, y = 400 + (i % 2) * 280, 690 + (i // 2) * 210; E.dai(c, x, y, 78, (.93, .93, .95), 8); E.yazi(c, x, y + 28, 78, n, (.15, .15, .2))
+    x, y = 540, 1420; u and g.isik(x, y, 360, (1, .2, .1), .8); E.dai(c, x, y, 78, (1, .35, .2) if u else (.85, .82, .78), 8)
+    for d in (-1, 1):
+        with E.yer(c, x, y, d * .55): E.kutu(c, -135, -24, 270, 48, 3, (.9, .82, .5), 4)
+    v = yum((g.t - g.T * .5) / (g.T * .24)); g.el(1130 - 560 * v, 1700 - 250 * v, 92, PI + .45, (.05, .05, .06), (.86, .13, .15))
+def s5(g): n = [0, -1, -2, -3][min(3, int(g.t / .35))]; kat(g, str(n).replace("-", "−")); iki(g, "goster" if g.t > 1.2 else "bas", "korku", "bas", "korku", (.3, 1), (0, 1)); g.isik(540, 640, 400, (1, .2, .1), .25 + .15 * SIN(g.t * 9))
+def s6(g): X, Y = g.P(0, 1.3); g.isik(X, Y - 200, 420 + 30 * SIN(g.t * 8), (1, .8, .4), .45); g.grup(lambda: g.k(-.4 + g.t * .12, .1, poz="yuru" if g.t < 1.6 else "kulak", yuz="korku", bak=(.5, .2)))
 def s7(g):
-    y = 1180 - 420 * geri(g.t / 1.2) + 14 * SIN(g.t * 3); kabin(g, 540, y + 90, 660, "kollar", "guler", "kollar", "guler", SIN(g.t * 2) * .05)
-    for i in range(12): r = random.Random(i); v = g.t * r.uniform(300, 600); E.kutu(g.c, 540 + (r.random() - .5) * 900 * min(1, g.t * 2 + .3), 1300 + v * g.t * .8 - 300 * g.t + r.uniform(0, 200), 60, 34, 4, (.7, .35, .25), 4)
-def s8(g): kabin(g, 540, 1000 + 10 * SIN(g.t * 2), 820, "dur", "supheli", "dusun", "yorgun", SIN(g.t * 1.4) * .02)
-def s9(g):
-    c = g.c; v = g.t * 1500; r = random.Random(5)
-    for i in range(26):
-        y = 2300 - ((v + i * 300) % 7800); x = r.choice([90, 190, 900, 990]) + r.uniform(-40, 40); k = i % 4
-        if -300 < y < 2200: (E.kemik(c, x, y, 190, i) if k == 0 else E.dino(c, x if x < 500 else x, y + 100, 330, g.t, x > 500, [(.35, .6, .35), (.6, .45, .3), (.4, .5, .7)][i % 3]) if k == 2 and g.t > g.T * .55 else E.elp(c, x, y, 70, 50, (.45, .25, .16) if g.t > g.T * .3 else (.85, .68, .4), 8, i))
-    [E.cizgi(c, [(q, (i * 311 - v * 2) % 2200 - 200), (q, (i * 311 - v * 2) % 2200)], 7, (1, .9, .8, .5)) for i, q in enumerate((60, 260, 330, 760, 840, 1020, 180, 930))]
-    kabin(g, 540 + SIN(g.t * 17) * 12, 1000, 700, "dus", "korku", "dus", "korku", SIN(g.t * 9) * .1, "−99")
-def s10(g): kabin(g, 540 + SIN(g.t * 5) * 6, 860 + g.t * 22, 640, "bas", "korku", "dus", "korku", SIN(g.t * 3) * .04, "−∞"); g.isik(540, 1900, 900, (1, .4, .05), .35 + .1 * SIN(g.t * 6))
-def s11(g): kat(g, "−∞"); iki(g, "goster", "korku", "kavus", "korku", (0, -.1), (0, -.1)); g.isik(540, 1900, 1100, (1, .35, .05), .5 + .12 * SIN(g.t * 6))
+    X, Y = g.P(0, 1.3); g.isik(X, Y - 200, 600, (1, .8, .4), .6); golge_kisi(g, lambda: [g.k(x, 1.0, tip=t, poz="kollar" if (i + int(g.t * 2)) % 2 else "dur") for i, (t, x) in enumerate([("teyze", -.32), ("adam", 0), ("kiz", .32)])], .85); g.grup(lambda: g.k(-.45, -.1, poz="kulak", yuz="korku", bak=(.6, 0))); [E.yazi(g.c, 640 + 130 * SIN(i * 2.3), 1120 - 170 * ((g.t * .5 + i * .25) % 1) - 60 * i, 54, g.L("fıs fıs", "psst"), (1, 1, .9), ol=10, rot=.2 * SIN(i)) for i in range(4)]
+SINIF = [(-.95, 1.3), (-.45, 1.5), (.1, 1.5), (-.75, .7), (-.2, .7)]
+def s8(g): g.kal(SINIF, ["goster", "omuz", "dur"], "mutlu", 7, konus=True); g.k(.72, .7, tip="ogretmen", poz="yukari", yuz="guler", bak=(-.6, 0))
+def s9(g): g.kal(SINIF[:3], "tut", "mutlu", 7); g.k(.72, .9, tip="ogretmen", poz="goster", yuz="mutlu", yon=-1, ayna=True, bak=(.6, 0)); g.k(-.35, -.1, poz="kollar", yuz="saskin", bak=(.5, .3)); E.pano(g.c, 540, 700, 760, 210, [g.L("ASANSÖR", "ELEVATOR"), g.L("SOHBETİ KURSU", "SMALL TALK CLASS")], (.13, .33, .24), (1, 1, .85), 16)
+def s10(g): g.k(.55, .2, tip="ogretmen", poz="tut", yuz="uzgun", bak=(-.6, 0)); q = g.k(-.5, .2, tip="komsu", poz="kavus", yuz="uzgun", bak=(.3, -.5)); E.karne(g.c, 560, 1060, 260, g.d, g.L([("Selam", "1"), ("Hava", "1"), ("Veda", "1")], [("Hello", "F"), ("Weather", "F"), ("Bye", "F")]), "", .05)
+def s11(g): kat(g, ["−3", "−2", "−1", "0", "1"][min(4, int(g.t / .5))], (.4, 1, .5)); iki(g, "dur", "supheli", "kollar" if g.t > 1 else "dur", "korku", (.8, .1), (0, .3))
+def s12(g): kat(g, "2", (.4, 1, .5)); k = g.t > g.T * .45; iki(g, "kollar" if k else "tut", "guler" if k else "saskin", "omuz", "guler" if k else "korku", (.8, .1), (-.5, 0))
+def s13(g): u = yum((g.t - .4) / 1.3); g.k(-.55, .2, poz="zipla", yuz="guler"); g.k(.75, .5, tip="teyze", poz="kollar", yuz="guler"); g.k(-.05 + .25 * u, .2 - .35 * u, tip="komsu", poz="yuru" if u < 1 else "kollar", yuz="guler"); E.konfeti(g.c, g.t)
 SAHNELER = [
-    S("asansor", "Asansörde komşumla baş başa kaldım. Kimse konuşmadı.", "I got stuck in an elevator with my neighbor. Nobody said a word.", s1, [(0, .5, .55, 1.0, 1.05), (.55, .5, .48, 1.3, 1.36)], "ding*.5 kalp*.6@1.2", alt=.165),
-    S("asansor", "Sessizlik o kadar ağırdı ki, asansör battı!", "The silence got so heavy, the elevator started sinking!", s2, (.5, .5, 1.1, 1.2), "gicir@.9 asagi@1.2", alt=.165, sars=lambda u: 7 if u > 1.2 else 0),
-    S("asansor", "Eksi üç. Bizim binada eksi üç yok!", "Minus three. Our building doesn't have a minus three!", s3, (.5, .48, 1.25, 1.38), "bum alarm*.35@.5", alt=.165),
-    S("asansor", "Havalar da soğudu, dedim. Bir kat çıktık!", "Cold out today, I said. We went up a floor!", s4, [(0, .4, .5, 1.25, 1.3), (.5, .5, .5, 1.12, 1.18)], "ding@1.1 yukari*.7@1.1", alt=.165),
-    S("asansor", [("komsu", "Bu kış sert geçecek!"), ("komur", "Dört kat birden!")], [("komsu", "Gonna be a rough winter!"), ("komur", "Four floors at once!")], s5, (.5, .52, 1.15, 1.25), "yukari@.5 ding@1.3", alt=.165),
-    S("asansor", "Trafik! Maç! Domatesin fiyatı!", "Traffic! The game! The price of eggs!", s6, (.5, .5, 1.05, 1.4), "yukari ding@.7 ding@1.3 yukari@1.1", alt=.165, sars=4),
-    S("gok_gun", "Kırkıncı katta çatıyı deldik.", "At floor forty, we went through the roof.", s7, (.5, .55, 1.0, 1.1), "bum yukari@.1 ruzgar*.5@.6", alt=.165, sars=lambda u: 22 * math.exp(-u * 5)),
-    S("gok_gun", "Sonra laf bitti.", "Then we ran out of small talk.", s8, (.5, .5, 1.05, 1.35), "ruzgar*.6", alt=.165, ek=.35),
-    S("yeralti", "Kumu geçtik, kayayı geçtik, dinozorları geçtik!", "We fell past the sand, past the rock, past the dinosaurs!", s9, (.5, .5, 1.0, 1.05), "asagi asagi*.8@1.0 gurul", sars=9),
-    S("yeralti", "Altımız lav. Aklımda tek bir soru kaldı.", "Lava below us. And I had one question left.", s10, (.5, .55, 1.0, 1.1), "gurul*.7 kalp@.8"),
-    S("asansor", "Sen olsan ne sorardın?", "What would you ask?", s11, (.5, .5, 1.2, 1.08), "kalp", alt=.165, son=True, ek=1.3),
+    S("asansor", "Komşum asansörden hiç inmiyor.", "My neighbor never gets off the elevator.", s1, [(0, .5, .55, 1.0, 1.05), (.5, .62, .5, 1.3, 1.38)], "ding*.5 kalp*.6@1.0", alt=.165),
+    S("asansor", "Sabah biniyorum, orada. Akşam biniyorum, yine orada!", "Morning, he's in there. Night, he's still in there!", s2, [(0, .5, .52, 1.1, 1.15), (.5, .5, .52, 1.2, 1.3)], "ding*.6 ding*.6@1.6", alt=.165),
+    S("asansor", "Neden inmiyorsun, dedim. Sadece sustu.", "Why don't you get off, I asked. He said nothing.", s3, (.52, .52, 1.1, 1.3), "kalp*.7@1.3", alt=.165),
+    S("#3a3d48-#16181f", "Düğmelerin altında, bantla kapatılmış bir düğme vardı. Bastım!", "Under the buttons, one was taped over. So I pushed it!", s4, [(0, .5, .55, 1.0, 1.05), (.5, .5, .7, 1.3, 1.45)], "tak*.5@1.0 klik@2.6", alt=.17),
+    S("asansor", "Eksi üç! Bizim binada eksi üç yok!", "Minus three! Our building doesn't have a minus three!", s5, (.5, .5, 1.1, 1.35), "asagi bum@1.1 alarm*.35@1.3", alt=.165, sars=lambda u: 8 if u < 1.1 else 0),
+    S("koridor_gece", "Kapı açıldı. Koridorun sonundan sesler geliyordu.", "The doors opened. I heard voices down the hall.", s6, (.5, .55, 1.0, 1.2), "ding*.6 gicir*.6@.5"),
+    S("koridor_gece", "Bir sürü insan, aynı şeyi fısıldıyordu!", "A crowd of people, whispering the same thing!", s7, (.5, .52, 1.15, 1.35), "ruzgar*.5 kalp@.7 kalp@1.6", alt=.17),
+    S("sinif", [("kalabalik", "Havalar da soğudu!")], [("kalabalik", "Cold out today, huh?")], s8, (.45, .58, 1.2, 1.05), "klik dram*.5"),
+    S("sinif", "Burası, asansörde sohbet etmeyi öğreten bir kursmuş!", "It was a class. For elevator small talk!", s9, (.5, .52, 1.2, 1.02), "ding*.6@.9", alt=.17),
+    S("sinif", [("ogretmen", "Komşun üç yıldır sınıfta kalıyor.")], [("ogretmen", "Your neighbor has been failing for three years.")], s10, (.5, .55, 1.15, 1.25), "asagi*.6@.8"),
+    S("asansor", "Yukarı çıkarken derin bir nefes aldı.", "On the way up, he took a deep breath.", s11, (.58, .52, 1.1, 1.35), "yukari*.5 kalp@.9 kalp@1.5", alt=.165),
+    S("asansor", [("komsu", "Hava... Havalar da soğudu!")], [("komsu", "Cold... Cold out today, huh?")], s12, [(0, .68, .5, 1.45, 1.5), (.5, .5, .52, 1.1, 1.2)], "parla*.7@1.3", alt=.165),
+    S("merdiven", "Ve ilk kez, asansörden indi!", "And for the first time ever, he got off!", s13, (.5, .55, 1.15, 1.02), "ding tezahurat@.3 alkis*.6@.5", son=True, ek=1.3),
 ]

@@ -13,7 +13,7 @@
 - Seri bitince "Ya olsaydı?" Shorts'larıyla devam. Yeni fikirler kullanıcı onayından sonra üretilir.
 - **Ses:** TR anlatıcı/Kömür = Piper **fahrettin** (doğal, efektsiz). EN Inky = Kokoro **am_michael**. Eşyalara farklı ton (story_voice.py). Eski videolar yeniden seslendirilmez.
 - **EN kanal ABD için:** başlık/açıklama/etiketler doğal ABD İngilizcesi, video dili "English (United States)", yükleme varsayılanları İngilizce. Ülke (ikamet) alanı gerçek bilgi olarak kalır.
-- **Sonu asla açık etme**, fragman yok. Her Shorts açıklamasında bir önceki günün videosunun linki.
+- ~~Sonu asla açık etme~~ **(1 Oca 2027de değişti, aşağıdaki YENİ KURAL geçerli: hikâye videonun içinde biter).** Fragman yok. Her Shorts açıklamasında bir önceki günün videosunun linki.
 
 ## YENİ KURALLAR (kullanıcı, 9 Ara 2026)
 - **Eşyalar artık konuşmaz.** Hiçbir yeni videoda konuşan eşya, yüzü olan eşya karakteri yok. Sadece Kömür ve insanlar.
@@ -28,10 +28,19 @@ Kural: önce YENİ dosyayı yükle ve aynı gün/saate planla, "Planlandı" gör
 | Gün | Yeni dosya | Eski TR video | Durum |
 |---|---|---|---|
 | 31 Ara 08:50 | v/canta_tr.mp4 | Xf3pKNGCog8 | ESKİSİ YAYINDA (31 Ara 08:50; 13:30da 397 izlenme). Dokunma, yükleme; kullanıcıya soruldu |
-| 5 Oca 08:50 | v/kolay_tr.mp4 | lOqwykLTHvE | BEKLİYOR (dosya hazır, Ses 2, kulesiz; bulut tarayıcısından deneniyor) |
+| 5 Oca 08:50 | v/kolay_tr.mp4 | lOqwykLTHvE | BEKLEME: YÜKLEME (1 Oca: sonu ve sesi yenileniyor; hazır olunca bu satır BEKLİYOR olur, en geç 4 Oca akşamı) |
 
 Açıklamalarına "Seslendirme yapay zekâ ile yapılmıştır." satırı eklenir (ses modelinin lisansı istiyor).
-**Türkçe ses artık Ses 2:** `kod/super_ses.py` (Supertonic 3, sid 5). Piper kullanılmaz. Render öncesi her satır konuşma tanımayla kontrol edilir, yanlış çıkan satır yeniden üretilir.
+**(31 Arada beğenilmedi, kullanma) Türkçe ses Ses 2 idi:** `kod/super_ses.py` (Supertonic 3, sid 5). Piper kullanılmaz. Render öncesi her satır konuşma tanımayla kontrol edilir, yanlış çıkan satır yeniden üretilir.
+
+## YENİ KURAL (kullanıcı, 31 Ara 2026, "Evet bunları yap"): HİKÂYE VİDEODA BİTER
+Kullanıcının sözü: "Bölümlerin sonu var ya son anda bırakıyor ya ona hikâyeyi bitirt böyle çok sıkıcı, bir gizem olsun heyecan olsun."
+- **Her Short hikâyesini kendi içinde bitirir.** Son sahnede soru sorup bırakmak, son aşamadan önce kesmek yok. Bu kural eski "Sonu asla açık etme" kuralının ve zamanlanmış görevlerin isteminde geçen "sonunu asla açık etme / son aşamadan önce kes" maddesinin YERİNE geçer. Sırrı yalnız başlık, kapak ve açıklama saklar.
+- **Kurgu:** 1) evden tanıdık küçük bir tuhaflık (ilk 2 saniye), 2) Kömür nedenini bulmak için peşine düşer, 3) her sahnede yeni bir iz, mekân daha karanlık ve daha uzak, 4) gerilim anı (gölge, el, kapı, ses), 5) gerçek cevap, 6) güldüren ya da ısıtan kapanış.
+- **Beğendikleri (bu tarzda yap):** kargo, sepet, üst kattaki misket sesi, anneannenin misafir odası, poşet, halı, karne. Ortak yanları: tek bir gizem, iz sürme, aşağı/yukarı/içeri doğru yolculuk, sonda bir insanla karşılaşma.
+- **Beğenmedikleri:** birbirinden kopuk şaka zinciri (ilk hâlleriyle sıra, dolmuş, pazartesi, asansör, kablo, bulut, pazarlık). Yedisi de gizem hikâyesi olarak yeniden yazıldı.
+- **Ses:** Ses 1, 2, 3 (Supertonic) BEĞENİLMEDİ, yeni Türkçe videoda kullanma. Yeni ses seçimi bekleniyor.
+- **Part 2 kuralı:** bir partinin son videosu yayınlandıktan sonra, o partinin en çok izleneni çok izlendiyse onun 2. bölümü yapılır. 7-20 Oca partisi için bakış günü 22 Oca (zamanlamayı kanalın sohbeti takip ediyor). 2. bölüm de kendi içinde biter.
 
 ## YENİ KURAL (kullanıcı, 28 Ara 2026)
 - **"Galata kulesi figürü ve benzetmesi kullanma."** Galata Kulesi hiçbir videoda yok: ne çizim (arka plan, silüet, nesne, kapak), ne konuşmada, ekrandaki yazıda, başlıkta ya da açıklamada benzetme. TR ve EN, sonraki partiler dahil. Eski şablonlarda (`gen_ocak.py`, `gen_hafta3.py`, `render_scale.py` "tower") var; yeni videoda o nesneyi ve metni kullanma.
@@ -99,7 +108,7 @@ dt.items.add(new File([window.__kb],'<ad>.mp4',{type:'video/mp4'})); inp.files=d
 | 23 Ara → 1 Oca | TR+EN | Güneş Her Saniye 5 KM Yaklaşsaydı? / What If the Sun Got 3 Miles Closer Every Second? (v/gunes_*.mp4, açıklamalar YUKLEME_PLANI.md) | 1 Oca'ya planlandı (kullanıcı 25 Ara onayı; TR aL2rM42faQY, EN kTd_m41EECs) |
 | 26 Ara–4 Oca 08:50 / 16:50 | TR+EN | evrim 3D, sınav, ciğer, laf, dahi, çanta, güneş, kısalma, gülme, yarı (ID'ler YUKLEME_PLANI.md) | planlı (25 Ara 17-18 UTC zamanlanmış görev) |
 | 5–6 Oca 08:50 / 16:50 | TR+EN | kolay gelsin (#10: TR lOqwykLTHvE, EN noObfPD_wxk), lag (#11: TR Y1MJ5Swu0r0, EN U8tdj042EFk) | planlı (26 Ara 19:20–19:40 UTC zamanlanmış görev) |
-| 7–20 Oca 08:50 / 16:50 | TR+EN | misket, sıra, dolmuş, pazartesi, asansör, kablo, bulut, pazarlık, kargo, sepet, misafir, poşet, halı, karne (başlık/açıklama YUKLEME_PLANI.md) | HAZIR, YAYIN ONAYI BEKLİYOR: kullanıcı listeye evet demeden yükleme |
+| 7–20 Oca 08:50 / 16:50 | TR+EN | misket, sıra, dolmuş, pazartesi, asansör, kablo, bulut, pazarlık, kargo, sepet, misafir, poşet, halı, karne (başlık/açıklama YUKLEME_PLANI.md) | YENİLENİYOR (1 Oca): TR sesi bekleniyor, v/ içindeki TR dosyaları ESKİ hâl. Kullanıcı listeye evet demeden yükleme |
 
 ### Kontrol notu 11 Ara 2026 (14:00 UTC)
 - Kuyruk: TR 19 Ara'ya, EN 19 Ara'ya kadar dolu. Uyarı/telif sorunu yok.

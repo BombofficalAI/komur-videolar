@@ -26,6 +26,24 @@ def ayli(g, k=1.):
     r = 150 * k; x = 760 + SIN(g.t * .9) * 0 - 0; roll = g.t * 90 if g.sh.son else 0; g.isik(760 - roll, 430, r * 2.6, (.9, .9, .7), .35); E.ay(g.c, 760 - roll, 430, r, -roll / r)
 def s10(g): ayli(g); g.grup(lambda: g.k(-.15, 0, poz="dur" if g.t < .7 else "yukari", yuz="saskin", bak=(.6, 1)))
 def s11(g): ayli(g, 1.35); g.grup(lambda: g.k(-.35, 0, poz="kollar" if g.t > 1.6 else "dur", yuz="korku" if g.t > 1.2 else "saskin", bak=(.8, 1)))
+def s11(g):
+    ayli(g, .8); E.bulut(g.c, 560, 470 + 8 * SIN(g.t * 2), 760, .15, g.t); tp = ["baba", "komsu", "adam", "sofor", "anne"]
+    def kule():
+        for i, k in enumerate(tp): x = 540 + SIN(g.t * 2.2 + i * .5) * 5 * (i + 1); g.k(px=(x, 2010 - i * 232, 420), tip=k, poz="bel" if i < 4 else "yukari", yuz=["kizgin", "yorgun", "korku", "korku", "saskin"][i], faz=i)
+        x = 540 + SIN(g.t * 2.2 + 2.5) * 30; g.k(px=(x, 850, 400), poz="tirman" if g.t < 1.6 else "yukari", yuz="korku" if g.t < 1.6 else "saskin", bak=(0, 1))
+    g.grup(kule)
+def yerYildiz(g):
+    r = random.Random(4)
+    for i in range(7): x = 120 + i * 140 + 25 * SIN(g.t * 1.2 + i * 2); y = 1310 + (i % 3) * 60; s = 40 + 6 * (i % 3); g.isik(x, y, 110, (.9, .8, .4), .45); E.yildiz(g.c, x, y, s * 1.35, (.35, .22, .05), g.t * (1 + i % 2)); E.yildiz(g.c, x, y, s, (1, .84, .25), g.t * (1 + i % 2))
+def bulutlu(g, ic): E.bulut(g.c, 300, 1640, 1100, .1, g.t); E.bulut(g.c, 850, 1690, 1100, .05, g.t + 2); ic(); E.bulut(g.c, 200, 1880, 900, 0, g.t + 1); E.bulut(g.c, 900, 1900, 900, 0, g.t + 3)
+def s12(g): bulutlu(g, lambda: (g.k(px=(690, 1560, 620), tip="kiz", poz="uzat", yuz="mutlu", ayna=True), yerYildiz(g)))
+def s13(g): bulutlu(g, lambda: (yerYildiz(g), g.k(px=(730, 1580, 700), tip="kiz", poz="omuz", yuz="uzgun", bak=(-.6, 0)), g.k(px=(300, 1620, 640), poz="dur", yuz="saskin", bak=(.8, 0))))
+def s14(g):
+    def ic():
+        g.k(px=(800, 1580, 700), tip="kiz", poz="kollar" if g.t > 1.3 else "dur", yuz="guler" if g.t > 1.3 else "saskin", bak=(-.6, 0)); q = g.k(px=(290, 1620, 680), poz="uzat", yuz="mutlu", bak=(.8, 0)); x, y = q["sag"]; u = yum((g.t - 1.0) / .4); g.isik(x + 50, y - 30, 120 + 460 * u, (.7, .85, 1), .35 + .5 * u); E.misket(g.c, x + 50, y - 30, 46, g.t) if u < .6 else E.yildiz(g.c, x + 50, y - 40, 80 * u, (1, .97, .7), g.t)
+    bulutlu(g, ic)
+def s15(g): s = .5 + .5 * abs(SIN(g.t * 3)); X, Y = g.P(.62, 1.7, 1.75); g.isik(X, Y, 130, (1, .95, .7), .7 * s); E.yildiz(g.c, X, Y, 24 + 10 * s, (1, .97, .75)); s1(g) if 0 else uyuyan(g)
+def uyuyan(g): X, Y = g.P(-.1, .2, .62); g.grup(lambda: g.k(-.12, .35, .42, poz="yatak", yuz="uyku", golge=False)); [E.yazi(g.c, 560 + i * 70 + 10 * SIN(g.t * 2 + i), 900 - i * 90 - 30 * ((g.t * .6 + i * .3) % 1), 60 + i * 22, "Z", (1, 1, 1), ol=10) for i in range(3)]
 SAHNELER = [
     S("yatak_gece", "Üst kattan hep misket sesi geliyor.", "Every night, I hear marbles rolling upstairs.", s1, [(0, .45, .45, 1.0, 1.06), (.55, .42, .5, 1.45, 1.6)], "misket misket@1.5"),
     S("yatak_gece", "Bu gece dayanamadım, yukarı çıktım.", "Tonight I'd had enough. I went up.", s2, (.5, .6, 1.12, 1.2), "gicir@.9"),
@@ -38,5 +56,9 @@ SAHNELER = [
     S("bosdaire", "Ama yukarıda sadece çatı var.", "But there's only the roof up there.", s8, (.5, .5, 1.1, 1.2), "dram"),
     S("cati_gece", "Çatıya çıktık. Kimse yok.", "We climbed onto the roof. Nobody.", s9, (.45, .6, 1.05, 1.15), "ruzgar"),
     S("cati_gok", "Sonra ses, gökyüzünden geldi.", "Then the sound came from the sky.", s10, (.55, .45, 1.0, 1.15), "misket@.9"),
-    S("cati_gok", "Sence misketleri kim yuvarlıyor?", "So who do you think is rolling them?", s11, (.55, .45, 1.05, 1.0), "misket@.3 bum@1.5", son=True, ek=1.3),
+    S("cati_gok", "On bir kişi omuz omuza çıktık. Buluta uzandım!", "Eleven of us climbed onto each other's shoulders. I reached the cloud!", s11, (.5, .6, 1.25, 1.0), "gicir*.7 gicir*.7@.9 yukari*.5@1.3", alt=.14, sars=5),
+    S("gok_yildiz", "Üstünde küçük bir kız, yıldızlarla misket oynuyordu!", "On top, a little girl was playing marbles with the stars!", s12, (.52, .68, 1.3, 1.05), "misket parla*.7@.9"),
+    S("gok_yildiz", [("kiz", "Bir tanesi aşağı düştü. Her gece onu arıyorum.")], [("kiz", "One of them fell. I look for it every night.")], s13, (.55, .66, 1.15, 1.28), "misket*.4"),
+    S("gok_yildiz", "Cebimdeki misketi uzattım. Yıldız gibi parladı!", "I gave her the marble from my pocket. It lit up like a star!", s14, (.5, .66, 1.1, 1.25), "parla@1.1"),
+    S("yatak_gece", "O gece bütün apartman ilk kez mışıl mışıl uyudu.", "That night, the whole building finally slept.", s15, (.55, .52, 1.2, 1.05), "parla*.4@.6", son=True, ek=1.1),
 ]
