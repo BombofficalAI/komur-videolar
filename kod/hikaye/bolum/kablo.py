@@ -25,7 +25,7 @@ def yildizlar(g, u, n=46):
         x, y, s, a = r.uniform(30, 1050), r.uniform(60, 1050), r.uniform(9, 26), r.random()
         if u > a: k = geri((u - a) * 5); g.isik(x, y, s * 4.5, (.8, .85, 1), .3); E.yildiz(g.c, x, y, s * k * (1 + .15 * SIN(g.t * 5 + i)), (1, 1, .88))
 def s6(g): yildizlar(g, .1 + g.t / .9)
-def s7(g): yildizlar(g, 2); g.grup(lambda: g.k(-.3, 0, poz="kollar" if g.t < 1.5 else "yukari", yuz="saskin" if g.t < 2 else "guler", bak=(.4, 1)))
+def s7(g): yildizlar(g, 2); g.grup(lambda: g.k(-.3, 0, poz="kollar" if g.t < 1.5 else "yukari", yuz="saskin" if g.t < 2 else "supheli", bak=(.4, 1)))
 def s8(g):
     X, Y = 735, 1330; prz(g, X, Y, 150); E.fis(g.c, X, Y + 20, 130, 0, KB); iz(g, [(X, Y + 80), (X - 90, Y + 220), (X - 260, Y + 300), (-40, Y + 380)], 18); u = yum((g.t - .5) / .7); g.isik(X, Y, 360, (.8, .9, 1), .35); g.el(1240 - 360 * u, Y + 40, 100, PI, (.5, .38, .3), (.1, .14, .1)); g.grup(lambda: g.k(-.62, -.1, poz="kollar" if g.t > 1 else "dur", yuz="korku" if g.t > .8 else "supheli", bak=(.9, 0)))
 def s9(g): yildizlar(g, 2, 20); k = g.kn == "baba"; g.grup(lambda: (g.k(.42, .1, tip="baba", poz="yukari" if g.t < 2 else "bel", yuz="kizgin", bak=(-.6, 0)), g.k(-.45, 0, poz="kollar" if g.t < 1 else "omuz", yuz="saskin", bak=(.8, 0))))

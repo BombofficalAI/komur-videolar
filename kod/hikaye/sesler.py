@@ -10,6 +10,8 @@ TR = {"komur": (5, 1.2, 1), "anne": (1, 1.15, 1), "teyze": (3, 1.12, 1), "kiz": 
       "sofor": (9, 1.2, 1), "dede": (7, 1.05, .93), "patron": (6, 1.15, .93), "kurye": (8, 1.3, 1.04), "pazarci": (9, 1.25, 1), "esnaf": (6, 1.12, .96), "takim": (7, 1.2, 1), "eski": (9, 1.08, .92), "evren": (6, .98, .8), "kalabalik": (8, 1.2, 1), "mumya": (9, 1.1, .9), "astronot": (8, 1.2, 1)}
 EN = {"komur": ("am_michael", 1.2, 1), "anne": ("af_heart", 1.12, 1), "teyze": ("bf_emma", 1.05, .97), "kiz": ("af_bella", 1.12, 1), "ogretmen": ("af_sarah", 1.12, 1), "komsu": ("am_onyx", 1.12, 1), "baba": ("am_fenrir", 1.12, 1), "adam": ("am_adam", 1.12, 1),
       "sofor": ("am_puck", 1.12, 1), "dede": ("bm_george", 1.05, .97), "patron": ("bm_lewis", 1.1, 1), "kurye": ("am_liam", 1.15, 1), "pazarci": ("am_puck", 1.15, 1), "esnaf": ("bm_george", 1.05, 1), "takim": ("bm_lewis", 1.12, 1), "eski": ("am_onyx", 1.0, .93), "evren": ("am_onyx", .95, .8), "kalabalik": ("am_adam", 1.12, 1), "mumya": ("am_onyx", 1.08, .95), "astronot": ("am_adam", 1.12, 1)}
+DIS = os.environ.get("KOMUR_SES", "")      # dışarıda seslendirilen TR sesin adı (ses_bol.py); boşsa Supertonic
+DHIZ = float(os.environ.get("KOMUR_HIZ", 1))
 _rec = None
 def dinle(x):
     global _rec
@@ -35,6 +37,13 @@ def kirp(x):
 def yol(t, who, lang):
     c = (TR if lang == "tr" else EN)[who]; return os.path.join(C, hashlib.md5(repr((t, who if lang == "en" else c, c, lang, 1)).encode()).hexdigest() + ".npy"), c
 def ses(t, who, lang, log=True):
+    if lang == "tr" and DIS:
+        q = os.path.join(C, DIS, hashlib.md5(t.encode()).hexdigest() + ".npy")
+        if not os.path.exists(q): raise SystemExit(f"{DIS} sesinde eksik replik: {who}: {t}")
+        x = np.load(q)
+        if DHIZ != 1:
+            import subprocess; x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={DHIZ}", "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), capture_output=True).stdout, np.float32)
+        x = kirp(x); return x * (.1 / (np.sqrt((x ** 2).mean()) + 1e-6)) if len(x) else x
     p, c = yol(t, who, lang)
     if os.path.exists(p): return np.load(p)
     if lang == "tr":

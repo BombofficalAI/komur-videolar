@@ -161,7 +161,8 @@ def main():
     if out == "--an":
         kare(surf, cz, ob, float(sys.argv[5]), d, sure); surf.write_to_png(sys.argv[4]); return
     wv = out + ".wav"; ses_yaz(mod, cz, sesl, sure, wv)
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wv, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "2300k", "-bufsize", "4600k", "-threads", "2", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    mx = int(min(2300, 9.0e6 * 8 / (sure + .3) / 1000 - 175))      # yükleme aracı dosya başına 10 MB alıyor
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wv, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", f"{mx}k", "-bufsize", f"{mx}k", "-threads", "2", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for f in range(int(sure * FPS)): kare(surf, cz, ob, f / FPS, d, sure); p.stdin.write(bytes(surf.get_data()))
     p.stdin.close(); p.wait(); os.remove(wv); print(ep, d, f"{sure:.1f} sn", os.path.getsize(out) // 1000, "KB")
 if __name__ == "__main__": main()

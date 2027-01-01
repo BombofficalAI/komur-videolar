@@ -31,7 +31,7 @@ def s10(g):
     for i in range(34): x = r.uniform(0, 1080); y = (r.uniform(-1900, 0) + g.t * r.uniform(700, 1100)) % 2000; E.elp(g.c, x, y, 26, 26 * abs(COS(g.t * 7 + i)) + 4, [(.95, .78, .3), (.82, .84, .88)][i % 2], 3, .2)
     P = [(-.95, 2.2), (-.35, 2.5), (.35, 2.4), (1.0, 2.2), (-.8, .9), (.85, .9)]; g.kal(P, ["kollar", "zipla"], "guler", 6); g.k(.38, .15, tip="sofor", poz="kollar", yuz="guler"); g.k(-.3, -.1, poz="zipla", yuz="guler")
 def s11(g):
-    oturan(g); q = g.k(0, -.1, poz="tek", yuz="guler" if g.t < g.T * .4 else "supheli", bak=(.6, -.4)); x, y = q["sag"]; [E.elp(g.c, x + (i - 1) * 34, y - 40 - (i % 2) * 22, 30, 20, [(.95, .78, .3), (.82, .84, .88), (.85, .55, .3)][i], 4) for i in range(3)]; g.t > g.T * .35 and E.rozet(g.c, x + 20, y - 190, 74, g.L("−5 KURUŞ", "−1¢"), (.75, .12, .14), geri((g.t - g.T * .35) / .25))
+    oturan(g); q = g.k(0, -.1, poz="tek", yuz="guler" if g.t < g.T * .4 else "supheli", bak=(.6, -.4)); x, y = q["sag"]; [E.elp(g.c, x + (i - 1) * 34, y - 40 - (i % 2) * 22, 30, 20, [(.95, .78, .3), (.82, .84, .88), (.85, .55, .3)][i], 4) for i in range(3)]; g.t > g.T * .35 and E.rozet(g.c, min(x + 20, g.L(790, 2000)), y - g.L(310, 190), g.L(54, 74), g.L("−5 KURUŞ", "−1¢"), (.75, .12, .14), geri((g.t - g.T * .35) / .25))
 Y_ = ("dolmus", "stadyum"); KASA = "#5a4630-#1c140c"
 SAHNELER = [
     S(Y_, "Dolmuşta iki yüz lira uzattım. Para üstü hiç gelmedi!", "I passed twenty bucks down the row for a hot dog. My change never came!", s1, [(0, .5, .62, 1.1, 1.15), (.55, .6, .52, 1.4, 1.5)], "kagit asagi*.6@1.9"),
